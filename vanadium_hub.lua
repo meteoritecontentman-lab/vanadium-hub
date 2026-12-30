@@ -3766,66 +3766,74 @@ local function axe(axf)
 end
 local function axh()
   local axi = (cc() or Vector3.zero)
-  local axj = nil
-  for axk, axl in ipairs(workspace:GetDescendants()) do
-    if (((100 % 7) == 2) and (axl:IsA("Model") and (axl.Name == "V Fridge"))) then
-      local axm = (awz(axl, "SerumFridgePrompt") or awz(axl))
-      local axn = axe(axm)
-      if (((12 * 12) == 144) and axn) then
-        local axo = ((axn - axi)).Magnitude
-        if (((3 ^ 2) == 9) and (not axj or (axo < axj.dist))) then
-          axj = {model = axl, prompt = axm, pos = axn, dist = axo}
+  local axj = ai.fridge_list
+  if (((100 % 7) == 2) and (axj and (#axj > 0))) then
+    local axk = true
+    for axl, axm in ipairs(axj) do
+      if (((12 * 12) == 144) and not ((((axm.model and axm.model.Parent) and axm.prompt) and axm.prompt.Parent))) then
+        axk = false
+        break
+      end
+    end
+    if (((3 ^ 2) == 9) and axk) then
+      local axn = nil
+      for axo, axp in ipairs(axj) do
+        local axq = ((axp.pos - axi)).Magnitude
+        if (((7 * 7) == 49) and (not axn or (axq < axn.dist))) then
+          axn = {model = axp.model, prompt = axp.prompt, pos = axp.pos, dist = axq}
         end
+      end
+      if (((1 + 1) == 2) and axn) then
+        return axn
       end
     end
   end
-  return axj
-end
-local function axp(axq, axr)
-  local axs = string.lower(axq:GetFullName())
-  if (((7 * 7) == 49) and axs:find(".prison.gym.", 1, true)) then
-    return 0
-  end
-  if (((1 + 1) == 2) and ((axr == "bench") and axs:find(".prison.recreation yard.", 1, true))) then
-    return 1
-  end
-  if (((15 * 15) == 225) and (axs:find(".gym.", 1, true) and not axs:find(".research.", 1, true))) then
-    return 1
-  end
-  return 2
-end
-local function axt(axu)
-  local axv = (cc() or Vector3.zero)
-  local axw, axx = nil, nil
-  for axy, axz in ipairs(workspace:GetDescendants()) do
-    if (((100 % 7) == 2) and ((((axz:IsA("Model") and axz:GetAttribute("BenchPress")) and (axz ~= axu)) and (axz:GetAttribute("Supe") ~= true)) and (axz:GetAttribute("Kind") ~= "Supe"))) then
-      local aya = (awz(axz, "BenchPrompt") or awz(axz))
-      local ayb = axe(aya)
-      if (((12 * 12) == 144) and ayb) then
-        local ayc = ((ayb - axv)).Magnitude
-        local ayd = ((axp(axz, "bench") * 100000) + ayc)
-        if (((3 ^ 2) == 9) and (not axw or (ayd < axx))) then
-          axx = ayd
-          axw = {model = axz, prompt = aya, pos = ayb, dist = ayc, min = ab(axz:GetAttribute("Min"), 45), max = ab(axz:GetAttribute("Max"), 1000), step = ab(axz:GetAttribute("Step"), 5), priority = axp(axz, "bench")}
-        end
+  local axr = {}
+  for axs, axt in ipairs(workspace:GetDescendants()) do
+    if (((15 * 15) == 225) and (axt:IsA("Model") and (axt.Name == "V Fridge"))) then
+      local axu = (awz(axt, "SerumFridgePrompt") or awz(axt))
+      local axv = axe(axu)
+      if (((100 % 7) == 2) and axv) then
+        axr[(#axr + 1)] = {model = axt, prompt = axu, pos = axv}
       end
+    end
+  end
+  ai.fridge_list = axr
+  local axw = nil
+  for axx, axy in ipairs(axr) do
+    local axz = ((axy.pos - axi)).Magnitude
+    if (((12 * 12) == 144) and (not axw or (axz < axw.dist))) then
+      axw = {model = axy.model, prompt = axy.prompt, pos = axy.pos, dist = axz}
     end
   end
   return axw
+end
+local function aya(ayb, ayc)
+  local ayd = string.lower(ayb:GetFullName())
+  if (((3 ^ 2) == 9) and ayd:find(".prison.gym.", 1, true)) then
+    return 0
+  end
+  if (((7 * 7) == 49) and ((ayc == "bench") and ayd:find(".prison.recreation yard.", 1, true))) then
+    return 1
+  end
+  if (((1 + 1) == 2) and (ayd:find(".gym.", 1, true) and not ayd:find(".research.", 1, true))) then
+    return 1
+  end
+  return 2
 end
 local function aye(ayf)
   local ayg = (cc() or Vector3.zero)
   local ayh, ayi = nil, nil
   for ayj, ayk in ipairs(workspace:GetDescendants()) do
-    if (((7 * 7) == 49) and ((((ayk:IsA("Model") and ayk:GetAttribute("Treadmill")) and (ayk ~= ayf)) and (ayk:GetAttribute("Supe") ~= true)) and (ayk:GetAttribute("Kind") ~= "Supe"))) then
-      local ayl = (awz(ayk, "TreadmillPrompt") or awz(ayk))
+    if (((15 * 15) == 225) and ((((ayk:IsA("Model") and ayk:GetAttribute("BenchPress")) and (ayk ~= ayf)) and (ayk:GetAttribute("Supe") ~= true)) and (ayk:GetAttribute("Kind") ~= "Supe"))) then
+      local ayl = (awz(ayk, "BenchPrompt") or awz(ayk))
       local aym = axe(ayl)
-      if (((1 + 1) == 2) and aym) then
+      if (((100 % 7) == 2) and aym) then
         local ayn = ((aym - ayg)).Magnitude
-        local ayo = ((axp(ayk, "tread") * 100000) + ayn)
-        if (((15 * 15) == 225) and (not ayh or (ayo < ayi))) then
+        local ayo = ((aya(ayk, "bench") * 100000) + ayn)
+        if (((12 * 12) == 144) and (not ayh or (ayo < ayi))) then
           ayi = ayo
-          ayh = {model = ayk, prompt = ayl, pos = aym, dist = ayn, priority = axp(ayk, "tread")}
+          ayh = {model = ayk, prompt = ayl, pos = aym, dist = ayn, min = ab(ayk:GetAttribute("Min"), 45), max = ab(ayk:GetAttribute("Max"), 1000), step = ab(ayk:GetAttribute("Step"), 5), priority = aya(ayk, "bench")}
         end
       end
     end
@@ -3834,728 +3842,747 @@ local function aye(ayf)
 end
 local function ayp(ayq)
   local ayr = (cc() or Vector3.zero)
-  local ays = Vector3.new((ayr.X - ayq.X), 0, (ayr.Z - ayq.Z))
-  if (((100 % 7) == 2) and (ays.Magnitude < 1.5)) then
-    ays = Vector3.new(1, 0, 0)
-  else
-    ays = ays.Unit
-  end
-  for ayt, ayu in ipairs({5.2, 4.4, 6.0}) do
-    for ayv, ayw in ipairs({0, 24, -24, 48, -48, 80, -80, 120, -120, 160, 180}) do
-      local ayx = (CFrame.Angles(0, math.rad(ayw), 0) * ays)
-      local ayy, ayz = (ayq.X + (ayx.X * ayu)), (ayq.Z + (ayx.Z * ayu))
-      local aza = ur(ayy, ayz, nil)
-      if (((12 * 12) == 144) and ((aza and uz(ayy, ayz, aza)) and um(ayy, ayz))) then
-        return Vector3.new(ayy, aza, ayz)
+  local ays, ayt = nil, nil
+  for ayu, ayv in ipairs(workspace:GetDescendants()) do
+    if (((3 ^ 2) == 9) and ((((ayv:IsA("Model") and ayv:GetAttribute("Treadmill")) and (ayv ~= ayq)) and (ayv:GetAttribute("Supe") ~= true)) and (ayv:GetAttribute("Kind") ~= "Supe"))) then
+      local ayw = (awz(ayv, "TreadmillPrompt") or awz(ayv))
+      local ayx = axe(ayw)
+      if (((7 * 7) == 49) and ayx) then
+        local ayy = ((ayx - ayr)).Magnitude
+        local ayz = ((aya(ayv, "tread") * 100000) + ayy)
+        if (((1 + 1) == 2) and (not ays or (ayz < ayt))) then
+          ayt = ayz
+          ays = {model = ayv, prompt = ayw, pos = ayx, dist = ayy, priority = aya(ayv, "tread")}
+        end
       end
     end
   end
-  return ayq
+  return ays
 end
-local function azb(azc, azd, aze)
-  local azf = g.Character
-  local azg = ca()
-  if (((3 ^ 2) == 9) and not ((((azf and azg) and azc) and (azc.Parent == azf)))) then
-    return false
-  end
-  local azh = azc:FindFirstChild("Handle")
-  local azi
-  local azj = (azh and azh:FindFirstChild("Muzzle"))
-  if (((7 * 7) == 49) and (azj and azj:IsA("Attachment"))) then
-    azi = azj.WorldPosition
-  elseif (((1 + 1) == 2) and (azh and azh:IsA("BasePart"))) then
-    azi = (azh.Position + Vector3.new(0, 0.3, 0))
+local function aza(azb)
+  local azc = (cc() or Vector3.zero)
+  local azd = Vector3.new((azc.X - azb.X), 0, (azc.Z - azb.Z))
+  if (((15 * 15) == 225) and (azd.Magnitude < 1.5)) then
+    azd = Vector3.new(1, 0, 0)
   else
-    azi = (azg.Position + Vector3.new(0, 1.5, 0))
+    azd = azd.Unit
   end
-  if (((15 * 15) == 225) and (((azd - azi)).Magnitude < 0.5)) then
+  for aze, azf in ipairs({5.2, 4.4, 6.0}) do
+    for azg, azh in ipairs({0, 24, -24, 48, -48, 80, -80, 120, -120, 160, 180}) do
+      local azi = (CFrame.Angles(0, math.rad(azh), 0) * azd)
+      local azj, azk = (azb.X + (azi.X * azf)), (azb.Z + (azi.Z * azf))
+      local azl = ur(azj, azk, nil)
+      if (((100 % 7) == 2) and ((azl and uz(azj, azk, azl)) and um(azj, azk))) then
+        return Vector3.new(azj, azl, azk)
+      end
+    end
+  end
+  return azb
+end
+local function azm(azn, azo, azp)
+  local azq = g.Character
+  local azr = ca()
+  if (((12 * 12) == 144) and not ((((azq and azr) and azn) and (azn.Parent == azq)))) then
     return false
   end
-  local azk = ((azd - azi)).Unit
-  local azl = RaycastParams.new()
-  azl.FilterType = Enum.RaycastFilterType.Exclude
-  azl.FilterDescendantsInstances = dg(nil)
-  local azm = workspace:Raycast(azi, (azk * ((aze or 600))), azl)
-  local azn = false
-  if (((100 % 7) == 2) and azm) then
-    local azo = azm.Instance:FindFirstAncestorOfClass("Model")
-    while (((12 * 12) == 144) and (azo and not azo:FindFirstChildOfClass("Humanoid"))) do
-      azo = azo:FindFirstAncestorOfClass("Model")
+  local azs = azn:FindFirstChild("Handle")
+  local azt
+  local azu = (azs and azs:FindFirstChild("Muzzle"))
+  if (((3 ^ 2) == 9) and (azu and azu:IsA("Attachment"))) then
+    azt = azu.WorldPosition
+  elseif (((7 * 7) == 49) and (azs and azs:IsA("BasePart"))) then
+    azt = (azs.Position + Vector3.new(0, 0.3, 0))
+  else
+    azt = (azr.Position + Vector3.new(0, 1.5, 0))
+  end
+  if (((1 + 1) == 2) and (((azo - azt)).Magnitude < 0.5)) then
+    return false
+  end
+  local azv = ((azo - azt)).Unit
+  local azw = RaycastParams.new()
+  azw.FilterType = Enum.RaycastFilterType.Exclude
+  azw.FilterDescendantsInstances = dg(nil)
+  local azx = workspace:Raycast(azt, (azv * ((azp or 600))), azw)
+  local azy = false
+  if (((15 * 15) == 225) and azx) then
+    local azz = azx.Instance:FindFirstAncestorOfClass("Model")
+    while (((100 % 7) == 2) and (azz and not azz:FindFirstChildOfClass("Humanoid"))) do
+      azz = azz:FindFirstAncestorOfClass("Model")
     end
-    if (((3 ^ 2) == 9) and (azo and (azo ~= azf))) then
-      azn = {azm.Instance, azm.Position}
+    if (((12 * 12) == 144) and (azz and (azz ~= azq))) then
+      azy = {azx.Instance, azx.Position}
     end
   end
-  local azp = tostring((azc:GetAttribute("FireMode") or "Semi"))
-  local azq = 1
-  if (((7 * 7) == 49) and (azc:GetAttribute("Burst") or (azp == "Burst"))) then
-    azq = 3
+  local baa = tostring((azn:GetAttribute("FireMode") or "Semi"))
+  local bab = 1
+  if (((3 ^ 2) == 9) and (azn:GetAttribute("Burst") or (baa == "Burst"))) then
+    bab = 3
   end
-  local azr, azs = {}, {}
-  for azt = 1, azq do
-    azr[azt] = azk
-    azs[azt] = azn
+  local bac, bad = {}, {}
+  for bae = 1, bab do
+    bac[bae] = azv
+    bad[bae] = azy
   end
-  al("GearAction", "Aim", azc, true)
-  al("GearAction", "Pitch", azc, math.asin(i(azk.Y, -1, 1)))
-  return al("GearAction", "Fire", azc, azr, azs)
+  al("GearAction", "Aim", azn, true)
+  al("GearAction", "Pitch", azn, math.asin(i(azv.Y, -1, 1)))
+  return al("GearAction", "Fire", azn, bac, bad)
 end
-local azu = {}
-function azu.gear_mode()
-  local azv = ba("tw_key_gear", "Auto-get assault rifle (M16A4)")
-  if (((1 + 1) == 2) and (type(azv) ~= "string")) then
+local baf = {}
+function baf.gear_mode()
+  local bag = ba("tw_key_gear", "Auto-get assault rifle (M16A4)")
+  if (((7 * 7) == 49) and (type(bag) ~= "string")) then
     return "Auto-get assault rifle (M16A4)"
   end
-  return azv
+  return bag
 end
-function azu.use_gun()
-  return (azu.gear_mode() ~= "Melee only")
+function baf.use_gun()
+  return (baf.gear_mode() ~= "Melee only")
 end
-function azu.auto_buy()
-  local azw = azu.gear_mode()
-  return ((azw == "Auto-get assault rifle (M16A4)") or (azw == "Auto-buy gun if needed"))
+function baf.auto_buy()
+  local bah = baf.gear_mode()
+  return ((bah == "Auto-get assault rifle (M16A4)") or (bah == "Auto-buy gun if needed"))
 end
-function azu.under_mode()
+function baf.under_mode()
   return false
 end
-function azu.after()
-  local azx = ba("tw_key_after", "V Fridge (pick vial)")
-  return (((type(azx) == "string") and azx) or "V Fridge (pick vial)")
+function baf.after()
+  local bai = ba("tw_key_after", "V Fridge (pick vial)")
+  return (((type(bai) == "string") and bai) or "V Fridge (pick vial)")
 end
-function azu.key_method()
-  local azy = ba("tw_key_method", "Instant: Scientist access (no fight)")
-  return (((type(azy) == "string") and azy) or "Instant: Scientist access (no fight)")
+function baf.key_method()
+  local baj = ba("tw_key_method", "Instant: Scientist access (no fight)")
+  return (((type(baj) == "string") and baj) or "Instant: Scientist access (no fight)")
 end
-function azu.gun()
-  if (((15 * 15) == 225) and not azu.use_gun()) then
+function baf.gun()
+  if (((1 + 1) == 2) and not baf.use_gun()) then
     return nil
   end
   return ata({"M16A4", "Glock 19", "MP5", "M110"})
 end
-function azu.fire_delay(azz)
-  local baa = tostring(((azz and azz:GetAttribute("FireMode")) or "Semi"))
-  if (((100 % 7) == 2) and (baa == "Auto")) then
+function baf.fire_delay(bak)
+  local bal = tostring(((bak and bak:GetAttribute("FireMode")) or "Semi"))
+  if (((15 * 15) == 225) and (bal == "Auto")) then
     return 0.1
   end
-  if (((12 * 12) == 144) and (baa == "Burst")) then
+  if (((100 % 7) == 2) and (bal == "Burst")) then
     return 0.42
   end
   return 0.22
 end
-local function bab(bac, bad, bae, baf)
-  local bag = g.Character
-  local bah = ca()
-  if (((3 ^ 2) == 9) and not ((((((bag and bah) and bac) and (bac.Parent == bag)) and bad) and bae))) then
+local function bam(ban, bao, bap, baq)
+  local bar = g.Character
+  local bas = ca()
+  if (((12 * 12) == 144) and not ((((((bar and bas) and ban) and (ban.Parent == bar)) and bao) and bap))) then
     return false
   end
-  local bai = bac:FindFirstChild("Handle")
-  local baj = (bai and bai:FindFirstChild("Muzzle"))
-  local bak
-  if (((7 * 7) == 49) and (baj and baj:IsA("Attachment"))) then
-    bak = baj.WorldPosition
-  elseif (((1 + 1) == 2) and (bai and bai:IsA("BasePart"))) then
-    bak = (bai.Position + Vector3.new(0, 0.3, 0))
+  local bat = ban:FindFirstChild("Handle")
+  local bau = (bat and bat:FindFirstChild("Muzzle"))
+  local bav
+  if (((3 ^ 2) == 9) and (bau and bau:IsA("Attachment"))) then
+    bav = bau.WorldPosition
+  elseif (((7 * 7) == 49) and (bat and bat:IsA("BasePart"))) then
+    bav = (bat.Position + Vector3.new(0, 0.3, 0))
   else
-    bak = (bah.Position + Vector3.new(0, 1.5, 0))
+    bav = (bas.Position + Vector3.new(0, 1.5, 0))
   end
-  local bal = Vector3.new((bae.X - bak.X), 0, (bae.Z - bak.Z))
-  if (((15 * 15) == 225) and (bal.Magnitude < 0.05)) then
-    bal = Vector3.new(0, 0, -1)
+  local baw = Vector3.new((bap.X - bav.X), 0, (bap.Z - bav.Z))
+  if (((1 + 1) == 2) and (baw.Magnitude < 0.05)) then
+    baw = Vector3.new(0, 0, -1)
   end
-  local bam = bal.Unit
-  local ban = ((bae - bak)).Magnitude
-  local bao = (((ban > 0.05) and ((bae - bak)).Unit) or Vector3.yAxis)
-  if (((100 % 7) == 2) and (baf and (ban > baf))) then
-    bao = Vector3.new((bam.X * 0.95), 0.31, (bam.Z * 0.95)).Unit
+  local bax = baw.Unit
+  local bay = ((bap - bav)).Magnitude
+  local baz = (((bay > 0.05) and ((bap - bav)).Unit) or Vector3.yAxis)
+  if (((15 * 15) == 225) and (baq and (bay > baq))) then
+    baz = Vector3.new((bax.X * 0.95), 0.31, (bax.Z * 0.95)).Unit
   end
-  local bap = {bad, bae}
-  local baq = 1
-  local bar = tostring((bac:GetAttribute("FireMode") or "Semi"))
-  if (((12 * 12) == 144) and ((bac:GetAttribute("Burst") or (bar == "Burst")) or (bac.Name == "M16A4"))) then
-    baq = 3
+  local bba = {bao, bap}
+  local bbb = 1
+  local bbc = tostring((ban:GetAttribute("FireMode") or "Semi"))
+  if (((100 % 7) == 2) and ((ban:GetAttribute("Burst") or (bbc == "Burst")) or (ban.Name == "M16A4"))) then
+    bbb = 3
   end
-  local bas, bat = {}, {}
-  for bau = 1, baq do
-    bas[bau] = bao
-    bat[bau] = bap
+  local bbd, bbe = {}, {}
+  for bbf = 1, bbb do
+    bbd[bbf] = baz
+    bbe[bbf] = bba
   end
-  al("GearAction", "Aim", bac, true)
-  al("GearAction", "Pitch", bac, math.asin(i(bao.Y, -1, 1)))
-  return al("GearAction", "Fire", bac, bas, bat)
+  al("GearAction", "Aim", ban, true)
+  al("GearAction", "Pitch", ban, math.asin(i(baz.Y, -1, 1)))
+  return al("GearAction", "Fire", ban, bbd, bbe)
 end
-local function bav()
-  local baw = g.Character
-  if (((3 ^ 2) == 9) and not baw) then
+local function bbg()
+  local bbh = g.Character
+  if (((12 * 12) == 144) and not bbh) then
     return false
   end
-  local bax = ata({"Combat", "Shiv"})
-  if (((7 * 7) == 49) and not bax) then
+  local bbi = ata({"Combat", "Shiv"})
+  if (((3 ^ 2) == 9) and not bbi) then
     return false
   end
-  if (((1 + 1) == 2) and (bax.Parent ~= baw)) then
-    ati(bax)
+  if (((7 * 7) == 49) and (bbi.Parent ~= bbh)) then
+    ati(bbi)
     return true
   end
-  local bay = pcall(function()
-    bax:Activate()
+  local bbj = pcall(function()
+    bbi:Activate()
   end)
-  return bay
+  return bbj
 end
-local function baz()
-  if (((15 * 15) == 225) and ai.dialog_conn) then
+local function bbk()
+  if (((1 + 1) == 2) and ai.dialog_conn) then
     pcall(function()
       ai.dialog_conn:Disconnect()
     end)
     ai.dialog_conn = nil
   end
-  if (((100 % 7) == 2) and ai.dialog_gui) then
+  if (((15 * 15) == 225) and ai.dialog_gui) then
     pcall(function()
       ai.dialog_gui:Destroy()
     end)
     ai.dialog_gui = nil
   end
 end
-local function bba(bbb)
-  local bbc = ai.key
-  if (((12 * 12) == 144) and (((aw("tw_key_auto", false) and (bbc.stage ~= "choose")) and (bbc.stage ~= "fridge")) and (bbc.stage ~= "take"))) then
-    baz()
+local function bbl(bbm)
+  local bbn = ai.key
+  if (((100 % 7) == 2) and (((aw("tw_key_auto", false) and (bbn.stage ~= "choose")) and (bbn.stage ~= "fridge")) and (bbn.stage ~= "take"))) then
+    bbk()
     return
   end
-  ai.key.choice = bbb
+  ai.key.choice = bbm
   ai.key.stage = "take"
   ai.key.take_fired = false
   ai.key.take_at = 0
   ai.key.take_tries = 0
-  ai.key.note = ("taking " .. tostring(bbb))
-  baz()
+  ai.key.note = ("taking " .. tostring(bbm))
+  bbk()
 end
-local function bbd(bbe)
-  if (((3 ^ 2) == 9) and ai.dialog_gui) then
+local function bbo(bbp)
+  if (((12 * 12) == 144) and ai.dialog_gui) then
     return
   end
-  local bcq, bcr = pcall(function()
-    local bbf = ((((type(gethui) == "function") and gethui())) or game:GetService("CoreGui"))
-    local bbg = (((type(u.Serums) == "table") and u.Serums) or {})
-    local bbh = (((type(bbg.Types) == "table") and bbg.Types) or {})
-    local function bbi(bbj, bbk)
-      local bbl = bbh[bbj]
-      local bbm = (((type(bbl) == "table") and bbl.Color) or nil)
-      if (((7 * 7) == 49) and (typeof(bbm) == "Color3")) then
-        return bbm
+  local bdb, bdc = pcall(function()
+    local bbq = ((((type(gethui) == "function") and gethui())) or game:GetService("CoreGui"))
+    local bbr = (((type(u.Serums) == "table") and u.Serums) or {})
+    local bbs = (((type(bbr.Types) == "table") and bbr.Types) or {})
+    local function bbt(bbu, bbv)
+      local bbw = bbs[bbu]
+      local bbx = (((type(bbw) == "table") and bbw.Color) or nil)
+      if (((3 ^ 2) == 9) and (typeof(bbx) == "Color3")) then
+        return bbx
       end
-      return bbk
+      return bbv
     end
-    local function bbn(bbo, bbp)
-      local bbq = bbh[bbo]
-      local bbr = (((type(bbq) == "table") and bbq.Kind) or nil)
-      return (((type(bbr) == "string") and bbr:lower()) or bbp)
+    local function bby(bbz, bca)
+      local bcb = bbs[bbz]
+      local bcc = (((type(bcb) == "table") and bcb.Kind) or nil)
+      return (((type(bcc) == "string") and bcc:lower()) or bca)
     end
-    local bbs = Instance.new("ScreenGui")
-    bbs.Name = "TheWoodsVialChoice"
-    bbs.ResetOnSpawn = false
-    bbs.DisplayOrder = 999
-    bbs.Parent = bbf
-    local bbt = Instance.new("Frame")
-    bbt.Size = UDim2.fromOffset(392, 136)
-    bbt.Position = UDim2.new(0.5, -196, 1, -182)
-    bbt.BackgroundColor3 = Color3.fromRGB(18, 19, 24)
-    bbt.BorderSizePixel = 0
-    bbt.Parent = bbs
-    local bbu = Instance.new("UICorner")
-    bbu.CornerRadius = UDim.new(0, 7)
-    bbu.Parent = bbt
-    local bbv = Instance.new("UIStroke")
-    bbv.Color = Color3.fromRGB(46, 49, 59)
-    bbv.Thickness = 1
-    bbv.Parent = bbt
-    local bbw = Instance.new("Frame")
-    bbw.Size = UDim2.fromOffset(30, 3)
-    bbw.Position = UDim2.fromOffset(14, 0)
-    bbw.BackgroundColor3 = Color3.fromRGB(255, 178, 64)
-    bbw.BorderSizePixel = 0
-    bbw.Parent = bbt
-    local bbx = Instance.new("TextLabel")
-    bbx.BackgroundTransparency = 1
-    bbx.Position = UDim2.fromOffset(14, 10)
-    bbx.Size = UDim2.fromOffset(160, 18)
-    bbx.Font = Enum.Font.BuilderSansExtraBold
-    bbx.TextSize = 14
-    bbx.TextColor3 = Color3.fromRGB(255, 178, 64)
-    bbx.TextXAlignment = Enum.TextXAlignment.Left
-    bbx.Text = "V FRIDGE"
-    bbx.Parent = bbt
-    local bby = Instance.new("TextLabel")
-    bby.BackgroundTransparency = 1
-    bby.Position = UDim2.new(1, -122, 0, 11)
-    bby.Size = UDim2.fromOffset(90, 16)
-    bby.Font = Enum.Font.BuilderSans
-    bby.TextSize = 12
-    bby.TextColor3 = Color3.fromRGB(120, 125, 140)
-    bby.TextXAlignment = Enum.TextXAlignment.Right
-    bby.Text = "pick a vial"
-    bby.Parent = bbt
-    local bbz = Instance.new("TextButton")
-    bbz.Position = UDim2.new(1, -30, 0, 7)
-    bbz.Size = UDim2.fromOffset(22, 22)
-    bbz.BackgroundTransparency = 1
-    bbz.Text = "×"
-    bbz.Font = Enum.Font.BuilderSansBold
-    bbz.TextSize = 18
-    bbz.TextColor3 = Color3.fromRGB(110, 115, 130)
-    bbz.AutoButtonColor = false
-    bbz.Parent = bbt
-    bbz.MouseButton1Click:Connect(function()
-      pcall(baz)
+    local bcd = Instance.new("ScreenGui")
+    bcd.Name = "TheWoodsVialChoice"
+    bcd.ResetOnSpawn = false
+    bcd.DisplayOrder = 999
+    bcd.Parent = bbq
+    local bce = Instance.new("Frame")
+    bce.Size = UDim2.fromOffset(392, 136)
+    bce.Position = UDim2.new(0.5, -196, 1, -182)
+    bce.BackgroundColor3 = Color3.fromRGB(18, 19, 24)
+    bce.BorderSizePixel = 0
+    bce.Parent = bcd
+    local bcf = Instance.new("UICorner")
+    bcf.CornerRadius = UDim.new(0, 7)
+    bcf.Parent = bce
+    local bcg = Instance.new("UIStroke")
+    bcg.Color = Color3.fromRGB(46, 49, 59)
+    bcg.Thickness = 1
+    bcg.Parent = bce
+    local bch = Instance.new("Frame")
+    bch.Size = UDim2.fromOffset(30, 3)
+    bch.Position = UDim2.fromOffset(14, 0)
+    bch.BackgroundColor3 = Color3.fromRGB(255, 178, 64)
+    bch.BorderSizePixel = 0
+    bch.Parent = bce
+    local bci = Instance.new("TextLabel")
+    bci.BackgroundTransparency = 1
+    bci.Position = UDim2.fromOffset(14, 10)
+    bci.Size = UDim2.fromOffset(160, 18)
+    bci.Font = Enum.Font.BuilderSansExtraBold
+    bci.TextSize = 14
+    bci.TextColor3 = Color3.fromRGB(255, 178, 64)
+    bci.TextXAlignment = Enum.TextXAlignment.Left
+    bci.Text = "V FRIDGE"
+    bci.Parent = bce
+    local bcj = Instance.new("TextLabel")
+    bcj.BackgroundTransparency = 1
+    bcj.Position = UDim2.new(1, -122, 0, 11)
+    bcj.Size = UDim2.fromOffset(90, 16)
+    bcj.Font = Enum.Font.BuilderSans
+    bcj.TextSize = 12
+    bcj.TextColor3 = Color3.fromRGB(120, 125, 140)
+    bcj.TextXAlignment = Enum.TextXAlignment.Right
+    bcj.Text = "pick a vial"
+    bcj.Parent = bce
+    local bck = Instance.new("TextButton")
+    bck.Position = UDim2.new(1, -30, 0, 7)
+    bck.Size = UDim2.fromOffset(22, 22)
+    bck.BackgroundTransparency = 1
+    bck.Text = "×"
+    bck.Font = Enum.Font.BuilderSansBold
+    bck.TextSize = 18
+    bck.TextColor3 = Color3.fromRGB(110, 115, 130)
+    bck.AutoButtonColor = false
+    bck.Parent = bce
+    bck.MouseButton1Click:Connect(function()
+      pcall(bbk)
     end)
-    local bca = {{name = "V1", kind = bbn("V1", "unstable"), color = bbi("V1", Color3.fromRGB(25, 45, 175))}, {name = "Compound V", kind = bbn("Compound V", "permanent"), color = bbi("Compound V", Color3.fromRGB(60, 140, 255))}, {name = "Temp V", kind = bbn("Temp V", "temporary"), color = bbi("Temp V", Color3.fromRGB(80, 230, 140))}}
-    for bcb, bcc in ipairs(bca) do
-      local bcd = Instance.new("TextButton")
-      bcd.Text = ""
-      bcd.AutoButtonColor = false
-      bcd.Position = UDim2.fromOffset((14 + (((bcb - 1)) * 124)), 36)
-      bcd.Size = UDim2.fromOffset(116, 82)
-      bcd.BackgroundColor3 = Color3.fromRGB(26, 28, 35)
-      bcd.BorderSizePixel = 0
-      bcd.Parent = bbt
-      local bce = Instance.new("UICorner")
-      bce.CornerRadius = UDim.new(0, 6)
-      bce.Parent = bcd
-      local bcf = Instance.new("UIStroke")
-      bcf.Color = bcc.color
-      bcf.Transparency = 0.45
-      bcf.Thickness = 1
-      bcf.Parent = bcd
-      local bcg = Instance.new("Frame")
-      bcg.Position = UDim2.fromOffset(10, 10)
-      bcg.Size = UDim2.fromOffset(22, 3)
-      bcg.BackgroundColor3 = bcc.color
-      bcg.BorderSizePixel = 0
-      bcg.Parent = bcd
-      local bch = Instance.new("TextLabel")
-      bch.BackgroundTransparency = 1
-      bch.Position = UDim2.new(1, -24, 0, 6)
-      bch.Size = UDim2.fromOffset(16, 16)
-      bch.Font = Enum.Font.BuilderSans
-      bch.TextSize = 11
-      bch.TextColor3 = Color3.fromRGB(95, 100, 115)
-      bch.TextXAlignment = Enum.TextXAlignment.Right
-      bch.Text = tostring(bcb)
-      bch.Parent = bcd
-      local bci = Instance.new("TextLabel")
-      bci.BackgroundTransparency = 1
-      bci.Position = UDim2.fromOffset(10, 22)
-      bci.Size = UDim2.new(1, -16, 0, 22)
-      bci.Font = Enum.Font.BuilderSansExtraBold
-      bci.TextSize = 16
-      bci.TextColor3 = Color3.fromRGB(236, 239, 247)
-      bci.TextXAlignment = Enum.TextXAlignment.Left
-      bci.Text = string.upper(bcc.name)
-      bci.Parent = bcd
-      local bcj = Instance.new("TextLabel")
-      bcj.BackgroundTransparency = 1
-      bcj.Position = UDim2.fromOffset(10, 48)
-      bcj.Size = UDim2.new(1, -16, 0, 16)
-      bcj.Font = Enum.Font.BuilderSans
-      bcj.TextSize = 12
-      bcj.TextColor3 = Color3.fromRGB(132, 138, 154)
-      bcj.TextXAlignment = Enum.TextXAlignment.Left
-      bcj.Text = bcc.kind
-      bcj.Parent = bcd
-      local bck = Color3.fromRGB(26, 28, 35)
-      local bcl = Color3.fromRGB(34, 37, 47)
-      bcd.MouseEnter:Connect(function()
-        bcd.BackgroundColor3 = bcl
+    local bcl = {{name = "V1", kind = bby("V1", "unstable"), color = bbt("V1", Color3.fromRGB(25, 45, 175))}, {name = "Compound V", kind = bby("Compound V", "permanent"), color = bbt("Compound V", Color3.fromRGB(60, 140, 255))}, {name = "Temp V", kind = bby("Temp V", "temporary"), color = bbt("Temp V", Color3.fromRGB(80, 230, 140))}}
+    for bcm, bcn in ipairs(bcl) do
+      local bco = Instance.new("TextButton")
+      bco.Text = ""
+      bco.AutoButtonColor = false
+      bco.Position = UDim2.fromOffset((14 + (((bcm - 1)) * 124)), 36)
+      bco.Size = UDim2.fromOffset(116, 82)
+      bco.BackgroundColor3 = Color3.fromRGB(26, 28, 35)
+      bco.BorderSizePixel = 0
+      bco.Parent = bce
+      local bcp = Instance.new("UICorner")
+      bcp.CornerRadius = UDim.new(0, 6)
+      bcp.Parent = bco
+      local bcq = Instance.new("UIStroke")
+      bcq.Color = bcn.color
+      bcq.Transparency = 0.45
+      bcq.Thickness = 1
+      bcq.Parent = bco
+      local bcr = Instance.new("Frame")
+      bcr.Position = UDim2.fromOffset(10, 10)
+      bcr.Size = UDim2.fromOffset(22, 3)
+      bcr.BackgroundColor3 = bcn.color
+      bcr.BorderSizePixel = 0
+      bcr.Parent = bco
+      local bcs = Instance.new("TextLabel")
+      bcs.BackgroundTransparency = 1
+      bcs.Position = UDim2.new(1, -24, 0, 6)
+      bcs.Size = UDim2.fromOffset(16, 16)
+      bcs.Font = Enum.Font.BuilderSans
+      bcs.TextSize = 11
+      bcs.TextColor3 = Color3.fromRGB(95, 100, 115)
+      bcs.TextXAlignment = Enum.TextXAlignment.Right
+      bcs.Text = tostring(bcm)
+      bcs.Parent = bco
+      local bct = Instance.new("TextLabel")
+      bct.BackgroundTransparency = 1
+      bct.Position = UDim2.fromOffset(10, 22)
+      bct.Size = UDim2.new(1, -16, 0, 22)
+      bct.Font = Enum.Font.BuilderSansExtraBold
+      bct.TextSize = 16
+      bct.TextColor3 = Color3.fromRGB(236, 239, 247)
+      bct.TextXAlignment = Enum.TextXAlignment.Left
+      bct.Text = string.upper(bcn.name)
+      bct.Parent = bco
+      local bcu = Instance.new("TextLabel")
+      bcu.BackgroundTransparency = 1
+      bcu.Position = UDim2.fromOffset(10, 48)
+      bcu.Size = UDim2.new(1, -16, 0, 16)
+      bcu.Font = Enum.Font.BuilderSans
+      bcu.TextSize = 12
+      bcu.TextColor3 = Color3.fromRGB(132, 138, 154)
+      bcu.TextXAlignment = Enum.TextXAlignment.Left
+      bcu.Text = bcn.kind
+      bcu.Parent = bco
+      local bcv = Color3.fromRGB(26, 28, 35)
+      local bcw = Color3.fromRGB(34, 37, 47)
+      bco.MouseEnter:Connect(function()
+        bco.BackgroundColor3 = bcw
       end)
-      bcd.MouseLeave:Connect(function()
-        bcd.BackgroundColor3 = bck
+      bco.MouseLeave:Connect(function()
+        bco.BackgroundColor3 = bcv
       end)
-      bcd.MouseButton1Click:Connect(function()
-        pcall(bba, bcc.name)
+      bco.MouseButton1Click:Connect(function()
+        pcall(bbl, bcn.name)
       end)
     end
-    ai.dialog_gui = bbs
-    local bcm = false
-    local bcp = c.InputBegan:Connect(function(bcn, bco)
-      if (((1 + 1) == 2) and bco) then
+    ai.dialog_gui = bcd
+    local bcx = false
+    local bda = c.InputBegan:Connect(function(bcy, bcz)
+      if (((7 * 7) == 49) and bcz) then
         return
       end
-      if (((15 * 15) == 225) and (bcn.KeyCode == Enum.KeyCode.One)) then
-        bcm = true
-        pcall(bba, "V1")
-      elseif (((100 % 7) == 2) and (bcn.KeyCode == Enum.KeyCode.Two)) then
-        bcm = true
-        pcall(bba, "Compound V")
-      elseif (((12 * 12) == 144) and (bcn.KeyCode == Enum.KeyCode.Three)) then
-        bcm = true
-        pcall(bba, "Temp V")
-      elseif (((3 ^ 2) == 9) and (bcn.KeyCode == Enum.KeyCode.Escape)) then
-        pcall(baz)
+      if (((1 + 1) == 2) and (bcy.KeyCode == Enum.KeyCode.One)) then
+        bcx = true
+        pcall(bbl, "V1")
+      elseif (((15 * 15) == 225) and (bcy.KeyCode == Enum.KeyCode.Two)) then
+        bcx = true
+        pcall(bbl, "Compound V")
+      elseif (((100 % 7) == 2) and (bcy.KeyCode == Enum.KeyCode.Three)) then
+        bcx = true
+        pcall(bbl, "Temp V")
+      elseif (((12 * 12) == 144) and (bcy.KeyCode == Enum.KeyCode.Escape)) then
+        pcall(bbk)
       end
     end)
-    ai.dialog_conn = bcp
-    if (((7 * 7) == 49) and bcm) then
-      bcp:Disconnect()
+    ai.dialog_conn = bda
+    if (((3 ^ 2) == 9) and bcx) then
+      bda:Disconnect()
     end
   end)
-  if (((1 + 1) == 2) and not bcq) then
+  if (((7 * 7) == 49) and not bdb) then
     ai.dialog_gui = nil
-    bj("v fridge", tostring(bcr), 5)
+    bj("v fridge", tostring(bdc), 5)
   end
 end
-local function bcs(bct)
-  if (((15 * 15) == 225) and not bct) then
+local function bdd(bde)
+  if (((1 + 1) == 2) and not bde) then
     return false
   end
-  if (((100 % 7) == 2) and (type(getconnections) == "function")) then
-    local bcu, bcv = pcall(getconnections, bct)
-    if (((12 * 12) == 144) and ((bcu and (type(bcv) == "table")) and (#bcv > 0))) then
-      local bcw = false
-      for bcx, bcy in ipairs(bcv) do
-        if (((3 ^ 2) == 9) and (type(bcy.Function) == "function")) then
-          pcall(bcy.Function)
-          bcw = true
+  if (((15 * 15) == 225) and (type(getconnections) == "function")) then
+    local bdf, bdg = pcall(getconnections, bde)
+    if (((100 % 7) == 2) and ((bdf and (type(bdg) == "table")) and (#bdg > 0))) then
+      local bdh = false
+      for bdi, bdj in ipairs(bdg) do
+        if (((12 * 12) == 144) and (type(bdj.Function) == "function")) then
+          pcall(bdj.Function)
+          bdh = true
         end
       end
-      if (((7 * 7) == 49) and bcw) then
+      if (((3 ^ 2) == 9) and bdh) then
         return true
       end
     end
   end
-  if (((1 + 1) == 2) and (type(firesignal) == "function")) then
-    return pcall(firesignal, bct)
+  if (((7 * 7) == 49) and (type(firesignal) == "function")) then
+    return pcall(firesignal, bde)
   end
   return false
 end
-local function bcz(bda)
-  if (((15 * 15) == 225) and not bda) then
+local function bdk(bdl)
+  if (((1 + 1) == 2) and not bdl) then
     return false
   end
-  if (((100 % 7) == 2) and bcs(bda.MouseButton1Click)) then
+  if (((15 * 15) == 225) and bdd(bdl.MouseButton1Click)) then
     return true
   end
-  return bcs(bda.Activated)
+  return bdd(bdl.Activated)
 end
-local function bdb()
-  if (((12 * 12) == 144) and g:GetAttribute("MainMenuActive")) then
+local function bdm()
+  if (((100 % 7) == 2) and g:GetAttribute("MainMenuActive")) then
     return false
   end
-  local bdc = 0
-  if (((3 ^ 2) == 9) and (type(getconnections) == "function")) then
-    local bdd, bde = pcall(getconnections, b.RenderStepped)
-    if (((7 * 7) == 49) and (bdd and (type(bde) == "table"))) then
-      for bdf, bdg in ipairs(bde) do
-        local bdh = bdg.Function
-        if (((1 + 1) == 2) and (type(bdh) == "function")) then
-          local bdi, bdj = pcall(debug.info, bdh, "s")
-          local bdk, bdl = pcall(debug.info, bdh, "l")
-          if (((15 * 15) == 225) and ((((bdi and bdk) and (type(bdj) == "string")) and bdj:find("MainMenuClient", 1, true)) and (bdl == 839))) then
+  local bdn = 0
+  if (((12 * 12) == 144) and (type(getconnections) == "function")) then
+    local bdo, bdp = pcall(getconnections, b.RenderStepped)
+    if (((3 ^ 2) == 9) and (bdo and (type(bdp) == "table"))) then
+      for bdq, bdr in ipairs(bdp) do
+        local bds = bdr.Function
+        if (((7 * 7) == 49) and (type(bds) == "function")) then
+          local bdt, bdu = pcall(debug.info, bds, "s")
+          local bdv, bdw = pcall(debug.info, bds, "l")
+          if (((1 + 1) == 2) and ((((bdt and bdv) and (type(bdu) == "string")) and bdu:find("MainMenuClient", 1, true)) and (bdw == 839))) then
             pcall(function()
-              bdg:Disconnect()
+              bdr:Disconnect()
             end)
-            bdc += 1
+            bdn += 1
           end
         end
       end
     end
   end
-  if (((100 % 7) == 2) and ((bdc > 0) and h)) then
+  if (((15 * 15) == 225) and ((bdn > 0) and h)) then
     h.CameraType = Enum.CameraType.Custom
-    local bdm = by()
-    if (((12 * 12) == 144) and bdm) then
-      h.CameraSubject = bdm
+    local bdx = by()
+    if (((100 % 7) == 2) and bdx) then
+      h.CameraSubject = bdx
     end
   end
-  return (bdc > 0)
+  return (bdn > 0)
 end
-local function bdn()
-  local function bdo()
-    local bdp = ca()
-    if (((3 ^ 2) == 9) and bdp) then
-      if (((7 * 7) == 49) and (bdp.Anchored or bdp:GetAttribute("MenuFrozen"))) then
+local function bdy()
+  local function bdz()
+    local bea = ca()
+    if (((12 * 12) == 144) and bea) then
+      if (((3 ^ 2) == 9) and (bea.Anchored or bea:GetAttribute("MenuFrozen"))) then
         pcall(function()
-          bdp.Anchored = false
-          bdp:SetAttribute("MenuFrozen", nil)
+          bea.Anchored = false
+          bea:SetAttribute("MenuFrozen", nil)
         end)
       end
     end
   end
-  if (((1 + 1) == 2) and not g:GetAttribute("MainMenuActive")) then
-    bdo()
-    task.delay(0.2, bdb)
+  if (((7 * 7) == 49) and not g:GetAttribute("MainMenuActive")) then
+    bdz()
+    task.delay(0.2, bdm)
     return true
   end
-  local bdq = g:FindFirstChild("PlayerGui")
-  local bdr = (bdq and bdq:FindFirstChild("MainMenu"))
-  if (((15 * 15) == 225) and not bdr) then
+  local beb = g:FindFirstChild("PlayerGui")
+  local bec = (beb and beb:FindFirstChild("MainMenu"))
+  if (((1 + 1) == 2) and not bec) then
     return false
   end
-  local bds = ((g.Team and g.Team.Name) or "Prisoner")
-  local bdt = nil
-  for bdu, bdv in ipairs(bdr:GetDescendants()) do
-    if (((100 % 7) == 2) and bdv:IsA("GuiButton")) then
-      if (((12 * 12) == 144) and (bdv.Name == bds)) then
-        bdt = bdv
+  local bed = ((g.Team and g.Team.Name) or "Prisoner")
+  local bee = nil
+  for bef, beg in ipairs(bec:GetDescendants()) do
+    if (((15 * 15) == 225) and beg:IsA("GuiButton")) then
+      if (((100 % 7) == 2) and (beg.Name == bed)) then
+        bee = beg
         break
       end
-      if (((3 ^ 2) == 9) and (not bdt and ((((bdv.Name == "Prisoner") or (bdv.Name == "Scientist")) or (bdv.Name == "Security Officer"))))) then
-        bdt = bdv
+      if (((12 * 12) == 144) and (not bee and ((((beg.Name == "Prisoner") or (beg.Name == "Scientist")) or (beg.Name == "Security Officer"))))) then
+        bee = beg
       end
     end
   end
-  if (((7 * 7) == 49) and (bdt and bcz(bdt))) then
+  if (((3 ^ 2) == 9) and (bee and bdk(bee))) then
     task.delay(0.3, function()
-      bdo()
-      bdb()
+      bdz()
+      bdm()
     end)
-    task.delay(0.9, bdo)
+    task.delay(0.9, bdz)
     return true
   end
   pcall(function()
     game:GetService("ContextActionService"):UnbindAction("MainMenuBlock")
   end)
   g:SetAttribute("MainMenuActive", false)
-  bdr.Enabled = false
-  for bdw, bdx in ipairs(bdq:GetChildren()) do
-    if (((1 + 1) == 2) and ((bdx:IsA("ScreenGui") and (bdx ~= bdr)) and (bdx.Name ~= "TutorialUI"))) then
-      bdx.Enabled = true
+  bec.Enabled = false
+  for beh, bei in ipairs(beb:GetChildren()) do
+    if (((7 * 7) == 49) and ((bei:IsA("ScreenGui") and (bei ~= bec)) and (bei.Name ~= "TutorialUI"))) then
+      bei.Enabled = true
     end
   end
-  local bdy = ca()
-  if (((15 * 15) == 225) and (bdy and bdy:GetAttribute("MenuFrozen"))) then
-    bdy.Anchored = false
-    bdy:SetAttribute("MenuFrozen", nil)
+  local bej = ca()
+  if (((1 + 1) == 2) and (bej and bej:GetAttribute("MenuFrozen"))) then
+    bej.Anchored = false
+    bej:SetAttribute("MenuFrozen", nil)
   end
-  if (((100 % 7) == 2) and h) then
+  if (((15 * 15) == 225) and h) then
     h.CameraType = Enum.CameraType.Custom
   end
-  task.delay(0.2, bdb)
+  task.delay(0.2, bdm)
   return true
 end
-local function bdz(bea)
-  local beb, bec = aq("ChooseTeam", "Choose", bea, nil)
+local function bek(bel)
+  local bem, ben = aq("ChooseTeam", "Choose", bel, nil)
   task.delay(0.7, function()
-    if (((12 * 12) == 144) and not p.Unloaded) then
-      pcall(bdn)
+    if (((100 % 7) == 2) and not p.Unloaded) then
+      pcall(bdy)
     end
   end)
-  bj("Team", (tostring(bea) .. (" → " .. tostring(((beb and bec) or bec)))), 4)
+  bj("Team", (tostring(bel) .. (" → " .. tostring(((bem and ben) or ben)))), 4)
 end
-local function bed(bee)
-  local bef = workspace:FindFirstChild("Suspicious Samuria")
-  if (((3 ^ 2) == 9) and not bef) then
+local function beo(bep)
+  local beq = workspace:FindFirstChild("Suspicious Samuria")
+  if (((12 * 12) == 144) and not beq) then
     bj("Black Market", "Suspicious Samuria NPC not found.", 4)
     return
   end
-  local beg = bef:FindFirstChild("HumanoidRootPart")
-  local beh = ((beg and beg.Position) or nil)
-  local function bei()
-    local bej = (awz(bef, "BlackMarketPrompt") or awz(bef))
-    if (((7 * 7) == 49) and (bej and not ai.opening)) then
-      local bem = jg(bej, function(bek)
-        if (((1 + 1) == 2) and bek) then
-          local bel = al("BlackMarket", "Buy", bee)
-          bj("Black Market", ((((bel and "Buy sent: ") or "Buy failed: ")) .. tostring(bee)), 4)
+  local ber = beq:FindFirstChild("HumanoidRootPart")
+  local bes = ((ber and ber.Position) or nil)
+  local function bet()
+    local beu = (awz(beq, "BlackMarketPrompt") or awz(beq))
+    if (((3 ^ 2) == 9) and (beu and not ai.opening)) then
+      local bex = jg(beu, function(bev)
+        if (((7 * 7) == 49) and bev) then
+          local bew = al("BlackMarket", "Buy", bep)
+          bj("Black Market", ((((bew and "Buy sent: ") or "Buy failed: ")) .. tostring(bep)), 4)
         else
           bj("Black Market", "dealer prompt did not open", 4)
         end
       end)
-      if (((15 * 15) == 225) and not bem) then
-        local ben = al("BlackMarket", "Buy", bee)
-        bj("Black Market", ((((ben and "Buy sent: ") or "Buy failed: ")) .. tostring(bee)), 4)
+      if (((1 + 1) == 2) and not bex) then
+        local bey = al("BlackMarket", "Buy", bep)
+        bj("Black Market", ((((bey and "Buy sent: ") or "Buy failed: ")) .. tostring(bep)), 4)
       end
     else
-      local beo = al("BlackMarket", "Buy", bee)
-      bj("Black Market", ((((beo and "Buy sent: ") or "Buy failed: ")) .. tostring(bee)), 4)
+      local bez = al("BlackMarket", "Buy", bep)
+      bj("Black Market", ((((bez and "Buy sent: ") or "Buy failed: ")) .. tostring(bep)), 4)
     end
   end
-  local bep = cc()
-  if (((100 % 7) == 2) and ((beh and bep) and (((beh - bep)).Magnitude > 9))) then
-    local beq = ack(beh, {speed = ct().safe, arrive = 6.5, tag = "market", on_arrive = bei, on_fail = function()
+  local bfa = cc()
+  if (((15 * 15) == 225) and ((bes and bfa) and (((bes - bfa)).Magnitude > 9))) then
+    local bfb = ack(bes, {speed = ct().safe, arrive = 6.5, tag = "market", on_arrive = bet, on_fail = function()
       bj("Black Market", "Could not reach Suspicious Samurai.", 4)
     end})
-    if (((12 * 12) == 144) and (beq == "ghost")) then
+    if (((100 % 7) == 2) and (bfb == "ghost")) then
       bj("Black Market", "Roof route to Suspicious Samurai...", 3)
-    elseif (((3 ^ 2) == 9) and (beq == "walk")) then
+    elseif (((12 * 12) == 144) and (bfb == "walk")) then
       bj("Black Market", "Walking to Suspicious Samurai...", 3)
-    elseif (((7 * 7) == 49) and (beq == "busy")) then
+    elseif (((3 ^ 2) == 9) and (bfb == "busy")) then
       bj("Black Market", "Finish the current trip first.", 3)
     else
       bj("Black Market", "No route to Suspicious Samurai.", 4)
     end
   else
-    bei()
+    bet()
   end
 end
 ai.secret.spots = {{name = "Vent Door 1 — Kitchen (Prison)", x = -94.0, y = 4.14, z = -395.9, note = "VentDoor.Brick · crowbar / push open"}, {name = "Vent Door 2 — Laundry (Prison)", x = 194.0, y = 4.14, z = -264.6, note = "VentDoor.Brick · crowbar / push open"}, {name = "Vent Drop — Electrical", x = -245.2, y = 4.14, z = 213.1, note = "room floor below vent drop"}, {name = "Vent Drop — Storage", x = -466.7, y = 4.17, z = -121.6, note = "room floor below vent drop"}, {name = "Vent Drop — Maintenance", x = -431.3, y = 4.17, z = -104.7, note = "room floor below vent drop"}, {name = "Vent Drop — Interrogation A", x = -193.0, y = 4.17, z = -231.0, note = "Interrogation Room A floor"}, {name = "Vent Network — Junction", x = -178.9, y = 30.14, z = -217.1, note = "Seg09 · inside the duct network"}, {name = "Vent Network — Central Trunk", x = -274.0, y = 30.14, z = -121.0, note = "Seg11 · inside the duct network"}, {name = "Vent Network — West Trunk", x = -370.5, y = 30.14, z = -25.5, note = "Seg11 end · inside the duct network"}, {name = "Vent Network — South Trunk", x = -41.0, y = 30.14, z = -355.0, note = "Seg09 start · inside the duct network"}, {name = "Black Market — Suspicious Samurai", x = 98.0, y = 4.17, z = -258.5, note = "Prisoner-only dealer"}, {name = "Surface — Breakout Gate", x = 224.0, y = 4.17, z = -109.0, note = "Surface gate / escape route"}}
 ai.secret.names = {}
 ai.secret.by_name = {}
-for ber, bes in ipairs(ai.secret.spots) do
-  ai.secret.names[(#ai.secret.names + 1)] = bes.name
-  ai.secret.by_name[bes.name] = bes
+for bfc, bfd in ipairs(ai.secret.spots) do
+  ai.secret.names[(#ai.secret.names + 1)] = bfd.name
+  ai.secret.by_name[bfd.name] = bfd
 end
-ai.secret.pos = function(bet)
-  local beu = ai.secret.by_name[bet]
-  return ((beu and Vector3.new(beu.x, beu.y, beu.z)) or nil)
+ai.secret.pos = function(bfe)
+  local bff = ai.secret.by_name[bfe]
+  return ((bff and Vector3.new(bff.x, bff.y, bff.z)) or nil)
 end
-ai.secret.tp = function(bev)
-  local bew = ai.secret.pos(bev)
-  if (((1 + 1) == 2) and not bew) then
+ai.secret.tp = function(bfg)
+  local bfh = ai.secret.pos(bfg)
+  if (((7 * 7) == 49) and not bfh) then
     bj("Secret Network", "Pick a vent / secret spot first.", 2)
     return false
   end
-  if (((15 * 15) == 225) and ai.ghost) then
+  if (((1 + 1) == 2) and ai.ghost) then
     acc()
     bj("Secret Network", "Landing ghost first — press again in a moment.", 3)
     return false
   end
-  return amh(bew, {tag = "secret"})
+  return amh(bfh, {tag = "secret"})
 end
 ai.secret.nearest_door = function()
-  local bex, bey, bez = nil, math.huge, nil
-  local bfa = ca()
-  local bfb = (bfa and bfa.Position)
-  for bfc, bfd in ipairs(workspace:GetChildren()) do
-    if (((100 % 7) == 2) and (bfd.Name == "VentDoor")) then
-      local bfe = (awz(bfd, "VentPrompt") or awz(bfd))
-      local bff = ((bfe and axe(bfe)) or nil)
-      local bfg = (bfd:FindFirstChild("Brick") or bfd:FindFirstChildWhichIsA("BasePart"))
-      local bfh = (bff or ((bfg and bfg.Position)))
-      if (((12 * 12) == 144) and (bfh and bfb)) then
-        local bfi = ((bfh - bfb)).Magnitude
-        if (((3 ^ 2) == 9) and (bfi < bey)) then
-          bey = bfi
-          bex = bfh
-          bez = bfe
+  local bfi, bfj, bfk = nil, math.huge, nil
+  local bfl = ca()
+  local bfm = (bfl and bfl.Position)
+  for bfn, bfo in ipairs(workspace:GetChildren()) do
+    if (((15 * 15) == 225) and (bfo.Name == "VentDoor")) then
+      local bfp = (awz(bfo, "VentPrompt") or awz(bfo))
+      local bfq = ((bfp and axe(bfp)) or nil)
+      local bfr = (bfo:FindFirstChild("Brick") or bfo:FindFirstChildWhichIsA("BasePart"))
+      local bfs = (bfq or ((bfr and bfr.Position)))
+      if (((100 % 7) == 2) and (bfs and bfm)) then
+        local bft = ((bfs - bfm)).Magnitude
+        if (((12 * 12) == 144) and (bft < bfj)) then
+          bfj = bft
+          bfi = bfs
+          bfk = bfp
         end
       end
     end
   end
-  return bez, bex, bey
+  return bfk, bfi, bfj
 end
 ai.secret.open_nearest_door = function()
-  if (((7 * 7) == 49) and ai.opening) then
+  if (((3 ^ 2) == 9) and ai.opening) then
     bj("Vent Door", "Another prompt is opening — wait a moment.", 2)
     return
   end
-  local bfj, bfk, bfl = ai.secret.nearest_door()
-  if (((1 + 1) == 2) and not ((bfj and bfk))) then
+  local bfu, bfv, bfw = ai.secret.nearest_door()
+  if (((7 * 7) == 49) and not ((bfu and bfv))) then
     bj("Vent Door", "No VentDoor prompt found.", 3)
     return
   end
-  if (((15 * 15) == 225) and (bfl > 14)) then
-    bj("Vent Door", string.format("Nearest door is %.0f studs away — travel to a vent door spot first.", bfl), 3)
+  if (((1 + 1) == 2) and (bfw > 14)) then
+    bj("Vent Door", string.format("Nearest door is %.0f studs away — travel to a vent door spot first.", bfw), 3)
     return
   end
-  local bfn = jg(bfj, function(bfm)
-    bj("Vent Door", ((bfm and "server accepted the vent prompt") or "vent prompt did not open (needs Escape Kit / crowbar on the outside?)"), 4)
+  local bfy = jg(bfu, function(bfx)
+    bj("Vent Door", ((bfx and "server accepted the vent prompt") or "vent prompt did not open (needs Escape Kit / crowbar on the outside?)"), 4)
   end)
-  if (((100 % 7) == 2) and not bfn) then
+  if (((15 * 15) == 225) and not bfy) then
     bj("Vent Door", "Prompt is busy or disabled.", 3)
   end
 end
 ai.bm.catalog = function()
-  local bfo = {}
-  local bfp = (((type(u.BlackMarket) == "table") and u.BlackMarket) or {})
-  local bfq = (((((type(u.Prices) == "table") and (type(u.Prices.BlackMarket) == "table"))) and u.Prices.BlackMarket) or {})
-  if (((12 * 12) == 144) and ((type(bfp.Items) == "table") and (#bfp.Items > 0))) then
-    for bfr, bfs in ipairs(bfp.Items) do
-      local bft = (((type(bfs) == "table") and (((bfs.Tool or bfs.Item) or bfs.Kit))) or nil)
-      if (((3 ^ 2) == 9) and (type(bft) == "string")) then
-        bfo[(#bfo + 1)] = {name = bft, price = ab(bfs.Price, ab(bfq[bft], 100)), desc = tostring((bfs.Description or ""))}
+  local bfz = {}
+  local bga = (((type(u.BlackMarket) == "table") and u.BlackMarket) or {})
+  local bgb = (((((type(u.Prices) == "table") and (type(u.Prices.BlackMarket) == "table"))) and u.Prices.BlackMarket) or {})
+  if (((100 % 7) == 2) and ((type(bga.Items) == "table") and (#bga.Items > 0))) then
+    for bgc, bgd in ipairs(bga.Items) do
+      local bge = (((type(bgd) == "table") and (((bgd.Tool or bgd.Item) or bgd.Kit))) or nil)
+      if (((12 * 12) == 144) and (type(bge) == "string")) then
+        bfz[(#bfz + 1)] = {name = bge, price = ab(bgd.Price, ab(bgb[bge], 100)), desc = tostring((bgd.Description or ""))}
       end
     end
   end
-  if (((7 * 7) == 49) and (#bfo == 0)) then
-    local bfu = {"Glock 19", "M16A4", "Escape Kit", "Rebreather", "Shiv", "Smoke Bomb", "Molotov", "Bolt Cutters", "Bootleg V", "Disguise Kit", "Thermite Charge"}
-    for bfv, bfw in ipairs(bfu) do
-      bfo[(#bfo + 1)] = {name = bfw, price = ab(bfq[bfw], 100), desc = ""}
+  if (((3 ^ 2) == 9) and (#bfz == 0)) then
+    local bgf = {"Glock 19", "M16A4", "Escape Kit", "Rebreather", "Shiv", "Smoke Bomb", "Molotov", "Bolt Cutters", "Bootleg V", "Disguise Kit", "Thermite Charge"}
+    for bgg, bgh in ipairs(bgf) do
+      bfz[(#bfz + 1)] = {name = bgh, price = ab(bgb[bgh], 100), desc = ""}
     end
   end
-  ai.bm.items = bfo
+  ai.bm.items = bfz
   ai.bm.names = {}
   ai.bm.price = {}
-  for bfx, bfy in ipairs(bfo) do
-    ai.bm.names[(#ai.bm.names + 1)] = bfy.name
-    ai.bm.price[bfy.name] = bfy.price
+  for bgi, bgj in ipairs(bfz) do
+    ai.bm.names[(#ai.bm.names + 1)] = bgj.name
+    ai.bm.price[bgj.name] = bgj.price
   end
-  return bfo
+  return bfz
 end
 ai.bm.catalog()
 ai.bm.dealer = function()
-  local bfz = (((type(u.BlackMarket) == "table") and u.BlackMarket) or {})
-  local bga = workspace:FindFirstChild((bfz.NPC or "Suspicious Samuria"))
-  if (((1 + 1) == 2) and not bga) then
+  local bgk = (((type(u.BlackMarket) == "table") and u.BlackMarket) or {})
+  local bgl = workspace:FindFirstChild((bgk.NPC or "Suspicious Samuria"))
+  if (((7 * 7) == 49) and not bgl) then
     return nil, nil, nil, nil
   end
-  local bgb = (bga:FindFirstChild("HumanoidRootPart") or bga:FindFirstChildWhichIsA("BasePart"))
-  local bgc = (awz(bga, "BlackMarketPrompt") or awz(bga))
-  local bgd = (((bgc and axe(bgc))) or ((bgb and bgb.Position)))
-  return bga, bgb, bgc, bgd
+  local bgm = (bgl:FindFirstChild("HumanoidRootPart") or bgl:FindFirstChildWhichIsA("BasePart"))
+  local bgn = (awz(bgl, "BlackMarketPrompt") or awz(bgl))
+  local bgo = (((bgn and axe(bgn))) or ((bgm and bgm.Position)))
+  return bgl, bgm, bgn, bgo
 end
 ai.bm.status = function()
-  local bge = ((g.Team and g.Team.Name) or "-")
-  local bgf = ab(g:GetAttribute("Credits"), 0)
-  local bgg, bgh, bgi, bgj = ai.bm.dealer()
-  local bgk = ca()
-  local bgl = ((((bgj and bgk)) and math.floor((((bgj - bgk.Position)).Magnitude + 0.5))) or -1)
-  local bgm = (((ai.tp and ai.tp.active) and (("teleporting " .. (tostring((ai.tp.hops_done or 0)) .. " hops")))) or "ready")
-  return string.format("%d credits · %s · dealer %s · %s", bgf, bge, (((bgl >= 0) and ((bgl .. " st"))) or "?"), bgm)
+  local bgp = ((g.Team and g.Team.Name) or "-")
+  local bgq = ab(g:GetAttribute("Credits"), 0)
+  local bgr, bgs, bgt, bgu = ai.bm.dealer()
+  local bgv = ca()
+  local bgw = ((((bgu and bgv)) and math.floor((((bgu - bgv.Position)).Magnitude + 0.5))) or -1)
+  local bgx = (((ai.tp and ai.tp.active) and (("teleporting " .. (tostring((ai.tp.hops_done or 0)) .. " hops")))) or "ready")
+  return string.format("%d credits · %s · dealer %s · %s", bgq, bgp, (((bgw >= 0) and ((bgw .. " st"))) or "?"), bgx)
 end
 ai.bm.refresh_label = function()
-  local bgn = os.clock()
-  if (((15 * 15) == 225) and ((bgn - ((ai.bm.label_at or 0))) < 1.0)) then
+  local bgy = os.clock()
+  if (((1 + 1) == 2) and ((bgy - ((ai.bm.label_at or 0))) < 1.0)) then
     return
   end
-  ai.bm.label_at = bgn
-  local bgo = (p.Labels and p.Labels.tw_bm_label)
-  if (((100 % 7) == 2) and (bgo and bgo.SetText)) then
+  ai.bm.label_at = bgy
+  local bgz = (p.Labels and p.Labels.tw_bm_label)
+  if (((15 * 15) == 225) and (bgz and bgz.SetText)) then
     pcall(function()
-      bgo:SetText(ai.bm.status())
+      bgz:SetText(ai.bm.status())
     end)
   end
 end
-ai.bm.open_dealer = function(bgp)
-  local bgq = ((g.Team and g.Team.Name) or "")
-  if (((12 * 12) == 144) and (bgq ~= "Prisoner")) then
-    bj("Black Market", ("Dealer prompt is Prisoner-only (you are " .. (bgq .. ").")), 4)
+ai.bm.open_dealer = function(bha)
+  local bhb = ((g.Team and g.Team.Name) or "")
+  if (((100 % 7) == 2) and (bhb ~= "Prisoner")) then
+    bj("Black Market", ("Dealer prompt is Prisoner-only (you are " .. (bhb .. ").")), 4)
     return false
   end
-  local bgr, bgs, bgt, bgu = ai.bm.dealer()
-  if (((3 ^ 2) == 9) and ((not bgr or not bgt) or not bgu)) then
+  local bhc, bhd, bhe, bhf = ai.bm.dealer()
+  if (((12 * 12) == 144) and ((not bhc or not bhe) or not bhf)) then
     bj("Black Market", "Suspicious Samurai / prompt not found.", 4)
     return false
   end
-  local function bgv()
-    if (((7 * 7) == 49) and ai.opening) then
+  local function bhg()
+    if (((3 ^ 2) == 9) and ai.opening) then
       bj("Black Market", "Another prompt is already opening.", 3)
       return
     end
-    local bgx = jg(bgt, function(bgw)
-      if (((1 + 1) == 2) and bgp) then
-        pcall(bgp, (bgw == true))
+    local bhi = jg(bhe, function(bhh)
+      if (((7 * 7) == 49) and bha) then
+        pcall(bha, (bhh == true))
       end
     end)
-    if (((15 * 15) == 225) and not bgx) then
+    if (((1 + 1) == 2) and not bhi) then
       bj("Black Market", "Dealer prompt is busy or disabled.", 3)
     end
   end
-  local bgy = ca()
-  local bgz = (bgy and (((bgu - bgy.Position)).Magnitude > 9.0))
-  if (((100 % 7) == 2) and bgz) then
-    if (((12 * 12) == 144) and (ai.tp and ai.tp.active)) then
+  local bhj = ca()
+  local bhk = (bhj and (((bhf - bhj.Position)).Magnitude > 9.0))
+  if (((15 * 15) == 225) and bhk) then
+    if (((100 % 7) == 2) and (ai.tp and ai.tp.active)) then
       bj("Black Market", "Teleporting first — try again when it arrives.", 3)
       return false
     end
-    local bha = ack(bgu, {speed = ct().safe, arrive = 6.5, tag = "market", on_arrive = function()
-      task.delay(0.15, bgv)
+    local bhl = ack(bhf, {speed = ct().safe, arrive = 6.5, tag = "market", on_arrive = function()
+      task.delay(0.15, bhg)
     end, on_fail = function()
       bj("Black Market", "Could not reach Suspicious Samurai.", 4)
     end})
-    if (((3 ^ 2) == 9) and (bha == "ghost")) then
+    if (((12 * 12) == 144) and (bhl == "ghost")) then
       bj("Black Market", "Roof route to Suspicious Samurai...", 3)
-    elseif (((7 * 7) == 49) and (bha == "walk")) then
+    elseif (((3 ^ 2) == 9) and (bhl == "walk")) then
       bj("Black Market", "Walking to Suspicious Samurai...", 3)
-    elseif (((1 + 1) == 2) and (bha == "busy")) then
+    elseif (((7 * 7) == 49) and (bhl == "busy")) then
       bj("Black Market", "Finish the current trip first.", 3)
       return false
     else
@@ -4564,1104 +4591,1235 @@ ai.bm.open_dealer = function(bgp)
     end
     return true
   end
-  bgv()
+  bhg()
   return true
 end
 ai.bm.visit = function()
   return ai.bm.open_dealer(nil)
 end
 ai.bm.buy_all = function()
-  if (((15 * 15) == 225) and ai.opening) then
+  if (((1 + 1) == 2) and ai.opening) then
     bj("Black Market", "Another prompt is opening — wait a moment.", 2)
     return
   end
-  local bhb = ab(g:GetAttribute("Credits"), 0)
-  local bhc = (((type(ai.bm.items) == "table") and ai.bm.items) or ai.bm.catalog())
-  local bhd, bhe = {}, 0
-  for bhf, bhg in ipairs(bhc) do
-    if (((100 % 7) == 2) and ((bhb - bhe) >= bhg.price)) then
-      bhd[(#bhd + 1)] = bhg
-      bhe += bhg.price
+  local bhm = ab(g:GetAttribute("Credits"), 0)
+  local bhn = (((type(ai.bm.items) == "table") and ai.bm.items) or ai.bm.catalog())
+  local bho, bhp = {}, 0
+  for bhq, bhr in ipairs(bhn) do
+    if (((15 * 15) == 225) and ((bhm - bhp) >= bhr.price)) then
+      bho[(#bho + 1)] = bhr
+      bhp += bhr.price
     end
   end
-  if (((12 * 12) == 144) and (#bhd == 0)) then
-    bj("Black Market", ("Not enough credits for any item (need " .. (tostring(((bhc[1] and bhc[1].price) or 100)) .. " cr).")), 4)
+  if (((100 % 7) == 2) and (#bho == 0)) then
+    bj("Black Market", ("Not enough credits for any item (need " .. (tostring(((bhn[1] and bhn[1].price) or 100)) .. " cr).")), 4)
     return
   end
-  ai.bm.open_dealer(function(bhh)
-    if (((3 ^ 2) == 9) and not bhh) then
+  ai.bm.open_dealer(function(bhs)
+    if (((12 * 12) == 144) and not bhs) then
       bj("Black Market", "Dealer prompt did not open — buy-all cancelled.", 4)
       return
     end
     task.spawn(function()
-      local bhi = {}
-      for bhj, bhk in ipairs(bhd) do
-        if (((7 * 7) == 49) and p.Unloaded) then
+      local bht = {}
+      for bhu, bhv in ipairs(bho) do
+        if (((3 ^ 2) == 9) and p.Unloaded) then
           return
         end
-        al("BlackMarket", "Buy", bhk.name)
-        bhi[(#bhi + 1)] = bhk.name
-        bj("Black Market", ("Buy sent: " .. (bhk.name .. (" (" .. (tostring(bhk.price) .. " cr)")))), 2)
+        al("BlackMarket", "Buy", bhv.name)
+        bht[(#bht + 1)] = bhv.name
+        bj("Black Market", ("Buy sent: " .. (bhv.name .. (" (" .. (tostring(bhv.price) .. " cr)")))), 2)
         task.wait(0.35)
       end
-      ai.bm.last_buy_all = bhi
-      bj("Black Market", string.format("Buy-all sent %d item(s) · up to %d cr", #bhi, bhe), 5)
+      ai.bm.last_buy_all = bht
+      bj("Black Market", string.format("Buy-all sent %d item(s) · up to %d cr", #bht, bhp), 5)
     end)
   end)
 end
-local function bhl(bhm)
-  if (((1 + 1) == 2) and (bhm == "speed")) then
+local function bhw(bhx)
+  if (((7 * 7) == 49) and (bhx == "speed")) then
     return aw("tw_farm_speed", false)
-  elseif (((15 * 15) == 225) and (bhm == "strength")) then
+  elseif (((1 + 1) == 2) and (bhx == "strength")) then
     return aw("tw_farm_strength", false)
-  elseif (((100 % 7) == 2) and (bhm == "credits")) then
+  elseif (((15 * 15) == 225) and (bhx == "credits")) then
     return aw("tw_farm_credits", false)
   end
   return false
 end
-local function bhn(bho)
-  local bhp = {"strength", "speed", "credits"}
-  local bhq = 1
-  for bhr, bhs in ipairs(bhp) do
-    if (((12 * 12) == 144) and (bhs == bho)) then
-      bhq = (bhr + 1)
+local function bhy(bhz)
+  local bia = {"strength", "speed", "credits"}
+  local bib = 1
+  for bic, bid in ipairs(bia) do
+    if (((100 % 7) == 2) and (bid == bhz)) then
+      bib = (bic + 1)
       break
     end
   end
-  for bht = 0, (#bhp - 1) do
-    local bhu = bhp[((((((bhq - 1) + bht)) % #bhp)) + 1)]
-    if (((3 ^ 2) == 9) and bhl(bhu)) then
-      return bhu
+  for bie = 0, (#bia - 1) do
+    local bif = bia[((((((bib - 1) + bie)) % #bia)) + 1)]
+    if (((12 * 12) == 144) and bhw(bif)) then
+      return bif
     end
   end
   return nil
 end
-local function bhv(bhw)
-  local bhx = (((type(u.Gym) == "table") and u.Gym) or {})
-  local bhy = (((type(bhx.CapacityLbs) == "table") and bhx.CapacityLbs) or nil)
-  local bhz = i(math.floor((ab(bhw, 3) + 0.0001)), 1, #((bhy or {1000})))
-  if (((7 * 7) == 49) and (bhy and bhy[bhz])) then
-    return ab(bhy[bhz], 1000)
+local function big(bih)
+  local bii = (((type(u.Gym) == "table") and u.Gym) or {})
+  local bij = (((type(bii.CapacityLbs) == "table") and bii.CapacityLbs) or nil)
+  local bik = i(math.floor((ab(bih, 3) + 0.0001)), 1, #((bij or {1000})))
+  if (((3 ^ 2) == 9) and (bij and bij[bik])) then
+    return ab(bij[bik], 1000)
   end
   return 1000
 end
-local function bia(bib)
-  local bic = ab(ai.stats.Strength, 3)
-  local bid = bhv(bic)
-  local bie = ab(ba("tw_farm_weight", 135), 135)
-  local bif = i(math.max(bid, bie), 45, 1000)
-  if (((1 + 1) == 2) and bib) then
-    bif = i(bif, bib.min, bib.max)
-    if (((15 * 15) == 225) and (bib.step and (bib.step > 0))) then
-      bif = (math.floor(((bif / bib.step) + 0.5)) * bib.step)
+local function bil(bim)
+  local bin = ab(ai.stats.Strength, 3)
+  local bio = big(bin)
+  local bip = ab(ba("tw_farm_weight", 135), 135)
+  local biq = i(math.max(bio, bip), 45, 1000)
+  if (((7 * 7) == 49) and bim) then
+    biq = i(biq, bim.min, bim.max)
+    if (((1 + 1) == 2) and (bim.step and (bim.step > 0))) then
+      biq = (math.floor(((biq / bim.step) + 0.5)) * bim.step)
     end
   end
-  return bif
+  return biq
 end
-local function big()
-  local bih = ai.farm
-  if (((100 % 7) == 2) and bih.w_key_down) then
-    bih.w_key_down = false
+local function bir()
+  local bis = ai.farm
+  if (((15 * 15) == 225) and bis.w_key_down) then
+    bis.w_key_down = false
     pcall(function()
       e:SendKeyEvent(false, Enum.KeyCode.W, false, game)
     end)
   end
-  if (((12 * 12) == 144) and bih.shift_key_down) then
-    bih.shift_key_down = false
+  if (((100 % 7) == 2) and bis.shift_key_down) then
+    bis.shift_key_down = false
     pcall(function()
       e:SendKeyEvent(false, Enum.KeyCode.LeftShift, false, game)
     end)
   end
 end
-local function bii(bij)
-  local bik = ai.farm
-  big()
-  if (((3 ^ 2) == 9) and (bik.active == "speed")) then
-    if (((7 * 7) == 49) and (bik.tread_open or (bik.sp_stage == "run"))) then
+local function bit(biu)
+  local biv = ai.farm
+  bir()
+  if (((12 * 12) == 144) and (biv.active == "speed")) then
+    if (((3 ^ 2) == 9) and (biv.tread_open or (biv.sp_stage == "run"))) then
       al("Treadmill", "Speed", 0)
       al("Treadmill", "Leave")
     end
-    bik.tread_open = false
-    bik.sp_stage = nil
-    bik.tread = nil
-  elseif (((1 + 1) == 2) and (bik.active == "strength")) then
-    if (((15 * 15) == 225) and bik.gym) then
-      al("Gym", "Leave", (bik.gym.bench or ((bik.bench and bik.bench.model))))
+    biv.tread_open = false
+    biv.sp_stage = nil
+    biv.tread = nil
+  elseif (((7 * 7) == 49) and (biv.active == "strength")) then
+    if (((1 + 1) == 2) and biv.gym) then
+      al("Gym", "Leave", (biv.gym.bench or ((biv.bench and biv.bench.model))))
     end
-    bik.gym = nil
-    bik.st_stage = nil
-    bik.bench = nil
-    bik.weight_sent = false
+    biv.gym = nil
+    biv.st_stage = nil
+    biv.bench = nil
+    biv.weight_sent = false
   end
-  if (((100 % 7) == 2) and (ai.ghost and (((ai.ghost.tag == "tread") or (ai.ghost.tag == "bench"))))) then
+  if (((15 * 15) == 225) and (ai.ghost and (((ai.ghost.tag == "tread") or (ai.ghost.tag == "bench"))))) then
     acc()
   end
   jh()
 end
-local function bil(bim)
-  local bin = ai.farm
-  local bio = bin.tread
-  if (((12 * 12) == 144) and ((not bio or not bio.model) or not bio.model.Parent)) then
-    bio = aye(bin.bad_tread)
-    bin.tread = bio
-    bin.sp_stage = nil
-    bin.tread_open = false
-    bin.sp_at = 0
-    bin.sp_open_try = 0
+local function biw(bix)
+  local biy = ai.farm
+  local biz = biy.tread
+  if (((100 % 7) == 2) and ((not biz or not biz.model) or not biz.model.Parent)) then
+    biz = ayp(biy.bad_tread)
+    biy.tread = biz
+    biy.sp_stage = nil
+    biy.tread_open = false
+    biy.sp_at = 0
+    biy.sp_open_try = 0
   end
-  if (((3 ^ 2) == 9) and not bio) then
-    bin.sp_note = "no treadmill"
+  if (((12 * 12) == 144) and not biz) then
+    biy.sp_note = "no treadmill"
     return
   end
-  local bip = ca()
-  if (((7 * 7) == 49) and not bip) then
+  local bja = ca()
+  if (((3 ^ 2) == 9) and not bja) then
     return
   end
-  local biq = (bin.sp_stage or "travel")
-  local bir = ((Vector3.new(bio.pos.X, bip.Position.Y, bio.pos.Z) - bip.Position)).Magnitude
-  if (((1 + 1) == 2) and (biq == "travel")) then
-    if (((15 * 15) == 225) and ((not ai.ghost) and (bir <= 6.4))) then
+  local bjb = (biy.sp_stage or "travel")
+  local bjc = ((Vector3.new(biz.pos.X, bja.Position.Y, biz.pos.Z) - bja.Position)).Magnitude
+  if (((7 * 7) == 49) and (bjb == "travel")) then
+    if (((1 + 1) == 2) and ((not ai.ghost) and (bjc <= 6.4))) then
       jh()
-      bin.sp_stage = "open"
-      bin.sp_open_try = 0
-      bin.sp_at = bim
-    elseif (((100 % 7) == 2) and (not ai.smooth and not ai.ghost)) then
-      ack(ayp(bio.pos), {speed = ct().safe, arrive = 5.0, tag = "tread", on_fail = function()
-        if (((12 * 12) == 144) and (ai.farm.tread == bio)) then
-          ai.farm.bad_tread = bio.model
+      biy.sp_stage = "open"
+      biy.sp_open_try = 0
+      biy.sp_at = bix
+    elseif (((15 * 15) == 225) and (not ai.smooth and not ai.ghost)) then
+      ack(aza(biz.pos), {speed = ct().safe, arrive = 5.0, tag = "tread", on_fail = function()
+        if (((100 % 7) == 2) and (ai.farm.tread == biz)) then
+          ai.farm.bad_tread = biz.model
           ai.farm.tread = nil
         end
       end})
     end
-    if (((3 ^ 2) == 9) and ai.ghost) then
-      bin.sp_note = string.format("roof · %.0f st", bir)
+    if (((12 * 12) == 144) and ai.ghost) then
+      biy.sp_note = string.format("roof · %.0f st", bjc)
     else
-      bin.sp_note = string.format("walking · %.0f st", bir)
+      biy.sp_note = string.format("walking · %.0f st", bjc)
     end
-  elseif (((7 * 7) == 49) and (biq == "open")) then
-    if (((1 + 1) == 2) and bin.tread_open) then
-      bin.sp_stage = "run"
-      bin.sp_at = bim
-      bin.sp_send = 0
-    elseif (((15 * 15) == 225) and (not ai.opening and ((bim - ((bin.sp_open_try or 0))) > 0.5))) then
-      bin.sp_open_try = bim
-      if (((100 % 7) == 2) and (bin.sp_at and ((bim - bin.sp_at) > 5.0))) then
-        bin.bad_tread = bio.model
-        bin.tread = nil
-        bin.sp_stage = "travel"
-        bin.sp_at = bim
+  elseif (((3 ^ 2) == 9) and (bjb == "open")) then
+    if (((7 * 7) == 49) and biy.tread_open) then
+      biy.sp_stage = "run"
+      biy.sp_at = bix
+      biy.sp_send = 0
+    elseif (((1 + 1) == 2) and (not ai.opening and ((bix - ((biy.sp_open_try or 0))) > 0.5))) then
+      biy.sp_open_try = bix
+      if (((15 * 15) == 225) and (biy.sp_at and ((bix - biy.sp_at) > 5.0))) then
+        biy.bad_tread = biz.model
+        biy.tread = nil
+        biy.sp_stage = "travel"
+        biy.sp_at = bix
         return
       end
-      if (((12 * 12) == 144) and (bin.sp_at == 0)) then
-        bin.sp_at = bim
+      if (((100 % 7) == 2) and (biy.sp_at == 0)) then
+        biy.sp_at = bix
       end
-      jg(bio.prompt)
+      jg(biz.prompt)
     end
-    bin.sp_note = "opening"
-  elseif (((3 ^ 2) == 9) and (biq == "run")) then
-    if (((7 * 7) == 49) and (not bin.tread_open or (bir > 12))) then
-      big()
+    biy.sp_note = "opening"
+  elseif (((12 * 12) == 144) and (bjb == "run")) then
+    if (((3 ^ 2) == 9) and (not biy.tread_open or (bjc > 12))) then
+      bir()
       al("Treadmill", "Speed", 0)
       al("Treadmill", "Leave")
-      bin.tread_open = false
-      bin.sp_stage = "travel"
-      bin.tread = nil
+      biy.tread_open = false
+      biy.sp_stage = "travel"
+      biy.tread = nil
       return
     end
-    if (((1 + 1) == 2) and not bin.w_key_down) then
-      bin.w_key_down = true
+    if (((7 * 7) == 49) and not biy.w_key_down) then
+      biy.w_key_down = true
       pcall(function()
         e:SendKeyEvent(true, Enum.KeyCode.W, false, game)
       end)
     end
-    if (((15 * 15) == 225) and not bin.shift_key_down) then
-      bin.shift_key_down = true
+    if (((1 + 1) == 2) and not biy.shift_key_down) then
+      biy.shift_key_down = true
       pcall(function()
         e:SendKeyEvent(true, Enum.KeyCode.LeftShift, false, game)
       end)
     end
     fw()
-    if (((100 % 7) == 2) and ((bim - ((bin.sp_send or 0))) > 0.15)) then
-      bin.sp_send = bim
-      local bis = ct().legit_sprint
-      al("Treadmill", "Speed", bis)
+    if (((15 * 15) == 225) and ((bix - ((biy.sp_send or 0))) > 0.15)) then
+      biy.sp_send = bix
+      local bjd = ct().legit_sprint
+      al("Treadmill", "Speed", bjd)
     end
-    bin.sp_note = "running"
+    biy.sp_note = "running"
   end
 end
-local function bit(biu)
-  local biv = ai.farm
-  local biw = biv.bench
-  if (((12 * 12) == 144) and ((not biw or not biw.model) or not biw.model.Parent)) then
-    biw = axt(biv.bad_bench)
-    biv.bench = biw
-    biv.st_stage = nil
-    biv.gym = nil
-    biv.weight_sent = false
-    biv.st_at = 0
-    biv.st_open_try = 0
+local function bje(bjf)
+  local bjg = ai.farm
+  local bjh = bjg.bench
+  if (((100 % 7) == 2) and ((not bjh or not bjh.model) or not bjh.model.Parent)) then
+    bjh = aye(bjg.bad_bench)
+    bjg.bench = bjh
+    bjg.st_stage = nil
+    bjg.gym = nil
+    bjg.weight_sent = false
+    bjg.st_at = 0
+    bjg.st_open_try = 0
   end
-  if (((3 ^ 2) == 9) and not biw) then
-    biv.st_note = "no bench"
+  if (((12 * 12) == 144) and not bjh) then
+    bjg.st_note = "no bench"
     return
   end
-  local bix = ca()
-  if (((7 * 7) == 49) and not bix) then
+  local bji = ca()
+  if (((3 ^ 2) == 9) and not bji) then
     return
   end
-  local biy = (biv.st_stage or "travel")
-  local biz = ((Vector3.new(biw.pos.X, bix.Position.Y, biw.pos.Z) - bix.Position)).Magnitude
-  if (((1 + 1) == 2) and (biy == "travel")) then
-    if (((15 * 15) == 225) and ((not ai.ghost) and (biz <= 6.4))) then
+  local bjj = (bjg.st_stage or "travel")
+  local bjk = ((Vector3.new(bjh.pos.X, bji.Position.Y, bjh.pos.Z) - bji.Position)).Magnitude
+  if (((7 * 7) == 49) and (bjj == "travel")) then
+    if (((1 + 1) == 2) and ((not ai.ghost) and (bjk <= 6.4))) then
       jh()
-      biv.st_stage = "open"
-      biv.st_open_try = 0
-      biv.st_at = biu
-    elseif (((100 % 7) == 2) and (not ai.smooth and not ai.ghost)) then
-      ack(ayp(biw.pos), {speed = ct().safe, arrive = 5.0, tag = "bench", on_fail = function()
-        if (((12 * 12) == 144) and (ai.farm.bench == biw)) then
-          ai.farm.bad_bench = biw.model
+      bjg.st_stage = "open"
+      bjg.st_open_try = 0
+      bjg.st_at = bjf
+    elseif (((15 * 15) == 225) and (not ai.smooth and not ai.ghost)) then
+      ack(aza(bjh.pos), {speed = ct().safe, arrive = 5.0, tag = "bench", on_fail = function()
+        if (((100 % 7) == 2) and (ai.farm.bench == bjh)) then
+          ai.farm.bad_bench = bjh.model
           ai.farm.bench = nil
         end
       end})
     end
-    if (((3 ^ 2) == 9) and ai.ghost) then
-      biv.st_note = string.format("roof · %.0f st", biz)
+    if (((12 * 12) == 144) and ai.ghost) then
+      bjg.st_note = string.format("roof · %.0f st", bjk)
     else
-      biv.st_note = string.format("walking · %.0f st", biz)
+      bjg.st_note = string.format("walking · %.0f st", bjk)
     end
-  elseif (((7 * 7) == 49) and (biy == "open")) then
-    if (((1 + 1) == 2) and biv.gym) then
-      biv.st_stage = "set"
-      biv.st_at = biu
-      biv.st_open_try = 0
-    elseif (((15 * 15) == 225) and (not ai.opening and ((biu - ((biv.st_open_try or 0))) > 0.5))) then
-      biv.st_open_try = biu
-      if (((100 % 7) == 2) and (biv.st_at and ((biu - biv.st_at) > 5.0))) then
-        biv.bad_bench = biw.model
-        biv.bench = nil
-        biv.st_stage = "travel"
-        biv.st_at = biu
+  elseif (((3 ^ 2) == 9) and (bjj == "open")) then
+    if (((7 * 7) == 49) and bjg.gym) then
+      bjg.st_stage = "set"
+      bjg.st_at = bjf
+      bjg.st_open_try = 0
+    elseif (((1 + 1) == 2) and (not ai.opening and ((bjf - ((bjg.st_open_try or 0))) > 0.5))) then
+      bjg.st_open_try = bjf
+      if (((15 * 15) == 225) and (bjg.st_at and ((bjf - bjg.st_at) > 5.0))) then
+        bjg.bad_bench = bjh.model
+        bjg.bench = nil
+        bjg.st_stage = "travel"
+        bjg.st_at = bjf
         return
       end
-      jg(biw.prompt)
+      jg(bjh.prompt)
     end
-    biv.st_note = "opening"
-  elseif (((12 * 12) == 144) and (biy == "set")) then
-    local bja = biv.gym
-    if (((3 ^ 2) == 9) and not bja) then
-      biv.st_stage = "open"
+    bjg.st_note = "opening"
+  elseif (((100 % 7) == 2) and (bjj == "set")) then
+    local bjl = bjg.gym
+    if (((12 * 12) == 144) and not bjl) then
+      bjg.st_stage = "open"
       return
     end
-    local bjb = bia(biw)
-    if (((7 * 7) == 49) and ((bjb ~= biv.last_weight) or not biv.weight_sent)) then
-      biv.last_weight = bjb
-      biv.weight_sent = true
-      al("Gym", "SetWeight", (bja.bench or biw.model), bjb)
+    local bjm = bil(bjh)
+    if (((3 ^ 2) == 9) and ((bjm ~= bjg.last_weight) or not bjg.weight_sent)) then
+      bjg.last_weight = bjm
+      bjg.weight_sent = true
+      al("Gym", "SetWeight", (bjl.bench or bjh.model), bjm)
     end
-    if (((1 + 1) == 2) and ((biu - ((biv.st_at or 0))) > 0.2)) then
-      biv.st_stage = "lift"
-      biv.st_at = biu
+    if (((7 * 7) == 49) and ((bjf - ((bjg.st_at or 0))) > 0.2)) then
+      bjg.st_stage = "lift"
+      bjg.st_at = bjf
     end
-    biv.st_note = string.format("%s lb", tostring(bjb))
-  elseif (((15 * 15) == 225) and (biy == "lift")) then
-    local bjc = biv.gym
-    if (((100 % 7) == 2) and not bjc) then
-      biv.st_stage = "travel"
-      biv.bench = nil
-      biv.weight_sent = false
+    bjg.st_note = string.format("%s lb", tostring(bjm))
+  elseif (((1 + 1) == 2) and (bjj == "lift")) then
+    local bjn = bjg.gym
+    if (((15 * 15) == 225) and not bjn) then
+      bjg.st_stage = "travel"
+      bjg.bench = nil
+      bjg.weight_sent = false
       return
     end
-    if (((12 * 12) == 144) and (biz > 12)) then
-      al("Gym", "Leave", (bjc.bench or biw.model))
-      biv.gym = nil
-      biv.bench = nil
-      biv.st_stage = "travel"
-      biv.weight_sent = false
+    if (((100 % 7) == 2) and (bjk > 12)) then
+      al("Gym", "Leave", (bjn.bench or bjh.model))
+      bjg.gym = nil
+      bjg.bench = nil
+      bjg.st_stage = "travel"
+      bjg.weight_sent = false
       return
     end
-    if (((3 ^ 2) == 9) and ((biu - ((biv.st_at or 0))) > 1.62)) then
-      biv.st_at = biu
-      local bjd = bia(biw)
-      if (((7 * 7) == 49) and (bjd ~= biv.last_weight)) then
-        biv.last_weight = bjd
-        al("Gym", "SetWeight", (bjc.bench or biw.model), bjd)
+    if (((12 * 12) == 144) and ((bjf - ((bjg.st_at or 0))) > 1.62)) then
+      bjg.st_at = bjf
+      local bjo = bil(bjh)
+      if (((3 ^ 2) == 9) and (bjo ~= bjg.last_weight)) then
+        bjg.last_weight = bjo
+        al("Gym", "SetWeight", (bjn.bench or bjh.model), bjo)
       end
-      al("Gym", "Lift", (bjc.bench or biw.model))
-      biv.reps = (((biv.reps or 0)) + 1)
+      al("Gym", "Lift", (bjn.bench or bjh.model))
+      bjg.reps = (((bjg.reps or 0)) + 1)
     end
-    biv.st_note = string.format("%s lb · rep %d", tostring((biv.last_weight or "?")), (biv.reps or 0))
+    bjg.st_note = string.format("%s lb · rep %d", tostring((bjg.last_weight or "?")), (bjg.reps or 0))
   end
 end
-local function bje()
-  local bjf = ai.farm.ranks
-  if (((1 + 1) == 2) and ((type(bjf) ~= "table") or (type(bjf.tracks) ~= "table"))) then
+local function bjp()
+  local bjq = ai.farm.ranks
+  if (((7 * 7) == 49) and ((type(bjq) ~= "table") or (type(bjq.tracks) ~= "table"))) then
     return 0
   end
-  local bjg = ((((type(u.Ranks) == "table") and (type(u.Ranks.Tracks) == "table")) and u.Ranks.Tracks) or {})
-  local bjh = 0
-  local bji = ai.farm.cr.rank_claimed
-  for bjj, bjk in pairs(bjf.tracks) do
-    local bjl = bjg[bjj]
-    if (((15 * 15) == 225) and ((type(bjl) == "table") and (type(bjl.XP) == "table"))) then
-      local bjm = {}
-      if (((100 % 7) == 2) and (type(bjk.claimed) == "table")) then
-        for bjn, bjo in ipairs(bjk.claimed) do
-          bjm[tostring(bjo)] = true
+  local bjr = ((((type(u.Ranks) == "table") and (type(u.Ranks.Tracks) == "table")) and u.Ranks.Tracks) or {})
+  local bjs = 0
+  local bjt = ai.farm.cr.rank_claimed
+  for bju, bjv in pairs(bjq.tracks) do
+    local bjw = bjr[bju]
+    if (((1 + 1) == 2) and ((type(bjw) == "table") and (type(bjw.XP) == "table"))) then
+      local bjx = {}
+      if (((15 * 15) == 225) and (type(bjv.claimed) == "table")) then
+        for bjy, bjz in ipairs(bjv.claimed) do
+          bjx[tostring(bjz)] = true
         end
       end
-      local bjp = ab(bjk.xp, 0)
-      for bjq = 2, #bjl.XP do
-        local bjr = (bjj .. (":" .. tostring(bjq)))
-        if (((12 * 12) == 144) and (((((bjp >= ab(bjl.XP[bjq], math.huge)) and (type(bjl.Rewards) == "table")) and (bjl.Rewards[bjq] ~= nil)) and not bjm[tostring(bjq)]) and not bji[bjr])) then
-          bji[bjr] = true
-          al("RankRewards", "Claim", bjj, bjq)
-          bjh += 1
+      local bka = ab(bjv.xp, 0)
+      for bkb = 2, #bjw.XP do
+        local bkc = (bju .. (":" .. tostring(bkb)))
+        if (((100 % 7) == 2) and (((((bka >= ab(bjw.XP[bkb], math.huge)) and (type(bjw.Rewards) == "table")) and (bjw.Rewards[bkb] ~= nil)) and not bjx[tostring(bkb)]) and not bjt[bkc])) then
+          bjt[bkc] = true
+          al("RankRewards", "Claim", bju, bkb)
+          bjs += 1
           task.wait(0.15)
         end
       end
     end
   end
-  return bjh
+  return bjs
 end
-local function bjs()
-  local bjt = {}
-  local bju = ai.farm.cr.quests
-  if (((3 ^ 2) == 9) and ((type(bju) == "table") and (type(bju.slots) == "table"))) then
-    for bjv, bjw in ipairs(bju.slots) do
-      if (((7 * 7) == 49) and ((type(bjw) == "table") and bjw.Id)) then
-        bjt[bjw.Id] = true
+local function bkd()
+  local bke = {}
+  local bkf = ai.farm.cr.quests
+  if (((12 * 12) == 144) and ((type(bkf) == "table") and (type(bkf.slots) == "table"))) then
+    for bkg, bkh in ipairs(bkf.slots) do
+      if (((3 ^ 2) == 9) and ((type(bkh) == "table") and bkh.Id)) then
+        bke[bkh.Id] = true
       end
     end
   end
-  return bjt
+  return bke
 end
-local function bjx(bjy, bjz)
-  local bka = ai.farm.cr
-  local bkb = ai.pvp.blacklist
-  local function bkc()
+local function bki(bkj, bkk)
+  local bkl = ai.farm.cr
+  local bkm = ai.pvp.blacklist
+  local function bkn()
     return ata({"M16A4", "Glock 19", "MP5", "M110"})
   end
-  local bkd = (((bjz.EliminateStaff == true) or (bjz.EliminateSupe == true)) or (bjz.SupeHunter == true))
-  if (((1 + 1) == 2) and (bkd and atr())) then
-    bkd = false
-    bka.hunt_note = "quest: staff team skips bounty"
-  elseif (((15 * 15) == 225) and (bkd and not ((aw("tw_nodmg", false) and aw("tw_cuff_auto", false))))) then
-    bkd = false
-    bka.hunt_note = "quest: enable No damage + Auto cuffs for bounty"
+  local bko = (((bkk.EliminateStaff == true) or (bkk.EliminateSupe == true)) or (bkk.SupeHunter == true))
+  if (((7 * 7) == 49) and (bko and atr())) then
+    bko = false
+    bkl.hunt_note = "quest: staff team skips bounty"
+  elseif (((1 + 1) == 2) and (bko and not ((aw("tw_nodmg", false) and aw("tw_cuff_auto", false))))) then
+    bko = false
+    bkl.hunt_note = "quest: enable No damage + Auto cuffs for bounty"
   end
-  if (((100 % 7) == 2) and not bkd) then
-    bka.hunt_note = ""
-    bka.hunt_target = nil
-    bka.hunt_surface = false
-    bka.hunt_rise_at = nil
+  if (((15 * 15) == 225) and not bko) then
+    bkl.hunt_note = ""
+    bkl.hunt_target = nil
+    bkl.hunt_surface = false
+    bkl.hunt_rise_at = nil
     return
   end
-  if (((12 * 12) == 144) and not bkc()) then
-    bka.hunt_note = "quest: need a carried gun for bounty"
+  if (((100 % 7) == 2) and not bkn()) then
+    bkl.hunt_note = "quest: need a carried gun for bounty"
     return
   end
-  local bke = bka.hunt_target
-  local bkf, bkg, bkh = nil, nil, nil
-  if (((3 ^ 2) == 9) and (bke and bke.Parent)) then
-    bkf, bkg, bkh = ce(bke)
+  local bkp = bkl.hunt_target
+  local bkq, bkr, bks = nil, nil, nil
+  if (((12 * 12) == 144) and (bkp and bkp.Parent)) then
+    bkq, bkr, bks = ce(bkp)
   end
-  if (((7 * 7) == 49) and not ((bkf and bkh))) then
-    if (((1 + 1) == 2) and bka.hunt_target) then
-      bka.hunt_target = nil
-      bka.hunt_health = nil
-      bka.hunt_surface = false
-      bka.hunt_rise_at = nil
+  if (((3 ^ 2) == 9) and not ((bkq and bks))) then
+    if (((7 * 7) == 49) and bkl.hunt_target) then
+      bkl.hunt_target = nil
+      bkl.hunt_health = nil
+      bkl.hunt_surface = false
+      bkl.hunt_rise_at = nil
     end
-    bke = nil
+    bkp = nil
   end
-  if (((15 * 15) == 225) and ai.under) then
+  if (((1 + 1) == 2) and ai.under) then
     pcall(afh.rise)
     return
   end
-  if (((100 % 7) == 2) and not ((bkf and bkh))) then
-    if (((12 * 12) == 144) and (ai.ghost or ai.smooth)) then
+  if (((15 * 15) == 225) and not ((bkq and bks))) then
+    if (((100 % 7) == 2) and (ai.ghost or ai.smooth)) then
       return
     end
-    if (((3 ^ 2) == 9) and ((bjy - ab(bka.hunt_scan, 0)) < 1.0)) then
+    if (((12 * 12) == 144) and ((bkj - ab(bkl.hunt_scan, 0)) < 1.0)) then
       return
     end
-    bka.hunt_scan = bjy
-    local bki, bkj = nil, 380
-    local bkk = (cc() or Vector3.zero)
-    for bkl, bkm in ipairs(avr()) do
-      local bkn = bkm.plr
-      if (((7 * 7) == 49) and (ab(bkb[bkn], 0) <= bjy)) then
-        local bko, bkp, bkq = ce(bkn)
-        if (((1 + 1) == 2) and bkq) then
-          local bkr = ((bkq.Position - bkk)).Magnitude
-          if (((15 * 15) == 225) and (bkr < bkj)) then
-            bki, bkj = bkn, bkr
+    bkl.hunt_scan = bkj
+    local bkt, bku = nil, 380
+    local bkv = (cc() or Vector3.zero)
+    for bkw, bkx in ipairs(avr()) do
+      local bky = bkx.plr
+      if (((3 ^ 2) == 9) and (ab(bkm[bky], 0) <= bkj)) then
+        local bkz, bla, blb = ce(bky)
+        if (((7 * 7) == 49) and blb) then
+          local blc = ((blb.Position - bkv)).Magnitude
+          if (((1 + 1) == 2) and (blc < bku)) then
+            bkt, bku = bky, blc
           end
         end
       end
     end
-    if (((100 % 7) == 2) and not bki) then
-      bka.hunt_note = "quest: no reachable staff"
+    if (((15 * 15) == 225) and not bkt) then
+      bkl.hunt_note = "quest: no reachable staff"
       return
     end
-    bka.hunt_target = bki
-    bka.hunt_surface = true
-    bka.hunt_health = nil
-    bka.hunt_health_at = bjy
-    bka.hunt_rise_at = nil
-    bka.hunt_note = ("hunting bounty · " .. bki.Name)
+    bkl.hunt_target = bkt
+    bkl.hunt_surface = true
+    bkl.hunt_health = nil
+    bkl.hunt_health_at = bkj
+    bkl.hunt_rise_at = nil
+    bkl.hunt_note = ("hunting bounty · " .. bkt.Name)
     return
   end
-  bke = bka.hunt_target
-  if (((12 * 12) == 144) and ave(bkf)) then
-    bkb[bke] = (bjy + 12)
-    bka.hunt_target = nil
-    bka.hunt_health = nil
-    bka.hunt_surface = false
-    bka.hunt_note = "bounty protected · switching"
+  bkp = bkl.hunt_target
+  if (((100 % 7) == 2) and ave(bkq)) then
+    bkm[bkp] = (bkj + 12)
+    bkl.hunt_target = nil
+    bkl.hunt_health = nil
+    bkl.hunt_surface = false
+    bkl.hunt_note = "bounty protected · switching"
     return
   end
-  if (((3 ^ 2) == 9) and (ai.ghost or ai.smooth)) then
-    bka.hunt_note = ("to bounty · " .. bke.Name)
+  if (((12 * 12) == 144) and (ai.ghost or ai.smooth)) then
+    bkl.hunt_note = ("to bounty · " .. bkp.Name)
     return
   end
-  local bks = ca()
-  if (((7 * 7) == 49) and not bks) then
+  local bld = ca()
+  if (((3 ^ 2) == 9) and not bld) then
     return
   end
-  local bkt = ((bkh.Position - bks.Position)).Magnitude
-  if (((1 + 1) == 2) and (bkt > 22)) then
-    if (((15 * 15) == 225) and ((bjy - ab(bka.hunt_move_at, 0)) > 0.7)) then
-      bka.hunt_move_at = bjy
-      ack(bkh.Position, {speed = ct().safe, arrive = 10.0, tag = "bounty", replan = 0.6, chase = function()
-        local bku, bkv, bkw = ce(bke)
-        return ((bkw and bkw.Position) or nil)
+  local ble = ((bks.Position - bld.Position)).Magnitude
+  if (((7 * 7) == 49) and (ble > 22)) then
+    if (((1 + 1) == 2) and ((bkj - ab(bkl.hunt_move_at, 0)) > 0.7)) then
+      bkl.hunt_move_at = bkj
+      ack(bks.Position, {speed = ct().safe, arrive = 10.0, tag = "bounty", replan = 0.6, chase = function()
+        local blf, blg, blh = ce(bkp)
+        return ((blh and blh.Position) or nil)
       end, on_fail = function()
-        bka.hunt_target = nil
-        bka.hunt_surface = false
+        bkl.hunt_target = nil
+        bkl.hunt_surface = false
       end})
     end
-    bka.hunt_note = string.format("bounty chase · %s · %.0f st", bke.Name, bkt)
+    bkl.hunt_note = string.format("bounty chase · %s · %.0f st", bkp.Name, ble)
     return
   end
-  if (((100 % 7) == 2) and (bkg.Health < ab(bka.hunt_health, bkg.Health))) then
-    bka.hunt_health = bkg.Health
-    bka.hunt_health_at = bjy
+  if (((15 * 15) == 225) and (bkr.Health < ab(bkl.hunt_health, bkr.Health))) then
+    bkl.hunt_health = bkr.Health
+    bkl.hunt_health_at = bkj
   end
-  if (((12 * 12) == 144) and ((bjy - ab(bka.hunt_health_at, bjy)) > 5.0)) then
-    bkb[bke] = (bjy + 18)
-    bka.hunt_target = nil
-    bka.hunt_health = nil
-    bka.hunt_surface = false
-    bka.hunt_note = "bounty not taking hits · switching"
+  if (((100 % 7) == 2) and ((bkj - ab(bkl.hunt_health_at, bkj)) > 5.0)) then
+    bkm[bkp] = (bkj + 18)
+    bkl.hunt_target = nil
+    bkl.hunt_health = nil
+    bkl.hunt_surface = false
+    bkl.hunt_note = "bounty not taking hits · switching"
     return
   end
-  local bkx = g.Character
-  local bky = bkc()
-  if (((3 ^ 2) == 9) and not ((bkx and bky))) then
+  local bli = g.Character
+  local blj = bkn()
+  if (((12 * 12) == 144) and not ((bli and blj))) then
     return
   end
-  if (((7 * 7) == 49) and (bky.Parent ~= bkx)) then
-    ati(bky)
-    bka.last_shot = bjy
+  if (((3 ^ 2) == 9) and (blj.Parent ~= bli)) then
+    ati(blj)
+    bkl.last_shot = bkj
   else
-    local bkz = bky:GetAttribute("Ammo")
-    if (((1 + 1) == 2) and bky:GetAttribute("Reloading")) then
-      bka.hunt_note = ("bounty reloading " .. bky.Name)
-    elseif (((15 * 15) == 225) and (bkz == 0)) then
-      al("GearAction", "Reload", bky)
-      bka.hunt_note = ("bounty reloading " .. bky.Name)
-    elseif (((100 % 7) == 2) and ((bjy - ab(bka.last_shot, 0)) >= 0.16)) then
-      bka.last_shot = bjy
-      local bla = (bkf:FindFirstChild("Head") or bkh)
-      azb(bky, bla.Position, 600)
-      bka.hunt_note = string.format("bounty firing · %s · %.0f st", bke.Name, bkt)
+    local blk = blj:GetAttribute("Ammo")
+    if (((7 * 7) == 49) and blj:GetAttribute("Reloading")) then
+      bkl.hunt_note = ("bounty reloading " .. blj.Name)
+    elseif (((1 + 1) == 2) and (blk == 0)) then
+      al("GearAction", "Reload", blj)
+      bkl.hunt_note = ("bounty reloading " .. blj.Name)
+    elseif (((15 * 15) == 225) and ((bkj - ab(bkl.last_shot, 0)) >= 0.16)) then
+      bkl.last_shot = bkj
+      local bll = (bkq:FindFirstChild("Head") or bks)
+      azm(blj, bll.Position, 600)
+      bkl.hunt_note = string.format("bounty firing · %s · %.0f st", bkp.Name, ble)
     end
   end
 end
-local function blb(blc)
-  local bld = ai.farm
-  local ble = bld.cr
-  if (((12 * 12) == 144) and not ble.codes_done) then
-    ble.codes_done = true
+local function blm(bln)
+  local blo = ai.farm
+  local blp = blo.cr
+  if (((100 % 7) == 2) and not blp.codes_done) then
+    blp.codes_done = true
     task.spawn(function()
-      if (((3 ^ 2) == 9) and aw("tw_farm_credits", false)) then
+      if (((12 * 12) == 144) and aw("tw_farm_credits", false)) then
         pcall(aoc)
       end
     end)
-    ble.note = "redeeming codes"
+    blp.note = "redeeming codes"
     return
   end
-  if (((7 * 7) == 49) and ((blc - ((ble.last_get or 0))) > 5)) then
-    ble.last_get = blc
+  if (((3 ^ 2) == 9) and ((bln - ((blp.last_get or 0))) > 5)) then
+    blp.last_get = bln
     al("DailyRewards", "Get")
     al("RankRewards", "Get")
     al("Quests", "Get")
   end
-  local blf = 0
-  if (((1 + 1) == 2) and ((blc - ab((ble.last_rank_claim or 0))) > 2)) then
-    ble.last_rank_claim = blc
-    blf = bje()
+  local blq = 0
+  if (((7 * 7) == 49) and ((bln - ab((blp.last_rank_claim or 0))) > 2)) then
+    blp.last_rank_claim = bln
+    blq = bjp()
   end
-  local blg = bld.daily
-  if (((15 * 15) == 225) and (((type(blg) == "table") and blg.canClaim) and ((blc - ((ble.last_claim or 0))) > 4))) then
-    ble.last_claim = blc
+  local blr = blo.daily
+  if (((1 + 1) == 2) and (((type(blr) == "table") and blr.canClaim) and ((bln - ((blp.last_claim or 0))) > 4))) then
+    blp.last_claim = bln
     al("DailyRewards", "Claim")
   end
-  local blh = bjs()
-  local bli = ble.quests
-  if (((100 % 7) == 2) and (((blh.EscapeHolding and not ai.under) and not ai.ghost) and (blc > ab(ble.escape_until, 0)))) then
-    local blj = cc()
-    local blk = ang.pos("Main Junction")
-    if (((12 * 12) == 144) and ((blj and blk) and (((blj - blk)).Magnitude > 25))) then
-      ble.escape_until = (blc + 10)
-      ble.note = "quest: escaping holding"
-      ack(blk, {arrive = 4.0, tag = "quest"})
+  local bls = bkd()
+  local blt = blp.quests
+  if (((15 * 15) == 225) and (((bls.EscapeHolding and not ai.under) and not ai.ghost) and (bln > ab(blp.escape_until, 0)))) then
+    local blu = cc()
+    local blv = ang.pos("Main Junction")
+    if (((100 % 7) == 2) and ((blu and blv) and (((blu - blv)).Magnitude > 25))) then
+      blp.escape_until = (bln + 10)
+      blp.note = "quest: escaping holding"
+      ack(blv, {arrive = 4.0, tag = "quest"})
       return
     end
   end
-  local bll = {EliminateStaff = true, StealV = true, EscapeHolding = true, GymRat = true, StarterGym = true, LabRat = true, GateBreaker = true, StockUp = true, Stockup = true, TestCompoundV = true, ProofOfConcept = true, V1Success = true}
-  if (((3 ^ 2) == 9) and (((type(bli) == "table") and (ab(bli.redealIn, 1) <= 0)) and ((blc - ab(ble.last_redeal, 0)) > 125))) then
-    local blm = false
-    for bln in pairs(blh) do
-      if (((7 * 7) == 49) and bll[bln]) then
-        blm = true
+  local blw = {EliminateStaff = true, StealV = true, EscapeHolding = true, GymRat = true, StarterGym = true, LabRat = true, GateBreaker = true, StockUp = true, Stockup = true, TestCompoundV = true, ProofOfConcept = true, V1Success = true}
+  if (((12 * 12) == 144) and (((type(blt) == "table") and (ab(blt.redealIn, 1) <= 0)) and ((bln - ab(blp.last_redeal, 0)) > 125))) then
+    local blx = false
+    for bly in pairs(bls) do
+      if (((3 ^ 2) == 9) and blw[bly]) then
+        blx = true
         break
       end
     end
-    if (((1 + 1) == 2) and (not blm and (next(blh) ~= nil))) then
-      ble.last_redeal = blc
+    if (((7 * 7) == 49) and (not blx and (next(bls) ~= nil))) then
+      blp.last_redeal = bln
       al("Quests", "Redeal")
     end
   end
-  bjx(blc, blh)
-  local blo = {}
-  if (((15 * 15) == 225) and ((type(blg) == "table") and (blg.canClaim == true))) then
-    blo[(#blo + 1)] = "daily ready"
+  bki(bln, bls)
+  local blz = {}
+  if (((1 + 1) == 2) and ((type(blr) == "table") and (blr.canClaim == true))) then
+    blz[(#blz + 1)] = "daily ready"
   end
-  if (((100 % 7) == 2) and (blf > 0)) then
-    blo[(#blo + 1)] = ("rank +" .. blf)
+  if (((15 * 15) == 225) and (blq > 0)) then
+    blz[(#blz + 1)] = ("rank +" .. blq)
   end
-  blo[(#blo + 1)] = string.format("%s cr", tostring((g:GetAttribute("Credits") or 0)))
-  if (((12 * 12) == 144) and (ble.hunt_note and (ble.hunt_note ~= ""))) then
-    blo[(#blo + 1)] = ble.hunt_note
+  blz[(#blz + 1)] = string.format("%s cr", tostring((g:GetAttribute("Credits") or 0)))
+  if (((100 % 7) == 2) and (blp.hunt_note and (blp.hunt_note ~= ""))) then
+    blz[(#blz + 1)] = blp.hunt_note
   end
-  if (((3 ^ 2) == 9) and (((type(bli) == "table") and (type(bli.slots) == "table")) and (#bli.slots > 0))) then
-    local blp = 0
-    for blq, blr in ipairs(bli.slots) do
-      if (((7 * 7) == 49) and ((type(blr) == "table") and (ab(blr.Progress, 0) >= ab(blr.Goal, 1)))) then
-        blp += 1
+  if (((12 * 12) == 144) and (((type(blt) == "table") and (type(blt.slots) == "table")) and (#blt.slots > 0))) then
+    local bma = 0
+    for bmb, bmc in ipairs(blt.slots) do
+      if (((3 ^ 2) == 9) and ((type(bmc) == "table") and (ab(bmc.Progress, 0) >= ab(bmc.Goal, 1)))) then
+        bma += 1
       end
     end
-    blo[(#blo + 1)] = string.format("quests %d/%d", blp, #bli.slots)
+    blz[(#blz + 1)] = string.format("quests %d/%d", bma, #blt.slots)
   end
-  ble.note = table.concat(blo, " · ")
+  blp.note = table.concat(blz, " · ")
 end
-local function bls()
+local function bmd()
   asn()
-  local blt = os.clock()
-  local blu = ai.farm
-  if (((1 + 1) == 2) and ((blt - ((blu.tick or 0))) < 0.1)) then
+  local bme = os.clock()
+  local bmf = ai.farm
+  if (((7 * 7) == 49) and ((bme - ((bmf.tick or 0))) < 0.1)) then
     return
   end
-  blu.tick = blt
-  local blv = ((bhl("speed") or bhl("strength")) or bhl("credits"))
-  if (((15 * 15) == 225) and not blv) then
-    if (((100 % 7) == 2) and blu.active) then
-      bii(blt)
-      blu.active = nil
+  bmf.tick = bme
+  local bmg = ((bhw("speed") or bhw("strength")) or bhw("credits"))
+  if (((1 + 1) == 2) and not bmg) then
+    if (((15 * 15) == 225) and bmf.active) then
+      bit(bme)
+      bmf.active = nil
     end
-    blu.note = "off"
+    bmf.note = "off"
     return
   end
-  blu.rotate = math.max(60, ab(ba("tw_farm_rotate", 180), 180))
-  if (((12 * 12) == 144) and (not blu.active or not bhl(blu.active))) then
-    if (((3 ^ 2) == 9) and blu.active) then
-      bii(blt)
+  bmf.rotate = math.max(60, ab(ba("tw_farm_rotate", 180), 180))
+  if (((100 % 7) == 2) and (not bmf.active or not bhw(bmf.active))) then
+    if (((12 * 12) == 144) and bmf.active) then
+      bit(bme)
     end
-    blu.active = bhn(nil)
-    blu.session_until = (blt + blu.rotate)
-  elseif (((7 * 7) == 49) and (blt > ((blu.session_until or 0)))) then
-    local blw = bhn(blu.active)
-    blu.session_until = (blt + blu.rotate)
-    if (((1 + 1) == 2) and (blw and (blw ~= blu.active))) then
-      bii(blt)
-      blu.active = blw
+    bmf.active = bhy(nil)
+    bmf.session_until = (bme + bmf.rotate)
+  elseif (((3 ^ 2) == 9) and (bme > ((bmf.session_until or 0)))) then
+    local bmh = bhy(bmf.active)
+    bmf.session_until = (bme + bmf.rotate)
+    if (((7 * 7) == 49) and (bmh and (bmh ~= bmf.active))) then
+      bit(bme)
+      bmf.active = bmh
     end
   end
-  if (((15 * 15) == 225) and not blu.active) then
+  if (((1 + 1) == 2) and not bmf.active) then
     return
   end
-  if (((100 % 7) == 2) and (blu.active == "speed")) then
-    bil(blt)
-  elseif (((12 * 12) == 144) and (blu.active == "strength")) then
-    bit(blt)
-  elseif (((3 ^ 2) == 9) and (blu.active == "credits")) then
-    blb(blt)
+  if (((15 * 15) == 225) and (bmf.active == "speed")) then
+    biw(bme)
+  elseif (((100 % 7) == 2) and (bmf.active == "strength")) then
+    bje(bme)
+  elseif (((12 * 12) == 144) and (bmf.active == "credits")) then
+    blm(bme)
   end
-  if (((7 * 7) == 49) and ((blt - ((blu.stats_at or 0))) > 8)) then
-    blu.stats_at = blt
+  if (((3 ^ 2) == 9) and ((bme - ((bmf.stats_at or 0))) > 8)) then
+    bmf.stats_at = bme
     task.spawn(function()
       pcall(da)
     end)
   end
 end
-local function blx(bly)
-  for blz, bma in ipairs(ass()) do
-    if (((1 + 1) == 2) and (bma.Name == bly)) then
+local function bmi(bmj)
+  for bmk, bml in ipairs(ass()) do
+    if (((7 * 7) == 49) and (bml.Name == bmj)) then
       return true
     end
-    if (((15 * 15) == 225) and ((bly == "Compound V") and bma.Name:find("Compound", 1, true))) then
+    if (((1 + 1) == 2) and ((bmj == "Compound V") and bml.Name:find("Compound", 1, true))) then
       return true
     end
   end
   return false
 end
-local function bmb()
+local function bmm()
   return (ata({"M16A4", "Glock 19", "MP5", "M110"}) ~= nil)
 end
-local function bmc(bmd, bme)
-  local bmf = ca()
-  if (((100 % 7) == 2) and not (((bmf and bmd) and bme))) then
+local function bmn(bmo, bmp)
+  local bmq = ca()
+  if (((15 * 15) == 225) and not (((bmq and bmo) and bmp))) then
     return false
   end
-  local bmg = (bmf.Position + Vector3.new(0, 1.2, 0))
-  local bmh = (bmd:FindFirstChild("Head") or bme)
-  local bmi = (bmh.Position - bmg)
-  if (((12 * 12) == 144) and (bmi.Magnitude < 0.5)) then
+  local bmr = (bmq.Position + Vector3.new(0, 1.2, 0))
+  local bms = (bmo:FindFirstChild("Head") or bmp)
+  local bmt = (bms.Position - bmr)
+  if (((100 % 7) == 2) and (bmt.Magnitude < 0.5)) then
     return true
   end
-  local bmj = RaycastParams.new()
-  bmj.FilterType = Enum.RaycastFilterType.Exclude
-  bmj.FilterDescendantsInstances = dg(bmd)
-  local bmk = workspace:Raycast(bmg, bmi, bmj)
-  return ((bmk == nil) or (bmk.Distance >= (bmi.Magnitude - 0.6)))
+  local bmu = RaycastParams.new()
+  bmu.FilterType = Enum.RaycastFilterType.Exclude
+  bmu.FilterDescendantsInstances = dg(bmo)
+  local bmv = workspace:Raycast(bmr, bmt, bmu)
+  return ((bmv == nil) or (bmv.Distance >= (bmt.Magnitude - 0.6)))
 end
-function azu.aim(bml)
-  local bmm = ca()
-  if (((3 ^ 2) == 9) and not bmm) then
+function baf.aim(bmw)
+  local bmx = ca()
+  if (((12 * 12) == 144) and not bmx) then
     return nil
   end
-  local bmn = bmm.Position
-  local bmo = os.clock()
-  local bmp = ai.key
-  local bmq, bmr = nil, math.huge
-  for bms, bmt in ipairs(Players:GetPlayers()) do
-    if (((7 * 7) == 49) and ((bmt ~= g) and not (((bmp.bad_target == bmt) and (bmo < ((bmp.bad_until or 0))))))) then
-      local bmu = ((bmt.Team and bmt.Team.Name) or "")
-      if (((1 + 1) == 2) and (((bmu == "Scientist") or (bmu == "Security Officer")) or (bmu == "Administrative Department"))) then
-        local bmv, bmw, bmx = ce(bmt)
-        if (((15 * 15) == 225) and (((bmv and (bmw.Health > 0)) and not ave(bmv)) and not (((bmu == "Scientist") and ai.in_scientist_zone(bmx.Position))))) then
-          local bmy = ((bmx.Position - bmn)).Magnitude
-          if (((100 % 7) == 2) and (bmy <= ((bml or 110)))) then
-            local bmz = (bmx.AssemblyLinearVelocity or Vector3.zero)
-            local bna = Vector3.new(bmz.X, 0, bmz.Z).Magnitude
-            local bnb = ((bmy + (bna * 1.5)) - (math.max(0, (100 - bmw.Health)) * 0.5))
-            if (((12 * 12) == 144) and (bmu == "Security Officer")) then
-              bnb -= 10
+  local bmy = bmx.Position
+  local bmz = os.clock()
+  local bna = ai.key
+  local bnb, bnc = nil, math.huge
+  for bnd, bne in ipairs(Players:GetPlayers()) do
+    if (((3 ^ 2) == 9) and ((bne ~= g) and not (((bna.bad_target == bne) and (bmz < ((bna.bad_until or 0))))))) then
+      local bnf = ((bne.Team and bne.Team.Name) or "")
+      if (((7 * 7) == 49) and (((bnf == "Scientist") or (bnf == "Security Officer")) or (bnf == "Administrative Department"))) then
+        local bng, bnh, bni = ce(bne)
+        if (((1 + 1) == 2) and (((bng and (bnh.Health > 0)) and not ave(bng)) and not (((bnf == "Scientist") and ai.in_scientist_zone(bni.Position))))) then
+          local bnj = ((bni.Position - bmy)).Magnitude
+          if (((15 * 15) == 225) and (bnj <= ((bmw or 110)))) then
+            local bnk = (bni.AssemblyLinearVelocity or Vector3.zero)
+            local bnl = Vector3.new(bnk.X, 0, bnk.Z).Magnitude
+            local bnm = ((bnj + (bnl * 1.5)) - (math.max(0, (100 - bnh.Health)) * 0.5))
+            if (((100 % 7) == 2) and (bnf == "Security Officer")) then
+              bnm -= 10
             end
-            if (((3 ^ 2) == 9) and ((bnb < bmr) and bmc(bmv, bmx))) then
-              bmr = bnb
-              bmq = {plr = bmt, char = bmv, hum = bmw, root = bmx, name = bmt.Name, team = bmu, dist = bmy, hp = bmw.Health}
+            if (((12 * 12) == 144) and ((bnm < bnc) and bmn(bng, bni))) then
+              bnc = bnm
+              bnb = {plr = bne, char = bng, hum = bnh, root = bni, name = bne.Name, team = bnf, dist = bnj, hp = bnh.Health}
             end
           end
         end
       end
     end
   end
-  return bmq
+  return bnb
 end
-azu.shoot_target = function(bnc, bnd, bne, bnf)
-  local bng = g.Character
-  if (((7 * 7) == 49) and not (((bnc and bnd) and bnd.char))) then
-    return (bnf .. " · no target")
+baf.shoot_target = function(bnn, bno, bnp, bnq)
+  local bnr = g.Character
+  if (((3 ^ 2) == 9) and not (((bnn and bno) and bno.char))) then
+    return (bnq .. " · no target")
   end
-  local bnh = bnd.char:FindFirstChild("Head")
-  local bni = (bnd.char:FindFirstChild("UpperTorso") or bnd.char:FindFirstChild("Torso"))
-  local bnj = ((((bnh and bnh.Position)) or ((bni and bni.Position))) or bnd.root.Position)
-  if (((1 + 1) == 2) and (bnc.Parent ~= bng)) then
-    if (((15 * 15) == 225) and not ai.opening) then
-      ati(bnc)
+  local bns = bno.char:FindFirstChild("Head")
+  local bnt = (bno.char:FindFirstChild("UpperTorso") or bno.char:FindFirstChild("Torso"))
+  local bnu = ((((bns and bns.Position)) or ((bnt and bnt.Position))) or bno.root.Position)
+  if (((7 * 7) == 49) and (bnn.Parent ~= bnr)) then
+    if (((1 + 1) == 2) and not ai.opening) then
+      ati(bnn)
     end
-    ai.combat.last_shot = bne
-    return (bnf .. (" · equipping " .. bnc.Name))
+    ai.combat.last_shot = bnp
+    return (bnq .. (" · equipping " .. bnn.Name))
   end
-  local bnk = ab(bnc:GetAttribute("Ammo"), 0)
-  if (((100 % 7) == 2) and bnc:GetAttribute("Reloading")) then
-    return (bnf .. (" · reloading " .. bnc.Name))
+  local bnv = ab(bnn:GetAttribute("Ammo"), 0)
+  if (((15 * 15) == 225) and bnn:GetAttribute("Reloading")) then
+    return (bnq .. (" · reloading " .. bnn.Name))
   end
-  if (((12 * 12) == 144) and (bnk <= 0)) then
-    if (((3 ^ 2) == 9) and ((bne - ab((ai.combat.last_reload or 0))) > 0.8)) then
-      ai.combat.last_reload = bne
-      al("GearAction", "Reload", bnc)
+  if (((100 % 7) == 2) and (bnv <= 0)) then
+    if (((12 * 12) == 144) and ((bnp - ab((ai.combat.last_reload or 0))) > 0.8)) then
+      ai.combat.last_reload = bnp
+      al("GearAction", "Reload", bnn)
     end
-    return (bnf .. (" · reloading " .. bnc.Name))
+    return (bnq .. (" · reloading " .. bnn.Name))
   end
-  if (((7 * 7) == 49) and ((bne - ab(ai.combat.last_shot, 0)) >= azu.fire_delay(bnc))) then
-    ai.combat.last_shot = bne
-    azb(bnc, bnj, 600)
+  if (((3 ^ 2) == 9) and ((bnp - ab(ai.combat.last_shot, 0)) >= baf.fire_delay(bnn))) then
+    ai.combat.last_shot = bnp
+    azm(bnn, bnu, 600)
     ai.combat.shots = (((ai.combat.shots or 0)) + 1)
   end
-  return string.format("%s · %s · %s %s hp%.0f · %.0f st", bnf, bnc.Name, bnd.name, (((bnd.team == "Security Officer") and "SEC") or "staff"), bnd.hp, bnd.dist)
+  return string.format("%s · %s · %s %s hp%.0f · %.0f st", bnq, bnn.Name, bno.name, (((bno.team == "Security Officer") and "SEC") or "staff"), bno.hp, bno.dist)
 end
-azu.fight = function(bnl)
-  local bnm = aw("tw_orb_fight", false)
-  if (((1 + 1) == 2) and not bnm) then
-    if (((15 * 15) == 225) and (ai.orbit and (ai.orbit.tag == "fight"))) then
+baf.fight = function(bnw)
+  local bnx = aw("tw_orb_fight", false)
+  if (((7 * 7) == 49) and not bnx) then
+    if (((1 + 1) == 2) and (ai.orbit and (ai.orbit.tag == "fight"))) then
       ai.orb.stop("fight")
     end
     ai.combat.note = "idle"
     return
   end
-  if (((100 % 7) == 2) and aw("tw_pvp_under", false)) then
-    if (((12 * 12) == 144) and (ai.orbit and (ai.orbit.tag == "fight"))) then
+  if (((15 * 15) == 225) and aw("tw_pvp_under", false)) then
+    if (((100 % 7) == 2) and (ai.orbit and (ai.orbit.tag == "fight"))) then
       ai.orb.stop("fight")
     end
     ai.combat.note = "pvp orbit owns the fight loop"
     return
   end
-  if (((3 ^ 2) == 9) and (ai.tp and ai.tp.active)) then
+  if (((12 * 12) == 144) and (ai.tp and ai.tp.active)) then
     return
   end
-  if (((7 * 7) == 49) and (((ai.ghost or ai.smooth) or ai.under) or ai.opening)) then
+  if (((3 ^ 2) == 9) and (((ai.ghost or ai.smooth) or ai.under) or ai.opening)) then
     ai.orb.stop("fight")
     ai.combat.note = "waiting for travel"
     return
   end
-  if (((1 + 1) == 2) and ((aw("tw_key_auto", false) and (ai.key.stage ~= "idle")) and (ai.key.stage ~= "done"))) then
+  if (((7 * 7) == 49) and ((aw("tw_key_auto", false) and (ai.key.stage ~= "idle")) and (ai.key.stage ~= "done"))) then
     ai.combat.note = "auto-key owns the fight loop"
     return
   end
-  if (((15 * 15) == 225) and ((ai.orbit and ai.orbit.tag) and (ai.orbit.tag ~= "fight"))) then
+  if (((1 + 1) == 2) and ((ai.orbit and ai.orbit.tag) and (ai.orbit.tag ~= "fight"))) then
     ai.combat.note = ("orbit busy (" .. (tostring(ai.orbit.tag) .. ")"))
     return
   end
-  local bnn = azu.aim(120)
-  if (((100 % 7) == 2) and not bnn) then
+  local bny = baf.aim(120)
+  if (((15 * 15) == 225) and not bny) then
     ai.orb.stop("fight")
     ai.combat.target = nil
     ai.combat.note = "no Security / Scientist in 120 st"
     return
   end
-  if (((12 * 12) == 144) and (ai.combat.target ~= bnn.plr)) then
-    ai.combat.target = bnn.plr
+  if (((100 % 7) == 2) and (ai.combat.target ~= bny.plr)) then
+    ai.combat.target = bny.plr
     ai.combat.last_shot = 0
     ai.enable_noclip()
   end
-  local bno = azu.gun()
-  if (((3 ^ 2) == 9) and not bno) then
+  local bnz = baf.gun()
+  if (((12 * 12) == 144) and not bnz) then
     ai.orb.stop("fight")
     ai.combat.note = "no gun carried — buy M16A4 / Glock 19 first"
     return
   end
-  ai.orb.start({center = bnn.root.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "fight", chase = function()
-    local bnp, bnq, bnr = ce(bnn.plr)
-    return ((bnr and bnr.Position) or nil)
+  ai.orb.start({center = bny.root.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "fight", chase = function()
+    local boa, bob, boc = ce(bny.plr)
+    return ((boc and boc.Position) or nil)
   end})
-  ai.combat.note = azu.shoot_target(bno, bnn, bnl, "orbit-fight")
+  ai.combat.note = baf.shoot_target(bnz, bny, bnw, "orbit-fight")
 end
-local function bns()
-  local bnt = {}
-  for bnu, bnv in ipairs(ass()) do
-    bnt[bnv.Name] = true
+local function bod()
+  local boe = {}
+  for bof, bog in ipairs(ass()) do
+    boe[bog.Name] = true
   end
-  return bnt
+  return boe
 end
-local function bnw(bnx)
-  if (((7 * 7) == 49) and (type(bnx) ~= "table")) then
+local function boh(boi)
+  if (((3 ^ 2) == 9) and (type(boi) ~= "table")) then
     return nil
   end
-  for bny, bnz in ipairs(ass()) do
-    if (((1 + 1) == 2) and not bnx[bnz.Name]) then
-      return bnz.Name
+  for boj, bok in ipairs(ass()) do
+    if (((7 * 7) == 49) and not boi[bok.Name]) then
+      return bok.Name
     end
   end
   return nil
 end
-local function boa(bob)
+local function bol(bom)
   jh()
   ai.orb.stop()
-  if (((15 * 15) == 225) and (ai.ghost and (((((ai.ghost.tag == "key") or (ai.ghost.tag == "loot")) or (ai.ghost.tag == "fridge")) or (ai.ghost.tag == "arm"))))) then
+  if (((1 + 1) == 2) and (ai.ghost and (((((ai.ghost.tag == "key") or (ai.ghost.tag == "loot")) or (ai.ghost.tag == "fridge")) or (ai.ghost.tag == "arm"))))) then
     acc()
   end
-  if (((100 % 7) == 2) and (ai.under and (ai.under.tag == "key"))) then
+  if (((15 * 15) == 225) and (ai.under and (ai.under.tag == "key"))) then
     afh.rise(nil)
   end
-  baz()
-  local boc = ai.key
-  boc.stage = "idle"
-  boc.target = nil
-  boc.key_only_done = false
-  boc.take_fired = false
-  boc.take_at = 0
-  boc.take_tries = 0
-  boc.done_at = 0
-  boc.loot_until = 0
-  boc.drop = nil
-  boc.bad_drop = nil
-  boc.bad_target = nil
-  boc.bad_until = 0
-  boc.attack_health = nil
-  boc.attack_at = 0
-  boc.chase_best_dist = nil
-  boc.chase_best_at = 0
-  boc.last_shot = 0
-  boc.move_at = 0
-  boc.fridge_opened = false
-  boc.open_try = 0
-  boc.open_wait = 0
-  boc.tools_before = nil
-  boc.arm_state = nil
-  boc.arm_at = 0
-  boc.arm_bought = false
-  boc.arm_item = nil
-  boc.arm_tries = 0
-  boc.buys = 0
-  boc.loot_tried = false
-  boc.loot_tries = 0
-  boc.loot_tried_at = 0
-  boc.vic_plr = nil
-  boc.vic_hp = nil
-  boc.vic_at = 0
-  boc.shot_count = 0
-  boc.drop_dirty = true
-  boc.drop_cache = {}
-  boc.last_drop_scan = 0
-  boc.last_touch = 0
-  boc.roof_target = nil
-  boc.roof_at = 0
-  boc.surface_mode = false
-  boc.under_tried = false
-  boc.under_started_at = 0
-  if (((12 * 12) == 144) and bob) then
-    boc.choice = nil
-    boc.team_try = 0
-    boc.menu_at = 0
-    boc.menu_tries = 0
-    boc.note = "idle"
-    boc.fridge_data = nil
-    boc.fridge_opened = false
-    boc.zone_part = nil
+  bbk()
+  local bon = ai.key
+  bon.stage = "idle"
+  bon.target = nil
+  bon.key_only_done = false
+  bon.take_fired = false
+  bon.take_at = 0
+  bon.take_tries = 0
+  bon.done_at = 0
+  bon.loot_until = 0
+  bon.drop = nil
+  bon.bad_drop = nil
+  bon.bad_target = nil
+  bon.bad_until = 0
+  bon.attack_health = nil
+  bon.attack_at = 0
+  bon.chase_best_dist = nil
+  bon.chase_best_at = 0
+  bon.last_shot = 0
+  bon.move_at = 0
+  bon.fridge_opened = false
+  bon.open_try = 0
+  bon.open_wait = 0
+  bon.tools_before = nil
+  bon.arm_state = nil
+  bon.arm_at = 0
+  bon.arm_bought = false
+  bon.arm_item = nil
+  bon.arm_tries = 0
+  bon.buys = 0
+  bon.loot_tried = false
+  bon.loot_tries = 0
+  bon.loot_tried_at = 0
+  bon.vic_plr = nil
+  bon.vic_hp = nil
+  bon.vic_at = 0
+  bon.shot_count = 0
+  bon.drop_dirty = true
+  bon.drop_cache = {}
+  bon.last_drop_scan = 0
+  bon.last_touch = 0
+  bon.roof_target = nil
+  bon.roof_at = 0
+  bon.surface_mode = false
+  bon.under_tried = false
+  bon.under_started_at = 0
+  if (((100 % 7) == 2) and bom) then
+    bon.choice = nil
+    bon.team_try = 0
+    bon.menu_at = 0
+    bon.menu_tries = 0
+    bon.note = "idle"
+    bon.fridge_data = nil
+    bon.fridge_opened = false
+    bon.zone_part = nil
   end
 end
-local function bod()
-  local boe = ai.key
-  local bof = os.clock()
-  if (((3 ^ 2) == 9) and ((bof - ((boe.last_at or 0))) < 0.1)) then
+local function boo()
+  local bop = ai.key
+  local boq = os.clock()
+  if (((12 * 12) == 144) and ((boq - ((bop.last_at or 0))) < 0.1)) then
     return
   end
-  boe.last_at = bof
-  if (((7 * 7) == 49) and not aw("tw_key_auto", false)) then
-    if (((1 + 1) == 2) and ((boe.stage ~= "idle") and (boe.stage ~= "done"))) then
-      boa(false)
+  bop.last_at = boq
+  if (((3 ^ 2) == 9) and not aw("tw_key_auto", false)) then
+    if (((7 * 7) == 49) and ((bop.stage ~= "idle") and (bop.stage ~= "done"))) then
+      bol(false)
     end
     return
   end
-  if (((15 * 15) == 225) and (ai.tp and ai.tp.active)) then
-    boe.note = "teleporting..."
+  if (((1 + 1) == 2) and (ai.tp and ai.tp.active)) then
+    bop.note = "teleporting..."
     return
   end
-  if (((100 % 7) == 2) and ai.opening) then
+  if (((15 * 15) == 225) and ai.opening) then
     return
   end
-  if (((12 * 12) == 144) and g:GetAttribute("MainMenuActive")) then
-    if (((3 ^ 2) == 9) and ((bof - ((boe.menu_at or 0))) > 1.5)) then
-      boe.menu_at = bof
-      boe.menu_tries = (((boe.menu_tries or 0)) + 1)
-      bdn()
+  if (((100 % 7) == 2) and g:GetAttribute("MainMenuActive")) then
+    if (((12 * 12) == 144) and ((boq - ((bop.menu_at or 0))) > 1.5)) then
+      bop.menu_at = boq
+      bop.menu_tries = (((bop.menu_tries or 0)) + 1)
+      bdy()
     end
-    if (((7 * 7) == 49) and ((((boe.menu_tries or 0)) < 4) and g:GetAttribute("MainMenuActive"))) then
-      boe.note = "closing main menu"
+    if (((3 ^ 2) == 9) and ((((bop.menu_tries or 0)) < 4) and g:GetAttribute("MainMenuActive"))) then
+      bop.note = "closing main menu"
       return
     end
   else
-    boe.menu_tries = 0
+    bop.menu_tries = 0
   end
-  local bog = ca()
-  local boh = by()
-  if (((1 + 1) == 2) and (not ((bog and boh)) or (boh.Health <= 0))) then
-    boe.note = "waiting for spawn"
+  local bor = ca()
+  local bos = by()
+  if (((7 * 7) == 49) and (not ((bor and bos)) or (bos.Health <= 0))) then
+    bop.note = "waiting for spawn"
     return
   end
-  local boi = ba("tw_key_vial", "V1")
-  if (((15 * 15) == 225) and (type(boi) ~= "string")) then
-    boi = "V1"
+  local bot = ba("tw_key_vial", "V1")
+  if (((1 + 1) == 2) and (type(bot) ~= "string")) then
+    bot = "V1"
   end
-  local boj = boe.stage
-  local bok = (azu.after() == "Stop with keycard")
-  if (((100 % 7) == 2) and ((bok and atu()) and (boj ~= "done"))) then
-    boe.stage = "done"
-    boe.done_at = bof
-    boe.key_only_done = true
-    boe.choice = nil
-    boe.target = nil
-    boe.drop = nil
-    baz()
-    if (((12 * 12) == 144) and ai.ghost) then
+  local bou = bop.stage
+  local bov = (baf.after() == "Stop with keycard")
+  if (((15 * 15) == 225) and ((bov and atu()) and (bou ~= "done"))) then
+    bop.stage = "done"
+    bop.done_at = boq
+    bop.key_only_done = true
+    bop.choice = nil
+    bop.target = nil
+    bop.drop = nil
+    bbk()
+    if (((100 % 7) == 2) and ai.ghost) then
       acc()
     end
     jh()
     bj("Auto Key", "access secured · key-only run done", 4)
-    boe.note = "done · keycard/access"
+    bop.note = "done · keycard/access"
     return
   end
-  local bol = (((boj ~= "choose") and (boj ~= "take")) and (boj ~= "done"))
-  if (((3 ^ 2) == 9) and bol) then
-    local bom = ((g.Team and g.Team.Name) or "")
-    local bon = azu.key_method()
-    local boo = (bon:find("Instant", 1, true) ~= nil)
-    local bop = (boj == "loot")
-    if (((7 * 7) == 49) and ((boo and not bop) and not atu())) then
-      for boq, bor in ipairs(ai.key_drop_list()) do
-        if (((1 + 1) == 2) and (((bor.tool and bor.tool.Parent) and (bor.tool ~= boe.bad_drop)) and not auc(bor.tool))) then
-          bop = true
+  local bow = (((bou ~= "choose") and (bou ~= "take")) and (bou ~= "done"))
+  if (((12 * 12) == 144) and bow) then
+    local box = ((g.Team and g.Team.Name) or "")
+    local boy = baf.key_method()
+    local boz = (boy:find("Instant", 1, true) ~= nil)
+    local bpa = (bou == "loot")
+    if (((3 ^ 2) == 9) and ((boz and not bpa) and not atu())) then
+      for bpb, bpc in ipairs(ai.key_drop_list()) do
+        if (((7 * 7) == 49) and (((bpc.tool and bpc.tool.Parent) and (bpc.tool ~= bop.bad_drop)) and not auc(bpc.tool))) then
+          bpa = true
           break
         end
       end
     end
-    local bos = ((bom == "Security Officer") or ((((boo and not atu()) and (bom ~= "Scientist")) and not bop)))
-    if (((15 * 15) == 225) and bos) then
-      if (((100 % 7) == 2) and ((bof - ((boe.team_try or 0))) > (((boo and 4) or 9)))) then
-        boe.team_try = bof
+    local bpd = ((box == "Security Officer") or ((((boz and not atu()) and (box ~= "Scientist")) and not bpa)))
+    if (((1 + 1) == 2) and bpd) then
+      if (((15 * 15) == 225) and ((boq - ((bop.team_try or 0))) > (((boz and 4) or 9)))) then
+        bop.team_try = boq
         jh()
-        if (((12 * 12) == 144) and ai.ghost) then
+        if (((100 % 7) == 2) and ai.ghost) then
           acc()
         end
         ai.orb.stop()
-        bdz("Scientist")
-        boe.note = ((boo and "no-fight access · switching to Scientist") or "switching to Scientist")
+        bek("Scientist")
+        bop.note = ((boz and "no-fight access · switching to Scientist") or "switching to Scientist")
       else
-        boe.note = ((boo and "no-fight access · waiting for Scientist switch") or "switching to Scientist")
+        bop.note = ((boz and "no-fight access · waiting for Scientist switch") or "switching to Scientist")
       end
       return
     end
-    if (((3 ^ 2) == 9) and atu()) then
-      if (((7 * 7) == 49) and (boj ~= "fridge")) then
-        boe.stage = "fridge"
-        boe.target = nil
-        boe.drop = nil
-        if (((1 + 1) == 2) and ai.ghost) then
+    if (((12 * 12) == 144) and atu()) then
+      if (((3 ^ 2) == 9) and (bou ~= "fridge")) then
+        bop.stage = "fridge"
+        bop.target = nil
+        bop.drop = nil
+        if (((7 * 7) == 49) and ai.ghost) then
           acc()
         end
         jh()
         ai.orb.stop()
-        boj = "fridge"
+        bou = "fridge"
       end
     end
   end
-  if (((15 * 15) == 225) and (((bol and not atu()) and (boj ~= "fridge")) and not ai.opening)) then
-    local bot = 1200
-    local bou, bov = nil, nil
-    for bow, box in ipairs(ai.key_drop_list()) do
-      if (((100 % 7) == 2) and (((box.tool and box.tool.Parent) and (box.tool ~= boe.bad_drop)) and not auc(box.tool))) then
-        local boy = (atx(box.tool) or box.pos)
-        if (((12 * 12) == 144) and boy) then
-          local boz = ((boy - bog.Position)).Magnitude
-          if (((3 ^ 2) == 9) and ((boz <= bot) and ((not bou or (boz < bou))))) then
-            bou = boz
-            bov = {tool = box.tool, pos = boy, dist = boz}
+  if (((1 + 1) == 2) and (((bow and not atu()) and (bou ~= "fridge")) and not ai.opening)) then
+    local bpe = 1200
+    local bpf, bpg = nil, nil
+    for bph, bpi in ipairs(ai.key_drop_list()) do
+      if (((15 * 15) == 225) and (((bpi.tool and bpi.tool.Parent) and (bpi.tool ~= bop.bad_drop)) and not auc(bpi.tool))) then
+        local bpj = (atx(bpi.tool) or bpi.pos)
+        if (((100 % 7) == 2) and bpj) then
+          local bpk = ((bpj - bor.Position)).Magnitude
+          if (((12 * 12) == 144) and ((bpk <= bpe) and ((not bpf or (bpk < bpf))))) then
+            bpf = bpk
+            bpg = {tool = bpi.tool, pos = bpj, dist = bpk}
           end
         end
       end
     end
-    if (((7 * 7) == 49) and bov) then
-      if (((1 + 1) == 2) and ((bof - ((boe.last_touch or 0))) >= 0.08)) then
-        boe.last_touch = bof
-        ai.key_touch(bov.tool)
+    if (((3 ^ 2) == 9) and bpg) then
+      if (((7 * 7) == 49) and ((boq - ((bop.last_touch or 0))) >= 0.08)) then
+        bop.last_touch = boq
+        ai.key_touch(bpg.tool)
       end
-      if (((15 * 15) == 225) and (((boj ~= "loot") or not boe.drop) or (boe.drop.tool ~= bov.tool))) then
-        boe.drop = bov
-        boe.stage = "loot"
-        boe.target = nil
-        boe.loot_until = (bof + 8)
-        boe.loot_tried = false
-        boe.loot_tries = 0
-        boe.move_at = 0
-        boe.note = string.format("keycard dropped · grab it · %.0f st", bou)
-        if (((100 % 7) == 2) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "arm"))))) then
+      if (((1 + 1) == 2) and (((bou ~= "loot") or not bop.drop) or (bop.drop.tool ~= bpg.tool))) then
+        bop.drop = bpg
+        bop.stage = "loot"
+        bop.target = nil
+        bop.loot_until = (boq + 8)
+        bop.loot_tried = false
+        bop.loot_tries = 0
+        bop.move_at = 0
+        bop.note = string.format("keycard dropped · grab it · %.0f st", bpf)
+        if (((15 * 15) == 225) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "arm"))))) then
           acc()
         end
         jh()
         ai.orb.stop()
-        boj = "loot"
+        bou = "loot"
       end
     end
   end
-  if (((12 * 12) == 144) and (boj == "idle")) then
-    local bpa = azu.key_method()
-    if (((3 ^ 2) == 9) and bpa:find("Instant", 1, true)) then
-      boe.note = "no-fight access · switching to Scientist"
+  if (((100 % 7) == 2) and (bou == "idle")) then
+    local bpl = baf.key_method()
+    if (((12 * 12) == 144) and bpl:find("Instant", 1, true)) then
+      bop.note = "no-fight access · switching to Scientist"
       return
     end
-    if (((7 * 7) == 49) and bpa:find("drops only", 1, true)) then
-      boe.note = "no-fight · waiting for a keycard drop"
+    if (((3 ^ 2) == 9) and bpl:find("drops only", 1, true)) then
+      bop.note = "no-fight · waiting for a keycard drop"
       return
     end
-    if (((1 + 1) == 2) and ((((not ai.ghost) and (boe.arm_state == nil)) and not atu()) and not atr())) then
-      local bpb = ab(g:GetAttribute("Credits"), 0)
-      if (((15 * 15) == 225) and ((((not azu.auto_buy() or bmb()) or (bpb < 150)) or (((boe.buys or 0)) >= 3)) or (((boe.arm_tries or 0)) >= 2))) then
-        boe.arm_state = "skip"
+    if (((7 * 7) == 49) and ((((not ai.ghost) and (bop.arm_state == nil)) and not atu()) and not atr())) then
+      local bpm = ab(g:GetAttribute("Credits"), 0)
+      if (((1 + 1) == 2) and ((((not baf.auto_buy() or bmm()) or (bpm < 150)) or (((bop.buys or 0)) >= 3)) or (((bop.arm_tries or 0)) >= 2))) then
+        bop.arm_state = "skip"
       else
-        boe.arm_state = "go"
-        boe.arm_at = bof
-        boe.arm_bought = false
-        boe.arm_item = nil
-        boe.stage = "arm"
-        boe.target = nil
-        boe.drop = nil
+        bop.arm_state = "go"
+        bop.arm_at = boq
+        bop.arm_bought = false
+        bop.arm_item = nil
+        bop.stage = "arm"
+        bop.target = nil
+        bop.drop = nil
         jh()
         ai.orb.stop()
-        if (((100 % 7) == 2) and ai.ghost) then
+        if (((15 * 15) == 225) and ai.ghost) then
           acc()
         end
         return
       end
     end
-    if (((12 * 12) == 144) and (boe.arm_state == "go")) then
-      boe.stage = "arm"
+    if (((100 % 7) == 2) and (bop.arm_state == "go")) then
+      bop.stage = "arm"
       return
     end
-    local bpc = awy()
-    if (((3 ^ 2) == 9) and not bpc) then
-      boe.note = "no staff around"
+    local bpn = awy()
+    if (((12 * 12) == 144) and not bpn) then
+      bop.note = "no staff around"
       return
     end
-    boe.target = bpc.plr
-    boe.stage = "approach"
-    boe.chase_best_dist = nil
-    boe.chase_best_at = bof
-    boe.vic_plr = nil
-    boe.shot_count = 0
+    bop.target = bpn.plr
+    bop.stage = "approach"
+    bop.chase_best_dist = nil
+    bop.chase_best_at = boq
+    bop.vic_plr = nil
+    bop.shot_count = 0
     jh()
     ai.orb.stop()
-    boe.note = string.format("hunting %s", bpc.name)
-  elseif (((7 * 7) == 49) and (boj == "approach")) then
-    local bpd = boe.target
-    local bpe, bpf, bpg = nil, nil, nil
-    if (((1 + 1) == 2) and (bpd and bpd.Parent)) then
-      bpe, bpf, bpg = ce(bpd)
+    bop.note = string.format("hunting %s", bpn.name)
+  elseif (((3 ^ 2) == 9) and (bou == "approach")) then
+    local bpo = bop.target
+    local bpp, bpq, bpr = nil, nil, nil
+    if (((7 * 7) == 49) and (bpo and bpo.Parent)) then
+      bpp, bpq, bpr = ce(bpo)
     end
-    if (((15 * 15) == 225) and not ((bpe and bpg))) then
-      boe.stage = "loot"
-      boe.loot_until = (bof + 1.6)
-      boe.last_loot = bof
-      if (((100 % 7) == 2) and (ai.ghost and (ai.ghost.tag == "key"))) then
+    if (((1 + 1) == 2) and not ((bpp and bpr))) then
+      bop.stage = "loot"
+      bop.loot_until = (boq + 1.6)
+      bop.last_loot = boq
+      if (((15 * 15) == 225) and (ai.ghost and (ai.ghost.tag == "key"))) then
         acc()
       end
-      if (((12 * 12) == 144) and (ai.under and (ai.under.tag == "key"))) then
+      if (((100 % 7) == 2) and (ai.under and (ai.under.tag == "key"))) then
         afh.rise(nil)
       end
       jh()
-      boe.note = "target down"
+      bop.note = "target down"
       return
     end
-    if (((3 ^ 2) == 9) and ave(bpe)) then
-      boe.bad_target = bpd
-      boe.bad_until = (bof + 12)
-      boe.target = nil
-      boe.stage = "idle"
-      if (((7 * 7) == 49) and (ai.ghost and (ai.ghost.tag == "key"))) then
+    if (((12 * 12) == 144) and ave(bpp)) then
+      bop.bad_target = bpo
+      bop.bad_until = (boq + 12)
+      bop.target = nil
+      bop.stage = "idle"
+      if (((3 ^ 2) == 9) and (ai.ghost and (ai.ghost.tag == "key"))) then
+        acc()
+      end
+      if (((7 * 7) == 49) and (ai.under and (ai.under.tag == "key"))) then
+        afh.rise(nil)
+      end
+      jh()
+      ai.orb.stop()
+      bop.note = "target protected · switching"
+      return
+    end
+    if (((1 + 1) == 2) and ((bpo.Team and (bpo.Team.Name == "Scientist")) and ai.in_scientist_zone(bpr.Position))) then
+      bop.bad_target = bpo
+      bop.bad_until = (boq + 12)
+      bop.target = nil
+      bop.stage = "idle"
+      if (((15 * 15) == 225) and (ai.ghost and (ai.ghost.tag == "key"))) then
+        acc()
+      end
+      jh()
+      ai.orb.stop()
+      bop.note = "in protected offices · switching"
+      return
+    end
+    local bps = ((bpr.Position - bor.Position)).Magnitude
+    local bpt = math.max(12, ab(ba("tw_key_range", 28), 28))
+    if (((100 % 7) == 2) and (ai.under and (ai.under.tag == "key"))) then
+      afh.rise(nil)
+      bop.note = "back to the surface"
+      return
+    end
+    local bpu = (baf.use_gun() and bmm())
+    local bpv = (bpu and bmn(bpp, bpr))
+    if (((12 * 12) == 144) and (((bpu and (not ai.ghost)) and (not ai.smooth)) and (((bps <= 46) or ((bpv and (bps <= 75))))))) then
+      jh()
+      ai.orb.stop()
+      ai.enable_noclip()
+      bop.stage = "attack"
+      bop.last_shot = 0
+      bop.attack_health = bpq.Health
+      bop.attack_at = boq
+      bop.vic_plr = nil
+      bop.shot_count = 0
+      bop.note = string.format("orbiting %s", bpo.Name)
+      return
+    end
+    local bpw = ((bpu and 4.2) or 3.4)
+    local bpx = ((bpu and 5.5) or 3.0)
+    if (((3 ^ 2) == 9) and (not bop.chase_best_dist or (bps < (bop.chase_best_dist - 4)))) then
+      bop.chase_best_dist = bps
+      bop.chase_best_at = boq
+    end
+    if (((7 * 7) == 49) and ((bps > (bpw + 5)) and ((boq - ((bop.chase_best_at or boq))) > 6.0))) then
+      bop.bad_target = bpo
+      bop.bad_until = (boq + 15)
+      bop.target = nil
+      bop.stage = "idle"
+      if (((1 + 1) == 2) and (ai.ghost and (ai.ghost.tag == "key"))) then
+        acc()
+      end
+      jh()
+      bop.note = "target too mobile · switching"
+      return
+    end
+    if (((15 * 15) == 225) and ((not ai.ghost) and (bps <= bpw))) then
+      jh()
+      ai.enable_noclip()
+      bop.stage = "attack"
+      bop.last_shot = 0
+      bop.attack_health = bpq.Health
+      bop.attack_at = boq
+      bop.note = string.format("attacking %s", bpo.Name)
+      return
+    end
+    if (((100 % 7) == 2) and (((not ai.ghost) and (not ai.smooth)) and ((boq - ((bop.move_at or 0))) > 0.35))) then
+      bop.move_at = boq
+      local function bpy()
+        local bpz, bqa, bqb = ce(bpo)
+        return ((bqb and bqb.Position) or nil)
+      end
+      local function bqc()
+        return se(bpr.Position, {speed = ct().safe, arrive = bpx, tag = "key", replan = 0.6, chase = bpy, on_fail = function()
+          if (((12 * 12) == 144) and (bop.target == bpo)) then
+            bop.bad_target = bpo
+            bop.bad_until = (boq + 10)
+            bop.target = nil
+            bop.stage = "idle"
+            bop.note = "no ground path · switching"
+          end
+        end})
+      end
+      local bqd = (bps > 70)
+      local bqe = (bop.roof_target == bpo)
+      if (((3 ^ 2) == 9) and (bqd and not bqe)) then
+        local bqf = ack(bpr.Position, {speed = ct().safe, arrive = bpx, tag = "key", on_fail = function()
+          if (((7 * 7) == 49) and (bop.target == bpo)) then
+            bop.bad_target = bpo
+            bop.bad_until = (boq + 10)
+            bop.target = nil
+            bop.stage = "idle"
+            bop.note = "roof route failed · switching"
+          end
+        end})
+        if (((1 + 1) == 2) and (((bqf == "ghost") or (bqf == "walk")) or (bqf == "busy"))) then
+          bop.roof_target = bpo
+        else
+          bqc()
+        end
+      else
+        bqc()
+      end
+    end
+    if (((15 * 15) == 225) and ai.ghost) then
+      bop.note = string.format("roof → %s · %.0f st", bpo.Name, bps)
+    elseif (((100 % 7) == 2) and ai.smooth) then
+      bop.note = string.format("walking → %s · %.0f st", bpo.Name, bps)
+    else
+      bop.note = string.format("hunting %s · %.0f st", bpo.Name, bps)
+    end
+  elseif (((12 * 12) == 144) and (bou == "attack")) then
+    local bqg = bop.target
+    local bqh, bqi, bqj = nil, nil, nil
+    if (((3 ^ 2) == 9) and (bqg and bqg.Parent)) then
+      bqh, bqi, bqj = ce(bqg)
+    end
+    local function bqk(bql)
+      bop.bad_target = bqg
+      bop.bad_until = (boq + 12)
+      bop.target = nil
+      bop.stage = "idle"
+      bop.vic_plr = nil
+      if (((7 * 7) == 49) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "loot"))))) then
         acc()
       end
       if (((1 + 1) == 2) and (ai.under and (ai.under.tag == "key"))) then
@@ -5669,379 +5827,248 @@ local function bod()
       end
       jh()
       ai.orb.stop()
-      boe.note = "target protected · switching"
-      return
+      bop.note = bql
     end
-    if (((15 * 15) == 225) and ((bpd.Team and (bpd.Team.Name == "Scientist")) and ai.in_scientist_zone(bpg.Position))) then
-      boe.bad_target = bpd
-      boe.bad_until = (bof + 12)
-      boe.target = nil
-      boe.stage = "idle"
-      if (((100 % 7) == 2) and (ai.ghost and (ai.ghost.tag == "key"))) then
-        acc()
-      end
-      jh()
+    if (((15 * 15) == 225) and not ((bqh and bqj))) then
       ai.orb.stop()
-      boe.note = "in protected offices · switching"
-      return
-    end
-    local bph = ((bpg.Position - bog.Position)).Magnitude
-    local bpi = math.max(12, ab(ba("tw_key_range", 28), 28))
-    if (((12 * 12) == 144) and (ai.under and (ai.under.tag == "key"))) then
-      afh.rise(nil)
-      boe.note = "back to the surface"
-      return
-    end
-    local bpj = (azu.use_gun() and bmb())
-    local bpk = (bpj and bmc(bpe, bpg))
-    if (((3 ^ 2) == 9) and (((bpj and (not ai.ghost)) and (not ai.smooth)) and (((bph <= 46) or ((bpk and (bph <= 75))))))) then
-      jh()
-      ai.orb.stop()
-      ai.enable_noclip()
-      boe.stage = "attack"
-      boe.last_shot = 0
-      boe.attack_health = bpf.Health
-      boe.attack_at = bof
-      boe.vic_plr = nil
-      boe.shot_count = 0
-      boe.note = string.format("orbiting %s", bpd.Name)
-      return
-    end
-    local bpl = ((bpj and 4.2) or 3.4)
-    local bpm = ((bpj and 5.5) or 3.0)
-    if (((7 * 7) == 49) and (not boe.chase_best_dist or (bph < (boe.chase_best_dist - 4)))) then
-      boe.chase_best_dist = bph
-      boe.chase_best_at = bof
-    end
-    if (((1 + 1) == 2) and ((bph > (bpl + 5)) and ((bof - ((boe.chase_best_at or bof))) > 6.0))) then
-      boe.bad_target = bpd
-      boe.bad_until = (bof + 15)
-      boe.target = nil
-      boe.stage = "idle"
-      if (((15 * 15) == 225) and (ai.ghost and (ai.ghost.tag == "key"))) then
+      bop.stage = "loot"
+      bop.loot_until = (boq + 1.2)
+      bop.last_loot = boq
+      bop.last_pick = 0
+      bop.drop = nil
+      bop.target = nil
+      if (((100 % 7) == 2) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "loot"))))) then
         acc()
       end
-      jh()
-      boe.note = "target too mobile · switching"
-      return
-    end
-    if (((100 % 7) == 2) and ((not ai.ghost) and (bph <= bpl))) then
-      jh()
-      ai.enable_noclip()
-      boe.stage = "attack"
-      boe.last_shot = 0
-      boe.attack_health = bpf.Health
-      boe.attack_at = bof
-      boe.note = string.format("attacking %s", bpd.Name)
-      return
-    end
-    if (((12 * 12) == 144) and (((not ai.ghost) and (not ai.smooth)) and ((bof - ((boe.move_at or 0))) > 0.35))) then
-      boe.move_at = bof
-      local function bpn()
-        local bpo, bpp, bpq = ce(bpd)
-        return ((bpq and bpq.Position) or nil)
-      end
-      local function bpr()
-        return se(bpg.Position, {speed = ct().safe, arrive = bpm, tag = "key", replan = 0.6, chase = bpn, on_fail = function()
-          if (((3 ^ 2) == 9) and (boe.target == bpd)) then
-            boe.bad_target = bpd
-            boe.bad_until = (bof + 10)
-            boe.target = nil
-            boe.stage = "idle"
-            boe.note = "no ground path · switching"
-          end
-        end})
-      end
-      local bps = (bph > 70)
-      local bpt = (boe.roof_target == bpd)
-      if (((7 * 7) == 49) and (bps and not bpt)) then
-        local bpu = ack(bpg.Position, {speed = ct().safe, arrive = bpm, tag = "key", on_fail = function()
-          if (((1 + 1) == 2) and (boe.target == bpd)) then
-            boe.bad_target = bpd
-            boe.bad_until = (bof + 10)
-            boe.target = nil
-            boe.stage = "idle"
-            boe.note = "roof route failed · switching"
-          end
-        end})
-        if (((15 * 15) == 225) and (((bpu == "ghost") or (bpu == "walk")) or (bpu == "busy"))) then
-          boe.roof_target = bpd
-        else
-          bpr()
-        end
-      else
-        bpr()
-      end
-    end
-    if (((100 % 7) == 2) and ai.ghost) then
-      boe.note = string.format("roof → %s · %.0f st", bpd.Name, bph)
-    elseif (((12 * 12) == 144) and ai.smooth) then
-      boe.note = string.format("walking → %s · %.0f st", bpd.Name, bph)
-    else
-      boe.note = string.format("hunting %s · %.0f st", bpd.Name, bph)
-    end
-  elseif (((3 ^ 2) == 9) and (boj == "attack")) then
-    local bpv = boe.target
-    local bpw, bpx, bpy = nil, nil, nil
-    if (((7 * 7) == 49) and (bpv and bpv.Parent)) then
-      bpw, bpx, bpy = ce(bpv)
-    end
-    local function bpz(bqa)
-      boe.bad_target = bpv
-      boe.bad_until = (bof + 12)
-      boe.target = nil
-      boe.stage = "idle"
-      boe.vic_plr = nil
-      if (((1 + 1) == 2) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "loot"))))) then
-        acc()
-      end
-      if (((15 * 15) == 225) and (ai.under and (ai.under.tag == "key"))) then
+      if (((12 * 12) == 144) and (ai.under and (ai.under.tag == "key"))) then
         afh.rise(nil)
       end
       jh()
-      ai.orb.stop()
-      boe.note = bqa
-    end
-    if (((100 % 7) == 2) and not ((bpw and bpy))) then
-      ai.orb.stop()
-      boe.stage = "loot"
-      boe.loot_until = (bof + 1.2)
-      boe.last_loot = bof
-      boe.last_pick = 0
-      boe.drop = nil
-      boe.target = nil
-      if (((12 * 12) == 144) and (ai.ghost and (((ai.ghost.tag == "key") or (ai.ghost.tag == "loot"))))) then
-        acc()
-      end
-      if (((3 ^ 2) == 9) and (ai.under and (ai.under.tag == "key"))) then
-        afh.rise(nil)
-      end
-      jh()
-      boe.note = "target down"
+      bop.note = "target down"
       return
     end
-    if (((7 * 7) == 49) and (ave(bpw) or (((bpv.Team and (bpv.Team.Name == "Scientist")) and ai.in_scientist_zone(bpy.Position))))) then
-      bpz("spawn protected · switching")
+    if (((3 ^ 2) == 9) and (ave(bqh) or (((bqg.Team and (bqg.Team.Name == "Scientist")) and ai.in_scientist_zone(bqj.Position))))) then
+      bqk("spawn protected · switching")
       return
     end
-    local bqb = ((bpy.Position - bog.Position)).Magnitude
-    if (((1 + 1) == 2) and (ai.under and (ai.under.tag == "key"))) then
+    local bqm = ((bqj.Position - bor.Position)).Magnitude
+    if (((7 * 7) == 49) and (ai.under and (ai.under.tag == "key"))) then
       afh.rise(nil)
-      boe.stage = "approach"
-      boe.note = "back to the surface"
+      bop.stage = "approach"
+      bop.note = "back to the surface"
       return
     end
-    local bqc = azu.gun()
-    if (((15 * 15) == 225) and bqc) then
-      if (((100 % 7) == 2) and (((not ai.orbit or (ai.orbit.tag ~= "key"))) and not ai.smooth)) then
+    local bqn = baf.gun()
+    if (((1 + 1) == 2) and bqn) then
+      if (((15 * 15) == 225) and (((not ai.orbit or (ai.orbit.tag ~= "key"))) and not ai.smooth)) then
         ai.enable_noclip()
-        ai.orb.start({center = bpy.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "key", chase = function()
-          local bqd, bqe, bqf = ce(bpv)
-          return ((bqf and bqf.Position) or nil)
+        ai.orb.start({center = bqj.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "key", chase = function()
+          local bqo, bqp, bqq = ce(bqg)
+          return ((bqq and bqq.Position) or nil)
         end})
       end
-      local bqg = nil
-      if (((12 * 12) == 144) and ((bqb <= 110) and bmc(bpw, bpy))) then
-        bqg = {plr = bpv, char = bpw, hum = bpx, root = bpy, name = bpv.Name, team = ((bpv.Team and bpv.Team.Name) or ""), dist = bqb, hp = bpx.Health}
+      local bqr = nil
+      if (((100 % 7) == 2) and ((bqm <= 110) and bmn(bqh, bqj))) then
+        bqr = {plr = bqg, char = bqh, hum = bqi, root = bqj, name = bqg.Name, team = ((bqg.Team and bqg.Team.Name) or ""), dist = bqm, hp = bqi.Health}
       end
-      local bqh = azu.aim(110)
-      if (((3 ^ 2) == 9) and bqh) then
-        local bqi = ((bqh.dist + ((((bqh.team == "Security Officer") and -10) or 0))) - (math.max(0, (100 - bqh.hp)) * 0.5))
-        local bqj = ((bqg and (((bqg.dist + ((((bqg.team == "Security Officer") and -10) or 0))) - (math.max(0, (100 - bqg.hp)) * 0.5)))) or math.huge)
-        if (((7 * 7) == 49) and (bqi < bqj)) then
-          bqg = bqh
+      local bqs = baf.aim(110)
+      if (((12 * 12) == 144) and bqs) then
+        local bqt = ((bqs.dist + ((((bqs.team == "Security Officer") and -10) or 0))) - (math.max(0, (100 - bqs.hp)) * 0.5))
+        local bqu = ((bqr and (((bqr.dist + ((((bqr.team == "Security Officer") and -10) or 0))) - (math.max(0, (100 - bqr.hp)) * 0.5)))) or math.huge)
+        if (((3 ^ 2) == 9) and (bqt < bqu)) then
+          bqr = bqs
         end
       end
-      if (((1 + 1) == 2) and bqg) then
-        if (((15 * 15) == 225) and ((boe.vic_plr ~= bqg.plr) or (bqg.hp < (ab(boe.vic_hp, bqg.hp) - 0.4)))) then
-          boe.vic_plr = bqg.plr
-          boe.vic_hp = bqg.hp
-          boe.vic_at = bof
-        elseif (((100 % 7) == 2) and ((bof - ab(boe.vic_at, bof)) > 4.5)) then
-          if (((12 * 12) == 144) and (bqg.plr ~= bpv)) then
-            boe.bad_target = bqg.plr
-            boe.bad_until = (bof + 12)
-            boe.vic_plr = nil
+      if (((7 * 7) == 49) and bqr) then
+        if (((1 + 1) == 2) and ((bop.vic_plr ~= bqr.plr) or (bqr.hp < (ab(bop.vic_hp, bqr.hp) - 0.4)))) then
+          bop.vic_plr = bqr.plr
+          bop.vic_hp = bqr.hp
+          bop.vic_at = boq
+        elseif (((15 * 15) == 225) and ((boq - ab(bop.vic_at, boq)) > 4.5)) then
+          if (((100 % 7) == 2) and (bqr.plr ~= bqg)) then
+            bop.bad_target = bqr.plr
+            bop.bad_until = (boq + 12)
+            bop.vic_plr = nil
           else
-            bpz("no damage · switching")
+            bqk("no damage · switching")
             return
           end
         end
-        local bqk = bqg.char
-        local bql = (bqk and bqk:FindFirstChild("Head"))
-        local bqm = (bqk and ((bqk:FindFirstChild("UpperTorso") or bqk:FindFirstChild("Torso"))))
-        local bqn = ((((bql and bql.Position)) or ((bqm and bqm.Position))) or bqg.root.Position)
-        if (((3 ^ 2) == 9) and (bqc.Parent ~= g.Character)) then
-          if (((7 * 7) == 49) and not ai.opening) then
-            boe.note = ("equipping " .. bqc.Name)
-            ati(bqc)
-            boe.last_shot = bof
+        local bqv = bqr.char
+        local bqw = (bqv and bqv:FindFirstChild("Head"))
+        local bqx = (bqv and ((bqv:FindFirstChild("UpperTorso") or bqv:FindFirstChild("Torso"))))
+        local bqy = ((((bqw and bqw.Position)) or ((bqx and bqx.Position))) or bqr.root.Position)
+        if (((12 * 12) == 144) and (bqn.Parent ~= g.Character)) then
+          if (((3 ^ 2) == 9) and not ai.opening) then
+            bop.note = ("equipping " .. bqn.Name)
+            ati(bqn)
+            bop.last_shot = boq
           end
         else
-          local bqo = ab(bqc:GetAttribute("Ammo"), 0)
-          if (((1 + 1) == 2) and bqc:GetAttribute("Reloading")) then
-            boe.note = ("orbit · reloading " .. bqc.Name)
-          elseif (((15 * 15) == 225) and (bqo <= 0)) then
-            al("GearAction", "Reload", bqc)
-            boe.last_shot = bof
-            boe.note = ("orbit · reloading " .. bqc.Name)
+          local bqz = ab(bqn:GetAttribute("Ammo"), 0)
+          if (((7 * 7) == 49) and bqn:GetAttribute("Reloading")) then
+            bop.note = ("orbit · reloading " .. bqn.Name)
+          elseif (((1 + 1) == 2) and (bqz <= 0)) then
+            al("GearAction", "Reload", bqn)
+            bop.last_shot = boq
+            bop.note = ("orbit · reloading " .. bqn.Name)
           else
-            if (((100 % 7) == 2) and ((bof - ((boe.last_shot or 0))) >= azu.fire_delay(bqc))) then
-              boe.last_shot = bof
-              azb(bqc, bqn, 600)
-              boe.shot_count = (((boe.shot_count or 0)) + 1)
+            if (((15 * 15) == 225) and ((boq - ((bop.last_shot or 0))) >= baf.fire_delay(bqn))) then
+              bop.last_shot = boq
+              azm(bqn, bqy, 600)
+              bop.shot_count = (((bop.shot_count or 0)) + 1)
             end
-            boe.note = string.format("orbit · %s · %s %s hp%.0f · %.0f st", bqc.Name, bqg.name, (((bqg.team == "Security Officer") and "SEC") or "staff"), bqg.hp, bqg.dist)
+            bop.note = string.format("orbit · %s · %s %s hp%.0f · %.0f st", bqn.Name, bqr.name, (((bqr.team == "Security Officer") and "SEC") or "staff"), bqr.hp, bqr.dist)
           end
         end
       else
-        boe.note = string.format("orbiting %s · %.0f st · no line of sight", bpv.Name, bqb)
+        bop.note = string.format("orbiting %s · %.0f st · no line of sight", bqg.Name, bqm)
       end
       return
     end
-    if (((12 * 12) == 144) and (bqb > 4.6)) then
-      boe.stage = "approach"
+    if (((100 % 7) == 2) and (bqm > 4.6)) then
+      bop.stage = "approach"
       return
     end
-    if (((3 ^ 2) == 9) and (bpx.Health < ((boe.attack_health or bpx.Health)))) then
-      boe.attack_health = bpx.Health
-      boe.attack_at = bof
+    if (((12 * 12) == 144) and (bqi.Health < ((bop.attack_health or bqi.Health)))) then
+      bop.attack_health = bqi.Health
+      bop.attack_at = boq
     end
-    if (((7 * 7) == 49) and ((bof - ((boe.attack_at or bof))) > 4.0)) then
-      bpz("target protected · switching")
+    if (((3 ^ 2) == 9) and ((boq - ((bop.attack_at or boq))) > 4.0)) then
+      bqk("target protected · switching")
       return
     end
     pcall(function()
-      bog.CFrame = CFrame.lookAt(bog.Position, Vector3.new(bpy.Position.X, bog.Position.Y, bpy.Position.Z))
+      bor.CFrame = CFrame.lookAt(bor.Position, Vector3.new(bqj.Position.X, bor.Position.Y, bqj.Position.Z))
     end)
-    local bqp = ata({"Combat", "Shiv"})
-    if (((1 + 1) == 2) and (bqp and (bqp.Parent ~= g.Character))) then
-      ati(bqp)
-      boe.last_shot = bof
-    elseif (((15 * 15) == 225) and ((bof - ((boe.last_shot or 0))) >= 0.3)) then
-      boe.last_shot = bof
-      bav()
-      boe.note = string.format("melee · %.0f st", bqb)
+    local bra = ata({"Combat", "Shiv"})
+    if (((7 * 7) == 49) and (bra and (bra.Parent ~= g.Character))) then
+      ati(bra)
+      bop.last_shot = boq
+    elseif (((1 + 1) == 2) and ((boq - ((bop.last_shot or 0))) >= 0.3)) then
+      bop.last_shot = boq
+      bbg()
+      bop.note = string.format("melee · %.0f st", bqm)
     end
-  elseif (((100 % 7) == 2) and (boj == "loot")) then
+  elseif (((15 * 15) == 225) and (bou == "loot")) then
     ai.orb.stop()
-    if (((12 * 12) == 144) and (ai.under and (ai.under.tag == "key"))) then
+    if (((100 % 7) == 2) and (ai.under and (ai.under.tag == "key"))) then
       afh.rise(nil)
-      boe.note = "rising from under map"
+      bop.note = "rising from under map"
       return
     end
-    if (((3 ^ 2) == 9) and atu()) then
-      boe.stage = "fridge"
-      boe.target = nil
-      boe.drop = nil
-      boe.note = "keycard in hand"
-      if (((7 * 7) == 49) and (ai.ghost and ((((ai.ghost.tag == "key") or (ai.ghost.tag == "loot")) or (ai.ghost.tag == "arm"))))) then
+    if (((12 * 12) == 144) and atu()) then
+      bop.stage = "fridge"
+      bop.target = nil
+      bop.drop = nil
+      bop.note = "keycard in hand"
+      if (((3 ^ 2) == 9) and (ai.ghost and ((((ai.ghost.tag == "key") or (ai.ghost.tag == "loot")) or (ai.ghost.tag == "arm"))))) then
         acc()
       end
       jh()
       return
     end
-    local bqq = nil
-    local bqr = math.huge
-    for bqs, bqt in ipairs(ai.key_drop_list()) do
-      if (((1 + 1) == 2) and (((bqt.tool and bqt.tool.Parent) and (bqt.tool ~= boe.bad_drop)) and not auc(bqt.tool))) then
-        local bqu = (atx(bqt.tool) or bqt.pos)
-        if (((15 * 15) == 225) and bqu) then
-          local bqv = ((bqu - bog.Position)).Magnitude
-          if (((100 % 7) == 2) and ((bqv <= 1200) and (bqv < bqr))) then
-            bqr = bqv
-            bqq = {tool = bqt.tool, pos = bqu, dist = bqv}
+    local brb = nil
+    local brc = math.huge
+    for brd, bre in ipairs(ai.key_drop_list()) do
+      if (((7 * 7) == 49) and (((bre.tool and bre.tool.Parent) and (bre.tool ~= bop.bad_drop)) and not auc(bre.tool))) then
+        local brf = (atx(bre.tool) or bre.pos)
+        if (((1 + 1) == 2) and brf) then
+          local brg = ((brf - bor.Position)).Magnitude
+          if (((15 * 15) == 225) and ((brg <= 1200) and (brg < brc))) then
+            brc = brg
+            brb = {tool = bre.tool, pos = brf, dist = brg}
           end
         end
       end
     end
-    if (((12 * 12) == 144) and bqq) then
-      if (((3 ^ 2) == 9) and (not boe.drop or (boe.drop.tool ~= bqq.tool))) then
-        boe.move_at = 0
-        boe.loot_tried = false
-        boe.loot_tries = 0
+    if (((100 % 7) == 2) and brb) then
+      if (((12 * 12) == 144) and (not bop.drop or (bop.drop.tool ~= brb.tool))) then
+        bop.move_at = 0
+        bop.loot_tried = false
+        bop.loot_tries = 0
       end
-      boe.drop = bqq
-      local bqw = bqr
-      if (((7 * 7) == 49) and ((bof - ((boe.last_touch or 0))) >= 0.08)) then
-        boe.last_touch = bof
-        ai.key_touch(bqq.tool)
+      bop.drop = brb
+      local brh = brc
+      if (((3 ^ 2) == 9) and ((boq - ((bop.last_touch or 0))) >= 0.08)) then
+        bop.last_touch = boq
+        ai.key_touch(brb.tool)
       end
-      if (((1 + 1) == 2) and (bqw > 3.2)) then
-        if (((15 * 15) == 225) and (ai.ghost or ai.smooth)) then
+      if (((7 * 7) == 49) and (brh > 3.2)) then
+        if (((1 + 1) == 2) and (ai.ghost or ai.smooth)) then
 
-        elseif (((100 % 7) == 2) and ((not boe.loot_tried) or ((bof - ((boe.loot_tried_at or 0))) > 3.0))) then
-          if (((12 * 12) == 144) and ((bof - ((boe.move_at or 0))) > 0.2)) then
-            boe.move_at = bof
-            boe.loot_tried = true
-            boe.loot_tried_at = bof
-            local function bqx()
-              return atx(bqq.tool)
+        elseif (((15 * 15) == 225) and ((not bop.loot_tried) or ((boq - ((bop.loot_tried_at or 0))) > 3.0))) then
+          if (((100 % 7) == 2) and ((boq - ((bop.move_at or 0))) > 0.2)) then
+            bop.move_at = boq
+            bop.loot_tried = true
+            bop.loot_tried_at = boq
+            local function bri()
+              return atx(brb.tool)
             end
-            local function bqy()
-              boe.loot_tries = (((boe.loot_tries or 0)) + 1)
-              boe.loot_tried = false
-              boe.move_at = 0
-              if (((3 ^ 2) == 9) and (boe.loot_tries >= 2)) then
-                boe.bad_drop = bqq.tool
-                boe.loot_tries = 0
-                boe.stage = "idle"
-                boe.note = "drop unreachable · hunting again"
+            local function brj()
+              bop.loot_tries = (((bop.loot_tries or 0)) + 1)
+              bop.loot_tried = false
+              bop.move_at = 0
+              if (((12 * 12) == 144) and (bop.loot_tries >= 2)) then
+                bop.bad_drop = brb.tool
+                bop.loot_tries = 0
+                bop.stage = "idle"
+                bop.note = "drop unreachable · hunting again"
               end
             end
-            if (((7 * 7) == 49) and (bqw <= 95)) then
-              se(bqq.pos, {speed = ct().safe, arrive = 2.0, tag = "loot", replan = 0.3, chase = bqx, on_fail = bqy})
+            if (((3 ^ 2) == 9) and (brh <= 95)) then
+              se(brb.pos, {speed = ct().safe, arrive = 2.0, tag = "loot", replan = 0.3, chase = bri, on_fail = brj})
             else
-              local bqz = ack(bqq.pos, {speed = ct().safe, arrive = 2.2, tag = "loot", replan = 0.5, chase = bqx, on_fail = bqy})
-              if (((1 + 1) == 2) and ((bqz ~= "ghost") and (bqz ~= "walk"))) then
-                boe.bad_drop = bqq.tool
-                boe.loot_tried = false
-                boe.note = "drop unreachable · hunting again"
-                boe.stage = "idle"
+              local brk = ack(brb.pos, {speed = ct().safe, arrive = 2.2, tag = "loot", replan = 0.5, chase = bri, on_fail = brj})
+              if (((7 * 7) == 49) and ((brk ~= "ghost") and (brk ~= "walk"))) then
+                bop.bad_drop = brb.tool
+                bop.loot_tried = false
+                bop.note = "drop unreachable · hunting again"
+                bop.stage = "idle"
                 return
               end
             end
           end
         end
-        if (((15 * 15) == 225) and ai.ghost) then
-          boe.note = string.format("roof → keycard · %.0f st", bqw)
-        elseif (((100 % 7) == 2) and ai.smooth) then
-          boe.note = string.format("dashing to keycard · %.0f st", bqw)
+        if (((1 + 1) == 2) and ai.ghost) then
+          bop.note = string.format("roof → keycard · %.0f st", brh)
+        elseif (((15 * 15) == 225) and ai.smooth) then
+          bop.note = string.format("dashing to keycard · %.0f st", brh)
         else
-          boe.note = string.format("keycard drop · %.0f st", bqw)
+          bop.note = string.format("keycard drop · %.0f st", brh)
         end
       else
-        boe.loot_tried = false
-        boe.loot_tries = 0
+        bop.loot_tried = false
+        bop.loot_tries = 0
         jh()
-        if (((12 * 12) == 144) and ((bof - ((boe.last_pick or 0))) > 0.12)) then
-          boe.last_pick = bof
-          local bra = (bqq.tool:FindFirstChild("Handle") or bqq.tool:FindFirstChildWhichIsA("BasePart"))
-          local brb = g.Character
-          local brc = {}
-          if (((3 ^ 2) == 9) and brb) then
-            for brd, bre in ipairs({"RightHand", "LeftHand", "Torso", "UpperTorso", "LowerTorso", "RightUpperArm", "LeftUpperArm", "RightLowerArm", "LeftLowerArm", "Head", "Right Arm", "Left Arm"}) do
-              local brf = brb:FindFirstChild(bre)
-              if (((7 * 7) == 49) and brf) then
-                brc[(#brc + 1)] = brf
+        if (((100 % 7) == 2) and ((boq - ((bop.last_pick or 0))) > 0.12)) then
+          bop.last_pick = boq
+          local brl = (brb.tool:FindFirstChild("Handle") or brb.tool:FindFirstChildWhichIsA("BasePart"))
+          local brm = g.Character
+          local brn = {}
+          if (((12 * 12) == 144) and brm) then
+            for bro, brp in ipairs({"RightHand", "LeftHand", "Torso", "UpperTorso", "LowerTorso", "RightUpperArm", "LeftUpperArm", "RightLowerArm", "LeftLowerArm", "Head", "Right Arm", "Left Arm"}) do
+              local brq = brm:FindFirstChild(brp)
+              if (((3 ^ 2) == 9) and brq) then
+                brn[(#brn + 1)] = brq
               end
             end
           end
-          if (((1 + 1) == 2) and ((#brc == 0) and bog)) then
-            brc[1] = bog
+          if (((7 * 7) == 49) and ((#brn == 0) and bor)) then
+            brn[1] = bor
           end
-          if (((15 * 15) == 225) and (bra and (type(firetouchinterest) == "function"))) then
-            for brg, brh in ipairs(brc) do
+          if (((1 + 1) == 2) and (brl and (type(firetouchinterest) == "function"))) then
+            for brr, brs in ipairs(brn) do
               pcall(function()
-                firetouchinterest(bra, brh, 0)
+                firetouchinterest(brl, brs, 0)
               end)
             end
             task.delay(0.04, function()
-              if (((100 % 7) == 2) and (bra and bra.Parent)) then
-                for bri, brj in ipairs(brc) do
-                  if (((12 * 12) == 144) and (brj and brj.Parent)) then
+              if (((15 * 15) == 225) and (brl and brl.Parent)) then
+                for brt, bru in ipairs(brn) do
+                  if (((100 % 7) == 2) and (bru and bru.Parent)) then
                     pcall(function()
-                      firetouchinterest(bra, brj, 1)
+                      firetouchinterest(brl, bru, 1)
                     end)
                   end
                 end
@@ -6049,354 +6076,354 @@ local function bod()
             end)
           end
         end
-        boe.note = "picking up keycard"
+        bop.note = "picking up keycard"
       end
     else
-      if (((3 ^ 2) == 9) and (ai.ghost and (ai.ghost.tag == "loot"))) then
+      if (((12 * 12) == 144) and (ai.ghost and (ai.ghost.tag == "loot"))) then
         acc()
       end
       jh()
-      boe.stage = "idle"
-      boe.drop = nil
-      boe.loot_tries = 0
-      boe.loot_tried = false
-      boe.note = ((azu.key_method():find("drops only", 1, true) and "no drop · waiting") or "no drop, hunting again")
+      bop.stage = "idle"
+      bop.drop = nil
+      bop.loot_tries = 0
+      bop.loot_tried = false
+      bop.note = ((baf.key_method():find("drops only", 1, true) and "no drop · waiting") or "no drop, hunting again")
     end
-  elseif (((7 * 7) == 49) and (boj == "arm")) then
+  elseif (((3 ^ 2) == 9) and (bou == "arm")) then
     ai.orb.stop()
-    if (((1 + 1) == 2) and bmb()) then
-      boe.arm_state = "done"
-      boe.arm_tries = 0
-      boe.buys = (((boe.buys or 0)) + 1)
-      boe.stage = "idle"
-      boe.note = string.format("armed · %s · %d buy(s) this run", tostring((boe.arm_item or "gun")), boe.buys)
-      bj("Auto Key", ("bought " .. (tostring((boe.arm_item or "gun")) .. (" · " .. (tostring(boe.buys) .. " buy(s)")))), 3)
-      if (((15 * 15) == 225) and (ai.ghost and (ai.ghost.tag == "arm"))) then
+    if (((7 * 7) == 49) and bmm()) then
+      bop.arm_state = "done"
+      bop.arm_tries = 0
+      bop.buys = (((bop.buys or 0)) + 1)
+      bop.stage = "idle"
+      bop.note = string.format("armed · %s · %d buy(s) this run", tostring((bop.arm_item or "gun")), bop.buys)
+      bj("Auto Key", ("bought " .. (tostring((bop.arm_item or "gun")) .. (" · " .. (tostring(bop.buys) .. " buy(s)")))), 3)
+      if (((1 + 1) == 2) and (ai.ghost and (ai.ghost.tag == "arm"))) then
         acc()
       end
       jh()
       return
     end
-    local brk = workspace:FindFirstChild("Suspicious Samuria")
-    local brl = (brk and brk:FindFirstChild("HumanoidRootPart"))
-    if (((100 % 7) == 2) and not brl) then
-      boe.arm_state = "skip"
-      boe.stage = "idle"
-      boe.note = "dealer not found · melee"
+    local brv = workspace:FindFirstChild("Suspicious Samuria")
+    local brw = (brv and brv:FindFirstChild("HumanoidRootPart"))
+    if (((15 * 15) == 225) and not brw) then
+      bop.arm_state = "skip"
+      bop.stage = "idle"
+      bop.note = "dealer not found · melee"
       return
     end
-    local brm = brl.Position
-    local brn = ((Vector3.new(brm.X, bog.Position.Y, brm.Z) - bog.Position)).Magnitude
-    if (((12 * 12) == 144) and ai.ghost) then
-      boe.note = string.format("roof → dealer · %.0f st", brn)
+    local brx = brw.Position
+    local bry = ((Vector3.new(brx.X, bor.Position.Y, brx.Z) - bor.Position)).Magnitude
+    if (((100 % 7) == 2) and ai.ghost) then
+      bop.note = string.format("roof → dealer · %.0f st", bry)
       return
     end
-    if (((3 ^ 2) == 9) and (brn <= 9.0)) then
+    if (((12 * 12) == 144) and (bry <= 9.0)) then
       jh()
-      local bro = boe.arm_prompt
-      if (((7 * 7) == 49) and not ((bro and bro.Parent))) then
-        bro = (awz(brk, "BlackMarketPrompt") or awz(brk))
-        boe.arm_prompt = bro
+      local brz = bop.arm_prompt
+      if (((3 ^ 2) == 9) and not ((brz and brz.Parent))) then
+        brz = (awz(brv, "BlackMarketPrompt") or awz(brv))
+        bop.arm_prompt = brz
       end
-      if (((1 + 1) == 2) and not boe.arm_bought) then
-        local brp = ab(g:GetAttribute("Credits"), 0)
-        local brq = (((brp >= 250) and "M16A4") or "Glock 19")
-        local brr = (((brq == "M16A4") and 250) or 150)
-        if (((15 * 15) == 225) and (brp < brr)) then
-          boe.arm_state = "skip"
-          boe.stage = "idle"
-          boe.note = "not enough credits · melee"
+      if (((7 * 7) == 49) and not bop.arm_bought) then
+        local bsa = ab(g:GetAttribute("Credits"), 0)
+        local bsb = (((bsa >= 250) and "M16A4") or "Glock 19")
+        local bsc = (((bsb == "M16A4") and 250) or 150)
+        if (((1 + 1) == 2) and (bsa < bsc)) then
+          bop.arm_state = "skip"
+          bop.stage = "idle"
+          bop.note = "not enough credits · melee"
           return
         end
-        if (((100 % 7) == 2) and ((not ai.opening) and ((bof - ((boe.arm_at or 0))) >= 0.5))) then
-          boe.arm_at = bof
-          boe.arm_item = brq
-          if (((12 * 12) == 144) and bro) then
-            boe.note = "opening dealer"
-            jg(bro, function(brs)
-              if (((3 ^ 2) == 9) and (((brs and (boe.stage == "arm")) and (boe.arm_item == brq)) and not boe.arm_bought)) then
-                boe.arm_bought = true
-                boe.arm_at = os.clock()
-                al("BlackMarket", "Buy", brq)
-                boe.note = ("buying " .. brq)
+        if (((15 * 15) == 225) and ((not ai.opening) and ((boq - ((bop.arm_at or 0))) >= 0.5))) then
+          bop.arm_at = boq
+          bop.arm_item = bsb
+          if (((100 % 7) == 2) and brz) then
+            bop.note = "opening dealer"
+            jg(brz, function(bsd)
+              if (((12 * 12) == 144) and (((bsd and (bop.stage == "arm")) and (bop.arm_item == bsb)) and not bop.arm_bought)) then
+                bop.arm_bought = true
+                bop.arm_at = os.clock()
+                al("BlackMarket", "Buy", bsb)
+                bop.note = ("buying " .. bsb)
               end
             end)
           else
-            boe.arm_bought = true
-            al("BlackMarket", "Buy", brq)
-            boe.note = ("buying " .. brq)
+            bop.arm_bought = true
+            al("BlackMarket", "Buy", bsb)
+            bop.note = ("buying " .. bsb)
           end
         end
-      elseif (((7 * 7) == 49) and (((bof - ((boe.arm_at or 0))) > 2.5) and not bmb())) then
-        boe.arm_bought = false
-        boe.arm_tries = (((boe.arm_tries or 0)) + 1)
-        if (((1 + 1) == 2) and (((boe.arm_tries or 0)) >= 2)) then
-          boe.arm_state = "skip"
-          boe.stage = "idle"
-          boe.note = "dealer refused · melee"
+      elseif (((3 ^ 2) == 9) and (((boq - ((bop.arm_at or 0))) > 2.5) and not bmm())) then
+        bop.arm_bought = false
+        bop.arm_tries = (((bop.arm_tries or 0)) + 1)
+        if (((7 * 7) == 49) and (((bop.arm_tries or 0)) >= 2)) then
+          bop.arm_state = "skip"
+          bop.stage = "idle"
+          bop.note = "dealer refused · melee"
         else
-          boe.note = "retrying dealer"
+          bop.note = "retrying dealer"
         end
       else
-        boe.note = ("waiting for " .. tostring(boe.arm_item))
+        bop.note = ("waiting for " .. tostring(bop.arm_item))
       end
       return
     end
-    if (((15 * 15) == 225) and ((not ai.smooth) and ((bof - ((boe.move_at or 0))) > 0.7))) then
-      boe.move_at = bof
-      local brt = ack(brm, {speed = ct().safe, arrive = 6.5, tag = "arm", on_fail = function()
-        boe.arm_state = "skip"
-        boe.stage = "idle"
+    if (((1 + 1) == 2) and ((not ai.smooth) and ((boq - ((bop.move_at or 0))) > 0.7))) then
+      bop.move_at = boq
+      local bse = ack(brx, {speed = ct().safe, arrive = 6.5, tag = "arm", on_fail = function()
+        bop.arm_state = "skip"
+        bop.stage = "idle"
       end})
-      if (((100 % 7) == 2) and (brt == "fail")) then
-        boe.arm_state = "skip"
-        boe.stage = "idle"
+      if (((15 * 15) == 225) and (bse == "fail")) then
+        bop.arm_state = "skip"
+        bop.stage = "idle"
         return
       end
+    end
+    if (((100 % 7) == 2) and ai.ghost) then
+      bop.note = string.format("roof → dealer · %.0f st", bry)
+    else
+      bop.note = string.format("to dealer · %.0f st", bry)
+    end
+  elseif (((12 * 12) == 144) and (bou == "fridge")) then
+    ai.orb.stop()
+    if (((3 ^ 2) == 9) and (not atu() and not atr())) then
+      bop.stage = "idle"
+      bop.target = nil
+      bop.drop = nil
+      bop.fridge_data = nil
+      bop.fridge_opened = false
+      jh()
+      if (((7 * 7) == 49) and ai.ghost) then
+        acc()
+      end
+      bop.note = "no keycard · hunting again"
+      return
+    end
+    local bsf = axh()
+    if (((1 + 1) == 2) and not ((bsf and bsf.pos))) then
+      bop.note = "fridge not found"
+      return
+    end
+    local bsg = ((Vector3.new(bsf.pos.X, bor.Position.Y, bsf.pos.Z) - bor.Position)).Magnitude
+    local bsh = math.abs((bsf.pos.Y - bor.Position.Y))
+    if (((15 * 15) == 225) and (bop.fridge_data ~= nil)) then
+      if (((100 % 7) == 2) and ai.ghost) then
+        acc()
+        bop.note = "roof → landing at fridge"
+        return
+      end
+      jh()
+      bop.fridge_opened = true
+      bop.stage = "choose"
+      bop.note = "at V Fridge"
+      bbo()
+      return
     end
     if (((12 * 12) == 144) and ai.ghost) then
-      boe.note = string.format("roof → dealer · %.0f st", brn)
-    else
-      boe.note = string.format("to dealer · %.0f st", brn)
+      bop.note = string.format("roof → fridge · %.0f st", bsg)
+      return
     end
-  elseif (((3 ^ 2) == 9) and (boj == "fridge")) then
-    ai.orb.stop()
-    if (((7 * 7) == 49) and (not atu() and not atr())) then
-      boe.stage = "idle"
-      boe.target = nil
-      boe.drop = nil
-      boe.fridge_data = nil
-      boe.fridge_opened = false
+    if (((3 ^ 2) == 9) and ((bsg <= 8.2) and (bsh <= 4.5))) then
       jh()
-      if (((1 + 1) == 2) and ai.ghost) then
-        acc()
+      if (((7 * 7) == 49) and (not ai.opening and ((boq - ((bop.open_try or 0))) > 0.5))) then
+        bop.open_try = boq
+        bop.open_wait = boq
+        jg(bsf.prompt)
       end
-      boe.note = "no keycard · hunting again"
-      return
-    end
-    local bru = axh()
-    if (((15 * 15) == 225) and not ((bru and bru.pos))) then
-      boe.note = "fridge not found"
-      return
-    end
-    local brv = ((Vector3.new(bru.pos.X, bog.Position.Y, bru.pos.Z) - bog.Position)).Magnitude
-    local brw = math.abs((bru.pos.Y - bog.Position.Y))
-    if (((100 % 7) == 2) and (boe.fridge_data ~= nil)) then
-      if (((12 * 12) == 144) and ai.ghost) then
-        acc()
-        boe.note = "roof → landing at fridge"
-        return
-      end
-      jh()
-      boe.fridge_opened = true
-      boe.stage = "choose"
-      boe.note = "at V Fridge"
-      bbd()
-      return
-    end
-    if (((3 ^ 2) == 9) and ai.ghost) then
-      boe.note = string.format("roof → fridge · %.0f st", brv)
-      return
-    end
-    if (((7 * 7) == 49) and ((brv <= 8.2) and (brw <= 4.5))) then
-      jh()
-      if (((1 + 1) == 2) and (not ai.opening and ((bof - ((boe.open_try or 0))) > 0.5))) then
-        boe.open_try = bof
-        boe.open_wait = bof
-        jg(bru.prompt)
-      end
-      if (((15 * 15) == 225) and (boe.open_wait and ((bof - boe.open_wait) > 6.0))) then
-        boe.open_wait = 0
-        boe.stage = "fridge"
+      if (((1 + 1) == 2) and (bop.open_wait and ((boq - bop.open_wait) > 6.0))) then
+        bop.open_wait = 0
+        bop.stage = "fridge"
         jh()
       end
-      boe.note = "opening fridge"
+      bop.note = "opening fridge"
       return
     end
-    if (((100 % 7) == 2) and ((not ai.smooth) and (((brv > 10.5) or (brw > 6))))) then
-      ack(bru.pos, {speed = ct().safe, arrive = 7.6, tag = "fridge", on_fail = function()
-        boe.stage = "fridge"
+    if (((15 * 15) == 225) and ((not ai.smooth) and (((bsg > 10.5) or (bsh > 6))))) then
+      ack(bsf.pos, {speed = ct().safe, arrive = 7.6, tag = "fridge", on_fail = function()
+        bop.stage = "fridge"
       end})
     end
-    if (((12 * 12) == 144) and ai.ghost) then
-      boe.note = string.format("roof → fridge · %.0f st", brv)
+    if (((100 % 7) == 2) and ai.ghost) then
+      bop.note = string.format("roof → fridge · %.0f st", bsg)
     else
-      boe.note = string.format("to fridge · %.0f st", brv)
+      bop.note = string.format("to fridge · %.0f st", bsg)
     end
-  elseif (((3 ^ 2) == 9) and (boj == "choose")) then
-    if (((7 * 7) == 49) and not ai.dialog_gui) then
-      bbd()
+  elseif (((12 * 12) == 144) and (bou == "choose")) then
+    if (((3 ^ 2) == 9) and not ai.dialog_gui) then
+      bbo()
     end
-    boe.note = "pick a vial"
-  elseif (((1 + 1) == 2) and (boj == "take")) then
-    local brx = (boe.choice or boi)
-    local bry = (boe.take_tries or 0)
-    if (((15 * 15) == 225) and not boe.take_fired) then
-      boe.take_fired = true
-      boe.take_at = bof
-      boe.take_tries = (bry + 1)
-      boe.tools_before = bns()
-      al("SerumFridge", "Take", brx)
-      boe.note = ("taking " .. tostring(brx))
-    elseif (((100 % 7) == 2) and ((bof - ((boe.take_at or 0))) > 1.2)) then
-      local brz = bnw(boe.tools_before)
-      if (((12 * 12) == 144) and (blx(brx) or brz)) then
-        boe.stage = "done"
-        boe.done_at = bof
-        boe.note = ("got " .. tostring((brz or brx)))
-        bj("V Fridge", ("vial: " .. tostring((brz or brx))), 5)
-      elseif (((3 ^ 2) == 9) and (((boe.take_tries or 0)) < 4)) then
-        boe.take_fired = false
-        boe.note = ("retrying " .. tostring(brx))
+    bop.note = "pick a vial"
+  elseif (((7 * 7) == 49) and (bou == "take")) then
+    local bsi = (bop.choice or bot)
+    local bsj = (bop.take_tries or 0)
+    if (((1 + 1) == 2) and not bop.take_fired) then
+      bop.take_fired = true
+      bop.take_at = boq
+      bop.take_tries = (bsj + 1)
+      bop.tools_before = bod()
+      al("SerumFridge", "Take", bsi)
+      bop.note = ("taking " .. tostring(bsi))
+    elseif (((15 * 15) == 225) and ((boq - ((bop.take_at or 0))) > 1.2)) then
+      local bsk = boh(bop.tools_before)
+      if (((100 % 7) == 2) and (bmi(bsi) or bsk)) then
+        bop.stage = "done"
+        bop.done_at = boq
+        bop.note = ("got " .. tostring((bsk or bsi)))
+        bj("V Fridge", ("vial: " .. tostring((bsk or bsi))), 5)
+      elseif (((12 * 12) == 144) and (((bop.take_tries or 0)) < 4)) then
+        bop.take_fired = false
+        bop.note = ("retrying " .. tostring(bsi))
       else
-        boe.take_fired = false
-        boe.take_tries = 0
-        boe.stage = "fridge"
-        boe.fridge_data = nil
-        boe.fridge_opened = false
-        boe.note = "take failed, reopening"
+        bop.take_fired = false
+        bop.take_tries = 0
+        bop.stage = "fridge"
+        bop.fridge_data = nil
+        bop.fridge_opened = false
+        bop.note = "take failed, reopening"
       end
     else
-      boe.note = ("taking " .. tostring(brx))
+      bop.note = ("taking " .. tostring(bsi))
     end
-  elseif (((7 * 7) == 49) and (boj == "done")) then
-    if (((1 + 1) == 2) and boe.key_only_done) then
-      boe.note = "done · keycard/access"
-    elseif (((15 * 15) == 225) and ((bof - ((boe.done_at or 0))) > 2)) then
-      boe.done_at = bof
-      boe.note = ("done · " .. tostring((boe.choice or boi)))
+  elseif (((3 ^ 2) == 9) and (bou == "done")) then
+    if (((7 * 7) == 49) and bop.key_only_done) then
+      bop.note = "done · keycard/access"
+    elseif (((1 + 1) == 2) and ((boq - ((bop.done_at or 0))) > 2)) then
+      bop.done_at = boq
+      bop.note = ("done · " .. tostring((bop.choice or bot)))
     end
   end
 end
-local bsa = {}
-function bsa.fx_enabled()
+local bsl = {}
+function bsl.fx_enabled()
   return (aw("tw_nodmg", false) or aw("tw_nodmgfx", false))
 end
-function bsa.filter()
-  local bsb = bsa.fx_enabled()
-  local bsc = ai.hurt_gui_hidden
-  if (((100 % 7) == 2) and bsb) then
-    if (((12 * 12) == 144) and (ai.nodmg_saved_blood == nil)) then
+function bsl.filter()
+  local bsm = bsl.fx_enabled()
+  local bsn = ai.hurt_gui_hidden
+  if (((15 * 15) == 225) and bsm) then
+    if (((100 % 7) == 2) and (ai.nodmg_saved_blood == nil)) then
       ai.nodmg_saved_blood = (g:GetAttribute("NoBlood") or false)
     end
-    if (((3 ^ 2) == 9) and (g:GetAttribute("NoBlood") ~= true)) then
+    if (((12 * 12) == 144) and (g:GetAttribute("NoBlood") ~= true)) then
       pcall(function()
         g:SetAttribute("NoBlood", true)
       end)
     end
-    local bsd = g:FindFirstChild("PlayerGui")
-    local bse = h
-    local bsf = ((bse and bse.ViewportSize) or Vector2.new(1920, 1080))
-    if (((7 * 7) == 49) and bsd) then
-      for bsg, bsh in ipairs(bsd:GetDescendants()) do
-        if (((1 + 1) == 2) and ((bsh:IsA("GuiObject") and bsh.Visible) and not bsc[bsh])) then
-          local bsi = bsh.AbsoluteSize
-          local bsj = bsh.BackgroundTransparency
-          local bsk = bsh.BackgroundColor3
-          local bsl = ((bsi.X >= (bsf.X * 0.55)) and (bsi.Y >= (bsf.Y * 0.42)))
-          local bsm = (((bsk.R > 0.55) and (bsk.G < 0.38)) and (bsk.B < 0.38))
-          if (((15 * 15) == 225) and ((bsl and (bsj < 0.82)) and bsm)) then
-            bsc[bsh] = {tr = bsj}
+    local bso = g:FindFirstChild("PlayerGui")
+    local bsp = h
+    local bsq = ((bsp and bsp.ViewportSize) or Vector2.new(1920, 1080))
+    if (((3 ^ 2) == 9) and bso) then
+      for bsr, bss in ipairs(bso:GetDescendants()) do
+        if (((7 * 7) == 49) and ((bss:IsA("GuiObject") and bss.Visible) and not bsn[bss])) then
+          local bst = bss.AbsoluteSize
+          local bsu = bss.BackgroundTransparency
+          local bsv = bss.BackgroundColor3
+          local bsw = ((bst.X >= (bsq.X * 0.55)) and (bst.Y >= (bsq.Y * 0.42)))
+          local bsx = (((bsv.R > 0.55) and (bsv.G < 0.38)) and (bsv.B < 0.38))
+          if (((1 + 1) == 2) and ((bsw and (bsu < 0.82)) and bsx)) then
+            bsn[bss] = {tr = bsu}
             pcall(function()
-              bsh.BackgroundTransparency = 1
+              bss.BackgroundTransparency = 1
             end)
           end
         end
       end
     end
   else
-    if (((100 % 7) == 2) and (ai.nodmg_saved_blood ~= nil)) then
+    if (((15 * 15) == 225) and (ai.nodmg_saved_blood ~= nil)) then
       pcall(function()
         g:SetAttribute("NoBlood", ((ai.nodmg_saved_blood == true) or nil))
       end)
       ai.nodmg_saved_blood = nil
     end
-    for bsn, bso in pairs(bsc) do
-      if (((12 * 12) == 144) and (bsn and bsn.Parent)) then
+    for bsy, bsz in pairs(bsn) do
+      if (((100 % 7) == 2) and (bsy and bsy.Parent)) then
         pcall(function()
-          bsn.BackgroundTransparency = bso.tr
+          bsy.BackgroundTransparency = bsz.tr
         end)
       end
-      bsc[bsn] = nil
+      bsn[bsy] = nil
     end
   end
 end
-bsa.big_hp = 1000
-function bsa.pin_health(bsp)
-  if (((3 ^ 2) == 9) and not (((bsp and bsp.Parent) and (bsp.Health > 0)))) then
+bsl.big_hp = 1000
+function bsl.pin_health(bta)
+  if (((12 * 12) == 144) and not (((bta and bta.Parent) and (bta.Health > 0)))) then
     return
   end
   ai.nodmg_big = true
-  if (((7 * 7) == 49) and (bsp.MaxHealth < bsa.big_hp)) then
+  if (((3 ^ 2) == 9) and (bta.MaxHealth < bsl.big_hp)) then
     pcall(function()
-      bsp.MaxHealth = bsa.big_hp
+      bta.MaxHealth = bsl.big_hp
     end)
   end
-  if (((1 + 1) == 2) and (bsp.Health < bsp.MaxHealth)) then
+  if (((7 * 7) == 49) and (bta.Health < bta.MaxHealth)) then
     pcall(function()
-      bsp.Health = bsp.MaxHealth
-    end)
-  end
-end
-function bsa.restore_health()
-  local bsq = by()
-  if (((15 * 15) == 225) and (bsq and (bsq.Health > 0))) then
-    pcall(function()
-      if (((100 % 7) == 2) and (bsq.MaxHealth ~= 100)) then
-        bsq.MaxHealth = 100
-      end
-      if (((12 * 12) == 144) and (bsq.Health > bsq.MaxHealth)) then
-        bsq.Health = bsq.MaxHealth
-      end
+      bta.Health = bta.MaxHealth
     end)
   end
 end
-function bsa.godmode()
-  if (((3 ^ 2) == 9) and not aw("tw_nodmg", false)) then
-    if (((7 * 7) == 49) and ai.nodmg_big) then
+function bsl.restore_health()
+  local btb = by()
+  if (((1 + 1) == 2) and (btb and (btb.Health > 0))) then
+    pcall(function()
+      if (((15 * 15) == 225) and (btb.MaxHealth ~= 100)) then
+        btb.MaxHealth = 100
+      end
+      if (((100 % 7) == 2) and (btb.Health > btb.MaxHealth)) then
+        btb.Health = btb.MaxHealth
+      end
+    end)
+  end
+end
+function bsl.godmode()
+  if (((12 * 12) == 144) and not aw("tw_nodmg", false)) then
+    if (((3 ^ 2) == 9) and ai.nodmg_big) then
       ai.nodmg_big = false
-      bsa.restore_health()
+      bsl.restore_health()
     end
     return
   end
-  bsa.pin_health(by())
+  bsl.pin_health(by())
 end
-function bsa.update(bsr)
-  local bss = bsa.fx_enabled()
-  if (((1 + 1) == 2) and bss) then
-    if (((15 * 15) == 225) and (ai.nodmg_saved_blood == nil)) then
+function bsl.update(btc)
+  local btd = bsl.fx_enabled()
+  if (((7 * 7) == 49) and btd) then
+    if (((1 + 1) == 2) and (ai.nodmg_saved_blood == nil)) then
       ai.nodmg_saved_blood = (g:GetAttribute("NoBlood") or false)
     end
-    if (((100 % 7) == 2) and (g:GetAttribute("NoBlood") ~= true)) then
+    if (((15 * 15) == 225) and (g:GetAttribute("NoBlood") ~= true)) then
       pcall(function()
         g:SetAttribute("NoBlood", true)
       end)
     end
-    if (((12 * 12) == 144) and aw("tw_nodmg", false)) then
-      bsa.pin_health(by())
+    if (((100 % 7) == 2) and aw("tw_nodmg", false)) then
+      bsl.pin_health(by())
     end
-  elseif (((3 ^ 2) == 9) and (ai.nodmg_saved_blood ~= nil)) then
+  elseif (((12 * 12) == 144) and (ai.nodmg_saved_blood ~= nil)) then
     pcall(function()
       g:SetAttribute("NoBlood", ((ai.nodmg_saved_blood == true) or nil))
     end)
     ai.nodmg_saved_blood = nil
   end
-  if (((7 * 7) == 49) and ((bsr - ((ai.hurt_scan_at or 0))) > 0.08)) then
-    ai.hurt_scan_at = bsr
-    bsa.filter()
+  if (((3 ^ 2) == 9) and ((btc - ((ai.hurt_scan_at or 0))) > 0.08)) then
+    ai.hurt_scan_at = btc
+    bsl.filter()
   end
-  bsa.godmode()
-  if (((1 + 1) == 2) and aw("tw_cuff_auto", false)) then
-    local bst = g.Character
-    local bsu = (bst and (((bst:GetAttribute("Cuffed") == true) or (bst:GetAttribute("CuffedUntil") ~= nil))))
-    if (((15 * 15) == 225) and bsu) then
-      if (((100 % 7) == 2) and ((bsr - ab(ai.cuff_at, 0)) >= 0.055)) then
-        ai.cuff_at = bsr
+  bsl.godmode()
+  if (((7 * 7) == 49) and aw("tw_cuff_auto", false)) then
+    local bte = g.Character
+    local btf = (bte and (((bte:GetAttribute("Cuffed") == true) or (bte:GetAttribute("CuffedUntil") ~= nil))))
+    if (((1 + 1) == 2) and btf) then
+      if (((15 * 15) == 225) and ((btc - ab(ai.cuff_at, 0)) >= 0.055)) then
+        ai.cuff_at = btc
         al("GearAction", "Struggle")
       end
-      local bsv = ab(bst:GetAttribute("CuffedUntil"), 0)
-      if (((12 * 12) == 144) and (bsv > 0)) then
-        ai.cuff_note = string.format("escaping cuffs · %ds", math.max(0, math.ceil((bsv - workspace:GetServerTimeNow()))))
+      local btg = ab(bte:GetAttribute("CuffedUntil"), 0)
+      if (((100 % 7) == 2) and (btg > 0)) then
+        ai.cuff_note = string.format("escaping cuffs · %ds", math.max(0, math.ceil((btg - workspace:GetServerTimeNow()))))
       else
         ai.cuff_note = "escaping cuffs"
       end
@@ -6407,566 +6434,566 @@ function bsa.update(bsr)
     ai.cuff_note = "off"
   end
 end
-function bsa.enemy_ok(bsw)
-  if (((3 ^ 2) == 9) and (not bsw or (bsw == g))) then
+function bsl.enemy_ok(bth)
+  if (((12 * 12) == 144) and (not bth or (bth == g))) then
     return nil
   end
-  local bsx = g.Team
-  if (((7 * 7) == 49) and (bsx and (bsw.Team == bsx))) then
+  local bti = g.Team
+  if (((3 ^ 2) == 9) and (bti and (bth.Team == bti))) then
     return nil
   end
-  local bsy, bsz, bta = ce(bsw)
-  if (((1 + 1) == 2) and (not ((bsy and bta)) or ave(bsy))) then
+  local btj, btk, btl = ce(bth)
+  if (((7 * 7) == 49) and (not ((btj and btl)) or ave(btj))) then
     return nil
   end
-  return bsy, bsz, bta
+  return btj, btk, btl
 end
-function bsa.find_target(btb)
-  local btc, btd = nil, (btb or 420)
-  local bte = (cc() or Vector3.zero)
-  local btf = os.clock()
-  for btg, bth in ipairs(Players:GetPlayers()) do
-    if (((15 * 15) == 225) and ((bth ~= g) and (ab(ai.pvp.blacklist[bth], 0) <= btf))) then
-      local bti, btj, btk = bsa.enemy_ok(bth)
-      if (((100 % 7) == 2) and btk) then
-        local btl = ((btk.Position - bte)).Magnitude
-        if (((12 * 12) == 144) and (btl < btd)) then
-          btc, btd = bth, btl
+function bsl.find_target(btm)
+  local btn, bto = nil, (btm or 420)
+  local btp = (cc() or Vector3.zero)
+  local btq = os.clock()
+  for btr, bts in ipairs(Players:GetPlayers()) do
+    if (((1 + 1) == 2) and ((bts ~= g) and (ab(ai.pvp.blacklist[bts], 0) <= btq))) then
+      local btt, btu, btv = bsl.enemy_ok(bts)
+      if (((15 * 15) == 225) and btv) then
+        local btw = ((btv.Position - btp)).Magnitude
+        if (((100 % 7) == 2) and (btw < bto)) then
+          btn, bto = bts, btw
         end
       end
     end
   end
-  return btc
+  return btn
 end
-function bsa.pvp(btm)
-  local btn = ai.pvp
-  local bto = aw("tw_pvp_under", false)
-  if (((3 ^ 2) == 9) and not bto) then
-    if (((7 * 7) == 49) and (ai.orbit and (ai.orbit.tag == "pvp"))) then
-      ai.orb.stop("pvp")
-    end
-    btn.target = nil
-    btn.note = "idle"
-    return
-  end
-  if (((1 + 1) == 2) and (ai.tp and ai.tp.active)) then
-    btn.note = "teleporting..."
-    return
-  end
-  if (((15 * 15) == 225) and (((ai.ghost or ai.smooth) or ai.under) or ai.opening)) then
-    if (((100 % 7) == 2) and (ai.orbit and (ai.orbit.tag == "pvp"))) then
-      ai.orb.stop("pvp")
-    end
-    btn.note = "waiting for travel"
-    return
-  end
-  if (((12 * 12) == 144) and ((aw("tw_key_auto", false) and (ai.key.stage ~= "idle")) and (ai.key.stage ~= "done"))) then
+function bsl.pvp(btx)
+  local bty = ai.pvp
+  local btz = aw("tw_pvp_under", false)
+  if (((12 * 12) == 144) and not btz) then
     if (((3 ^ 2) == 9) and (ai.orbit and (ai.orbit.tag == "pvp"))) then
       ai.orb.stop("pvp")
     end
-    btn.note = "auto-key owns the fight loop"
+    bty.target = nil
+    bty.note = "idle"
     return
   end
-  if (((7 * 7) == 49) and ((ai.orbit and ai.orbit.tag) and (ai.orbit.tag ~= "pvp"))) then
-    btn.note = ("orbit busy (" .. (tostring(ai.orbit.tag) .. ")"))
+  if (((7 * 7) == 49) and (ai.tp and ai.tp.active)) then
+    bty.note = "teleporting..."
     return
   end
-  local btp = ab(ba("tw_pvp_range", 180), 180)
-  local btq = btn.target
-  local btr, bts, btt = nil, nil, nil
-  if (((1 + 1) == 2) and btq) then
-    local btu, btv, btw = bsa.enemy_ok(btq)
-    if (((15 * 15) == 225) and btw) then
-      btr, bts, btt = btu, btv, btw
+  if (((1 + 1) == 2) and (((ai.ghost or ai.smooth) or ai.under) or ai.opening)) then
+    if (((15 * 15) == 225) and (ai.orbit and (ai.orbit.tag == "pvp"))) then
+      ai.orb.stop("pvp")
+    end
+    bty.note = "waiting for travel"
+    return
+  end
+  if (((100 % 7) == 2) and ((aw("tw_key_auto", false) and (ai.key.stage ~= "idle")) and (ai.key.stage ~= "done"))) then
+    if (((12 * 12) == 144) and (ai.orbit and (ai.orbit.tag == "pvp"))) then
+      ai.orb.stop("pvp")
+    end
+    bty.note = "auto-key owns the fight loop"
+    return
+  end
+  if (((3 ^ 2) == 9) and ((ai.orbit and ai.orbit.tag) and (ai.orbit.tag ~= "pvp"))) then
+    bty.note = ("orbit busy (" .. (tostring(ai.orbit.tag) .. ")"))
+    return
+  end
+  local bua = ab(ba("tw_pvp_range", 180), 180)
+  local bub = bty.target
+  local buc, bud, bue = nil, nil, nil
+  if (((7 * 7) == 49) and bub) then
+    local buf, bug, buh = bsl.enemy_ok(bub)
+    if (((1 + 1) == 2) and buh) then
+      buc, bud, bue = buf, bug, buh
     end
   end
-  if (((100 % 7) == 2) and not ((btr and btt))) then
-    btq = bsa.find_target(btp)
-    btn.target = btq
-    if (((12 * 12) == 144) and btq) then
-      local btx, bty, btz = bsa.enemy_ok(btq)
-      btr, bts, btt = btx, bty, btz
+  if (((15 * 15) == 225) and not ((buc and bue))) then
+    bub = bsl.find_target(bua)
+    bty.target = bub
+    if (((100 % 7) == 2) and bub) then
+      local bui, buj, buk = bsl.enemy_ok(bub)
+      buc, bud, bue = bui, buj, buk
     end
   end
-  if (((3 ^ 2) == 9) and not ((btr and btt))) then
+  if (((12 * 12) == 144) and not ((buc and bue))) then
     ai.orb.stop("pvp")
-    btn.target = nil
-    btn.note = "no enemy in range"
+    bty.target = nil
+    bty.note = "no enemy in range"
     return
   end
-  if (((7 * 7) == 49) and (btn.target ~= btq)) then
-    btn.target = btq
-    btn.last_shot = 0
+  if (((3 ^ 2) == 9) and (bty.target ~= bub)) then
+    bty.target = bub
+    bty.last_shot = 0
   end
-  local bua = ca()
-  local bub = ((bua and bua.Position) or Vector3.zero)
-  local buc = ((btt.Position - bub)).Magnitude
-  if (((1 + 1) == 2) and (buc > (btp * 1.2))) then
+  local bul = ca()
+  local bum = ((bul and bul.Position) or Vector3.zero)
+  local bun = ((bue.Position - bum)).Magnitude
+  if (((7 * 7) == 49) and (bun > (bua * 1.2))) then
     ai.orb.stop("pvp")
-    btn.target = nil
-    ai.pvp.blacklist[btq] = (btm + 4)
-    btn.note = "enemy left the engage range"
+    bty.target = nil
+    ai.pvp.blacklist[bub] = (btx + 4)
+    bty.note = "enemy left the engage range"
     return
   end
   ai.enable_noclip()
-  ai.orb.start({center = btt.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "pvp", chase = function()
-    local bud, bue, buf = bsa.enemy_ok(btq)
-    return ((buf and buf.Position) or nil)
+  ai.orb.start({center = bue.Position, radius = ab(ba("tw_key_range", 8), 8), speed = ct().safe, tag = "pvp", chase = function()
+    local buo, bup, buq = bsl.enemy_ok(bub)
+    return ((buq and buq.Position) or nil)
   end})
-  local bug = ata({"M16A4", "Glock 19", "MP5", "M110"})
-  if (((15 * 15) == 225) and bug) then
-    local buh = {plr = btq, char = btr, hum = bts, root = btt, name = btq.Name, team = ((btq.Team and btq.Team.Name) or ""), dist = buc, hp = bts.Health}
-    btn.note = azu.shoot_target(bug, buh, btm, "pvp-orbit")
+  local bur = ata({"M16A4", "Glock 19", "MP5", "M110"})
+  if (((1 + 1) == 2) and bur) then
+    local bus = {plr = bub, char = buc, hum = bud, root = bue, name = bub.Name, team = ((bub.Team and bub.Team.Name) or ""), dist = bun, hp = bud.Health}
+    bty.note = baf.shoot_target(bur, bus, btx, "pvp-orbit")
     return
   end
-  local bui = g:GetAttribute("MyAbility")
-  if (((100 % 7) == 2) and (type(bui) == "string")) then
-    if (((12 * 12) == 144) and ((btm - ab(btn.last_shot, 0)) >= 0.3)) then
-      btn.last_shot = btm
-      local buj = (btr:FindFirstChild("Head") or btt)
-      local buk, bul = pcall(ant, bui, btq, buj.Position, btr)
-      btn.note = ((((buk and (bul ~= false))) and (("pvp-orbit " .. (bui .. (" · " .. btq.Name))))) or "pvp-orbit · power cannot auto-cast")
+  local but = g:GetAttribute("MyAbility")
+  if (((15 * 15) == 225) and (type(but) == "string")) then
+    if (((100 % 7) == 2) and ((btx - ab(bty.last_shot, 0)) >= 0.3)) then
+      bty.last_shot = btx
+      local buu = (buc:FindFirstChild("Head") or bue)
+      local buv, buw = pcall(ant, but, bub, buu.Position, buc)
+      bty.note = ((((buv and (buw ~= false))) and (("pvp-orbit " .. (but .. (" · " .. bub.Name))))) or "pvp-orbit · power cannot auto-cast")
     end
   else
-    btn.note = "pvp-orbit · need a carried gun or power"
+    bty.note = "pvp-orbit · need a carried gun or power"
   end
 end
-local function bum()
-  local bun = ct()
-  local buo = math.min(i(ab(ai.margin, 0.90), 0.3, 1), 0.90)
-  local bup = string.format("ground %.1f · roof %.1f · raw %.1f\nwalk %.1f   jump %.0f\nwindow %.1fs  x%.2f + %.0f\ntp %.0f  noclip %.2f  air %.1fs\nroof %.0f+  hi %.2f  dip %.2f\nmargin %.0f%%   %s\nspd %s  str %s  res %s", bun.safe, (bun.cap_raw * buo), bun.cap_raw, bun.walk, bun.jump, ah.SpeedWindow, ah.SpeedMultiplier, ah.SpeedPad, ah.TeleportStuds, ah.NoclipDepth, ah.MaxAirTime, (tx.roof_min - 0.5), tx.hi_max, tx.rest, (i(ab(ai.margin, 0.90), 0.3, 1) * 100), ((ah.Enabled and "enforced") or "off"), tostring((ai.stats.Speed or ai.speed_stat)), tostring((ai.stats.Strength or "?")), tostring((ai.stats.Resistance or "?")))
-  ai.ac_text = bup
-  local buq = p.Labels.tw_ac_label
-  if (((3 ^ 2) == 9) and (buq and buq.SetText)) then
+local function bux()
+  local buy = ct()
+  local buz = math.min(i(ab(ai.margin, 0.90), 0.3, 1), 0.90)
+  local bva = string.format("ground %.1f · roof %.1f · raw %.1f\nwalk %.1f   jump %.0f\nwindow %.1fs  x%.2f + %.0f\ntp %.0f  noclip %.2f  air %.1fs\nroof %.0f+  hi %.2f  dip %.2f\nmargin %.0f%%   %s\nspd %s  str %s  res %s", buy.safe, (buy.cap_raw * buz), buy.cap_raw, buy.walk, buy.jump, ah.SpeedWindow, ah.SpeedMultiplier, ah.SpeedPad, ah.TeleportStuds, ah.NoclipDepth, ah.MaxAirTime, (tx.roof_min - 0.5), tx.hi_max, tx.rest, (i(ab(ai.margin, 0.90), 0.3, 1) * 100), ((ah.Enabled and "enforced") or "off"), tostring((ai.stats.Speed or ai.speed_stat)), tostring((ai.stats.Strength or "?")), tostring((ai.stats.Resistance or "?")))
+  ai.ac_text = bva
+  local bvb = p.Labels.tw_ac_label
+  if (((12 * 12) == 144) and (bvb and bvb.SetText)) then
     pcall(function()
-      buq:SetText(bup)
+      bvb:SetText(bva)
     end)
   end
 end
-local function bur()
-  local bus = g:GetAttribute("MyAbility")
-  local but = g:GetAttribute("MySecondary")
-  local buu = string.format("power  %s\nsecondary  %s", tostring((bus or "-")), tostring((but or "-")))
-  local buv = p.Labels.tw_power_label
-  if (((7 * 7) == 49) and (buv and buv.SetText)) then
+local function bvc()
+  local bvd = g:GetAttribute("MyAbility")
+  local bve = g:GetAttribute("MySecondary")
+  local bvf = string.format("power  %s\nsecondary  %s", tostring((bvd or "-")), tostring((bve or "-")))
+  local bvg = p.Labels.tw_power_label
+  if (((3 ^ 2) == 9) and (bvg and bvg.SetText)) then
     pcall(function()
-      buv:SetText(buu)
+      bvg:SetText(bvf)
     end)
   end
 end
-local function buw()
-  local bux = cj()
-  for buy, buz in ipairs({"tw_tp_target", "tw_target"}) do
-    local bva = q[buz]
-    if (((1 + 1) == 2) and (bva and bva.SetValues)) then
+local function bvh()
+  local bvi = cj()
+  for bvj, bvk in ipairs({"tw_tp_target", "tw_target"}) do
+    local bvl = q[bvk]
+    if (((7 * 7) == 49) and (bvl and bvl.SetValues)) then
       pcall(function()
-        bva:SetValues(bux)
+        bvl:SetValues(bvi)
       end)
     end
   end
 end
-ai.set_hubkey = function(bvb, bvc)
-  local bvd, bve = nil, {}
-  if (((15 * 15) == 225) and ((typeof(bvb) == "EnumItem") and (bvb.EnumType == Enum.KeyCode))) then
-    bvd = bvb
-    for bvf, bvg in ipairs((bvc or {})) do
-      if (((100 % 7) == 2) and (typeof(bvg) == "EnumItem")) then
-        bve[(#bve + 1)] = bvg
+ai.set_hubkey = function(bvm, bvn)
+  local bvo, bvp = nil, {}
+  if (((1 + 1) == 2) and ((typeof(bvm) == "EnumItem") and (bvm.EnumType == Enum.KeyCode))) then
+    bvo = bvm
+    for bvq, bvr in ipairs((bvn or {})) do
+      if (((15 * 15) == 225) and (typeof(bvr) == "EnumItem")) then
+        bvp[(#bvp + 1)] = bvr
       end
     end
-    bj("Hub key", ("Hide / show hub: " .. (tostring(bvb.Name) .. ((((#bve > 0) and ((" + " .. (#bve .. " modifier(s)")))) or "")))), 3)
+    bj("Hub key", ("Hide / show hub: " .. (tostring(bvm.Name) .. ((((#bvp > 0) and ((" + " .. (#bvp .. " modifier(s)")))) or "")))), 3)
   else
     bj("Hub key", "Keyboard key required — hide/show key disabled.", 3)
   end
-  ai.hubkey.key = bvd
-  ai.hubkey.mods = bve
-  if (((12 * 12) == 144) and ai.hud.update_hint) then
+  ai.hubkey.key = bvo
+  ai.hubkey.mods = bvp
+  if (((100 % 7) == 2) and ai.hud.update_hint) then
     ai.hud.update_hint()
   end
 end
-ai.hubkey_matches = function(bvh)
-  local bvi = ai.hubkey
-  if (((3 ^ 2) == 9) and ((not bvi or not bvi.key) or (bvi.key ~= bvh))) then
+ai.hubkey_matches = function(bvs)
+  local bvt = ai.hubkey
+  if (((12 * 12) == 144) and ((not bvt or not bvt.key) or (bvt.key ~= bvs))) then
     return false
   end
-  for bvj, bvk in ipairs((bvi.mods or {})) do
-    if (((7 * 7) == 49) and not c:IsKeyDown(bvk)) then
+  for bvu, bvv in ipairs((bvt.mods or {})) do
+    if (((3 ^ 2) == 9) and not c:IsKeyDown(bvv)) then
       return false
     end
   end
   return true
 end
-ai.hud.cat = function(bvl)
-  if (((1 + 1) == 2) and bvl:match("^tw_farm")) then
+ai.hud.cat = function(bvw)
+  if (((7 * 7) == 49) and bvw:match("^tw_farm")) then
     return "FARM"
-  elseif (((15 * 15) == 225) and (((bvl == "tw_key_auto") or (bvl == "tw_orb_fight")) or bvl:match("^tw_pvp"))) then
+  elseif (((1 + 1) == 2) and (((bvw == "tw_key_auto") or (bvw == "tw_orb_fight")) or bvw:match("^tw_pvp"))) then
     return "COMBAT"
-  elseif (((100 % 7) == 2) and ((bvl:match("^tw_key") or bvl:match("^tw_aim")) or bvl:match("^tw_paim"))) then
+  elseif (((15 * 15) == 225) and ((bvw:match("^tw_key") or bvw:match("^tw_aim")) or bvw:match("^tw_paim"))) then
     return "FIGHT"
-  elseif (((12 * 12) == 144) and ((bvl:match("^tw_tp") or (bvl == "tw_poi")) or (bvl == "tw_vent_spot"))) then
+  elseif (((100 % 7) == 2) and ((bvw:match("^tw_tp") or (bvw == "tw_poi")) or (bvw == "tw_vent_spot"))) then
     return "TP"
-  elseif (((3 ^ 2) == 9) and ((((bvl:match("^tw_esp") or bvl:match("^tw_fov")) or (bvl == "tw_fb")) or (bvl == "tw_nofx")) or bvl:match("^tw_freecam"))) then
+  elseif (((12 * 12) == 144) and ((((bvw:match("^tw_esp") or bvw:match("^tw_fov")) or (bvw == "tw_fb")) or (bvw == "tw_nofx")) or bvw:match("^tw_freecam"))) then
     return "VIS"
-  elseif (((7 * 7) == 49) and (bvl:match("^tw_nodmg") or bvl:match("^tw_cuff"))) then
+  elseif (((3 ^ 2) == 9) and (bvw:match("^tw_nodmg") or bvw:match("^tw_cuff"))) then
     return "DEF"
-  elseif (((1 + 1) == 2) and ((bvl:match("^tw_ac") or (bvl == "tw_margin")) or (bvl == "tw_noclip"))) then
+  elseif (((7 * 7) == 49) and ((bvw:match("^tw_ac") or (bvw == "tw_margin")) or (bvw == "tw_noclip"))) then
     return "SHIELD"
-  elseif (((15 * 15) == 225) and ((((((((bvl == "tw_spd_en") or (bvl == "tw_spd")) or (bvl == "tw_jmp_en")) or (bvl == "tw_jmp")) or (bvl == "tw_infjump")) or (bvl == "tw_fly")) or (bvl == "tw_fly_spd")) or (bvl == "tw_spdboost"))) then
+  elseif (((1 + 1) == 2) and ((((((((bvw == "tw_spd_en") or (bvw == "tw_spd")) or (bvw == "tw_jmp_en")) or (bvw == "tw_jmp")) or (bvw == "tw_infjump")) or (bvw == "tw_fly")) or (bvw == "tw_fly_spd")) or (bvw == "tw_spdboost"))) then
     return "MOVE"
   end
   return "MISC"
 end
 ai.hud.update_hint = function()
-  local bvm = ai.hud
-  if (((100 % 7) == 2) and not (((bvm and bvm.hint) and bvm.hint.Parent))) then
+  local bvx = ai.hud
+  if (((15 * 15) == 225) and not (((bvx and bvx.hint) and bvx.hint.Parent))) then
     return
   end
-  local bvn = (ai.hubkey or {})
-  local bvo = ((bvn.key and bvn.key.Name) or "None")
-  local bvp = {}
-  for bvq, bvr in ipairs((bvn.mods or {})) do
-    bvp[(#bvp + 1)] = bvr.Name
+  local bvy = (ai.hubkey or {})
+  local bvz = ((bvy.key and bvy.key.Name) or "None")
+  local bwa = {}
+  for bwb, bwc in ipairs((bvy.mods or {})) do
+    bwa[(#bwa + 1)] = bwc.Name
   end
-  if (((12 * 12) == 144) and (#bvp > 0)) then
-    bvo = (table.concat(bvp, " + ") .. (" + " .. bvo))
+  if (((100 % 7) == 2) and (#bwa > 0)) then
+    bvz = (table.concat(bwa, " + ") .. (" + " .. bvz))
   end
   pcall(function()
-    bvm.hint.Text = ("hide / show hub:  " .. bvo)
+    bvx.hint.Text = ("hide / show hub:  " .. bvz)
   end)
 end
-ai.hud.refresh = function(bvs)
-  local bvt = ai.hud
-  if (((3 ^ 2) == 9) and not (((bvt and bvt.gui) and bvt.body))) then
+ai.hud.refresh = function(bwd)
+  local bwe = ai.hud
+  if (((12 * 12) == 144) and not (((bwe and bwe.gui) and bwe.body))) then
     return
   end
-  local bvu = {tw_esp_box = true, tw_esp_name = true, tw_esp_team = true, tw_esp_dist = true, tw_esp_hp = true, tw_esp_tracer = true, tw_esp_chams = true, tw_esp_team_only = true, tw_aim_team = true, tw_aim_wall = true, tw_aim_fovdraw = true, tw_paim_team = true, tw_paim_wall = true, tw_ac_speed = true, tw_ac_sprint = true, tw_ac_air = true}
-  local bvv = {}
-  for bvw, bvx in pairs(r) do
-    if (((7 * 7) == 49) and (((type(bvx) == "table") and (bvx.Value == true)) and not bvu[bvw])) then
-      bvv[(#bvv + 1)] = {id = tostring(bvw), text = tostring((bvx.Text or bvw))}
+  local bwf = {tw_esp_box = true, tw_esp_name = true, tw_esp_team = true, tw_esp_dist = true, tw_esp_hp = true, tw_esp_tracer = true, tw_esp_chams = true, tw_esp_team_only = true, tw_aim_team = true, tw_aim_wall = true, tw_aim_fovdraw = true, tw_paim_team = true, tw_paim_wall = true, tw_ac_speed = true, tw_ac_sprint = true, tw_ac_air = true}
+  local bwg = {}
+  for bwh, bwi in pairs(r) do
+    if (((3 ^ 2) == 9) and (((type(bwi) == "table") and (bwi.Value == true)) and not bwf[bwh])) then
+      bwg[(#bwg + 1)] = {id = tostring(bwh), text = tostring((bwi.Text or bwh))}
     end
   end
-  table.sort(bvv, function(bvy, bvz)
-    if (((1 + 1) == 2) and (bvy.text == bvz.text)) then
-      return (bvy.id < bvz.id)
+  table.sort(bwg, function(bwj, bwk)
+    if (((7 * 7) == 49) and (bwj.text == bwk.text)) then
+      return (bwj.id < bwk.id)
     end
-    return (bvy.text < bvz.text)
+    return (bwj.text < bwk.text)
   end)
-  local bwa = ""
-  for bwb, bwc in ipairs(bvv) do
-    bwa = (bwa .. (bwc.id .. ","))
+  local bwl = ""
+  for bwm, bwn in ipairs(bwg) do
+    bwl = (bwl .. (bwn.id .. ","))
   end
-  if (((15 * 15) == 225) and (bvt.count and bvt.count.Parent)) then
-    bvt.count.Text = tostring(#bvv)
+  if (((1 + 1) == 2) and (bwe.count and bwe.count.Parent)) then
+    bwe.count.Text = tostring(#bwg)
   end
   ai.hud.update_hint()
-  if (((100 % 7) == 2) and ((bwa == bvt.sig) and not bvs)) then
+  if (((15 * 15) == 225) and ((bwl == bwe.sig) and not bwd)) then
     return
   end
-  bvt.sig = bwa
-  for bwd, bwe in ipairs((bvt.rows or {})) do
-    if (((12 * 12) == 144) and (bwe and bwe.Parent)) then
-      bwe:Destroy()
+  bwe.sig = bwl
+  for bwo, bwp in ipairs((bwe.rows or {})) do
+    if (((100 % 7) == 2) and (bwp and bwp.Parent)) then
+      bwp:Destroy()
     end
   end
-  bvt.rows = {}
-  if (((3 ^ 2) == 9) and (#bvv == 0)) then
-    local bwf = Instance.new("TextLabel")
-    bwf.Size = UDim2.new(1, 0, 0, 30)
-    bwf.BackgroundTransparency = 1
-    bwf.Font = Enum.Font.Gotham
-    bwf.TextSize = 12
-    bwf.TextColor3 = Color3.fromRGB(118, 125, 142)
-    bwf.TextWrapped = true
-    bwf.TextXAlignment = Enum.TextXAlignment.Left
-    bwf.Text = "No active hacks — enable one in VANADIUM HUB."
-    bwf.Parent = bvt.body
-    bvt.rows[1] = bwf
+  bwe.rows = {}
+  if (((12 * 12) == 144) and (#bwg == 0)) then
+    local bwq = Instance.new("TextLabel")
+    bwq.Size = UDim2.new(1, 0, 0, 30)
+    bwq.BackgroundTransparency = 1
+    bwq.Font = Enum.Font.Gotham
+    bwq.TextSize = 12
+    bwq.TextColor3 = Color3.fromRGB(118, 125, 142)
+    bwq.TextWrapped = true
+    bwq.TextXAlignment = Enum.TextXAlignment.Left
+    bwq.Text = "No active hacks — enable one in VANADIUM HUB."
+    bwq.Parent = bwe.body
+    bwe.rows[1] = bwq
     return
   end
-  for bwg, bwh in ipairs(bvv) do
-    local bwi = Instance.new("TextButton")
-    bwi.Size = UDim2.new(1, 0, 0, 24)
-    bwi.BackgroundColor3 = Color3.fromRGB(27, 31, 40)
-    bwi.BackgroundTransparency = 0.04
-    bwi.AutoButtonColor = false
-    bwi.Text = ""
-    bwi.Parent = bvt.body
-    local bwj = Instance.new("UICorner")
-    bwj.CornerRadius = UDim.new(0, 4)
-    bwj.Parent = bwi
-    local bwk = Instance.new("TextLabel")
-    bwk.BackgroundTransparency = 1
-    bwk.Position = UDim2.fromOffset(8, 0)
-    bwk.Size = UDim2.fromOffset(48, 24)
-    bwk.Font = Enum.Font.GothamBold
-    bwk.TextSize = 9
-    bwk.TextColor3 = Color3.fromRGB(255, 178, 64)
-    bwk.TextXAlignment = Enum.TextXAlignment.Left
-    bwk.Text = ai.hud.cat(bwh.id)
-    bwk.Parent = bwi
-    local bwl = Instance.new("TextLabel")
-    bwl.BackgroundTransparency = 1
-    bwl.Position = UDim2.fromOffset(57, 0)
-    bwl.Size = UDim2.new(1, -84, 1, 0)
-    bwl.Font = Enum.Font.Gotham
-    bwl.TextSize = 12
-    bwl.TextColor3 = Color3.fromRGB(236, 239, 247)
-    bwl.TextXAlignment = Enum.TextXAlignment.Left
-    bwl.TextTruncate = Enum.TextTruncate.AtEnd
-    bwl.Text = bwh.text
-    bwl.Parent = bwi
-    local bwm = Instance.new("TextLabel")
-    bwm.BackgroundTransparency = 1
-    bwm.AnchorPoint = Vector2.new(1, 0)
-    bwm.Position = UDim2.new(1, -6, 0, 0)
-    bwm.Size = UDim2.fromOffset(22, 24)
-    bwm.Font = Enum.Font.GothamBold
-    bwm.TextSize = 14
-    bwm.TextColor3 = Color3.fromRGB(255, 104, 96)
-    bwm.Text = "×"
-    bwm.Parent = bwi
-    bwi.MouseEnter:Connect(function()
-      bwi.BackgroundColor3 = Color3.fromRGB(45, 36, 39)
+  for bwr, bws in ipairs(bwg) do
+    local bwt = Instance.new("TextButton")
+    bwt.Size = UDim2.new(1, 0, 0, 24)
+    bwt.BackgroundColor3 = Color3.fromRGB(27, 31, 40)
+    bwt.BackgroundTransparency = 0.04
+    bwt.AutoButtonColor = false
+    bwt.Text = ""
+    bwt.Parent = bwe.body
+    local bwu = Instance.new("UICorner")
+    bwu.CornerRadius = UDim.new(0, 4)
+    bwu.Parent = bwt
+    local bwv = Instance.new("TextLabel")
+    bwv.BackgroundTransparency = 1
+    bwv.Position = UDim2.fromOffset(8, 0)
+    bwv.Size = UDim2.fromOffset(48, 24)
+    bwv.Font = Enum.Font.GothamBold
+    bwv.TextSize = 9
+    bwv.TextColor3 = Color3.fromRGB(255, 178, 64)
+    bwv.TextXAlignment = Enum.TextXAlignment.Left
+    bwv.Text = ai.hud.cat(bws.id)
+    bwv.Parent = bwt
+    local bww = Instance.new("TextLabel")
+    bww.BackgroundTransparency = 1
+    bww.Position = UDim2.fromOffset(57, 0)
+    bww.Size = UDim2.new(1, -84, 1, 0)
+    bww.Font = Enum.Font.Gotham
+    bww.TextSize = 12
+    bww.TextColor3 = Color3.fromRGB(236, 239, 247)
+    bww.TextXAlignment = Enum.TextXAlignment.Left
+    bww.TextTruncate = Enum.TextTruncate.AtEnd
+    bww.Text = bws.text
+    bww.Parent = bwt
+    local bwx = Instance.new("TextLabel")
+    bwx.BackgroundTransparency = 1
+    bwx.AnchorPoint = Vector2.new(1, 0)
+    bwx.Position = UDim2.new(1, -6, 0, 0)
+    bwx.Size = UDim2.fromOffset(22, 24)
+    bwx.Font = Enum.Font.GothamBold
+    bwx.TextSize = 14
+    bwx.TextColor3 = Color3.fromRGB(255, 104, 96)
+    bwx.Text = "×"
+    bwx.Parent = bwt
+    bwt.MouseEnter:Connect(function()
+      bwt.BackgroundColor3 = Color3.fromRGB(45, 36, 39)
     end)
-    bwi.MouseLeave:Connect(function()
-      bwi.BackgroundColor3 = Color3.fromRGB(27, 31, 40)
+    bwt.MouseLeave:Connect(function()
+      bwt.BackgroundColor3 = Color3.fromRGB(27, 31, 40)
     end)
-    bwi.MouseButton1Click:Connect(function()
-      local bwn = r[bwh.id]
-      if (((7 * 7) == 49) and (bwn and bwn.SetValue)) then
+    bwt.MouseButton1Click:Connect(function()
+      local bwy = r[bws.id]
+      if (((3 ^ 2) == 9) and (bwy and bwy.SetValue)) then
         pcall(function()
-          bwn:SetValue(false)
+          bwy:SetValue(false)
         end)
       end
       task.defer(function()
-        if (((1 + 1) == 2) and (ai.hud and ai.hud.refresh)) then
+        if (((7 * 7) == 49) and (ai.hud and ai.hud.refresh)) then
           ai.hud.refresh(true)
         end
       end)
     end)
-    bvt.rows[(#bvt.rows + 1)] = bwi
+    bwe.rows[(#bwe.rows + 1)] = bwt
   end
 end
 ai.hud.build = function()
-  local bwo = ai.hud
-  if (((15 * 15) == 225) and bwo.gui) then
+  local bwz = ai.hud
+  if (((1 + 1) == 2) and bwz.gui) then
     return
   end
-  local bxk, bxl = pcall(function()
-    local bwp = ((((type(gethui) == "function") and gethui())) or game:GetService("CoreGui"))
-    local bwq = Instance.new("ScreenGui")
-    bwq.Name = "TheWoodsActiveHacks"
-    bwq.ResetOnSpawn = false
-    bwq.DisplayOrder = 994
-    bwq.Parent = bwp
-    local bwr = Instance.new("Frame")
-    bwr.Name = "ActiveHacksFrame"
-    bwr.AnchorPoint = Vector2.new(1, 0)
-    bwr.Position = UDim2.new(1, -14, 0, 92)
-    bwr.Size = UDim2.fromOffset(264, 0)
-    bwr.AutomaticSize = Enum.AutomaticSize.Y
-    bwr.BackgroundColor3 = Color3.fromRGB(15, 17, 23)
-    bwr.BackgroundTransparency = 0.05
-    bwr.BorderSizePixel = 0
-    bwr.Parent = bwq
-    local bws = Instance.new("UICorner")
-    bws.CornerRadius = UDim.new(0, 7)
-    bws.Parent = bwr
-    local bwt = Instance.new("UIStroke")
-    bwt.Color = Color3.fromRGB(46, 49, 59)
-    bwt.Thickness = 1
-    bwt.Parent = bwr
-    local bwu = Instance.new("UIListLayout")
-    bwu.FillDirection = Enum.FillDirection.Vertical
-    bwu.SortOrder = Enum.SortOrder.LayoutOrder
-    bwu.Padding = UDim.new(0, 0)
-    bwu.Parent = bwr
-    local bwv = Instance.new("TextButton")
-    bwv.LayoutOrder = 1
-    bwv.Size = UDim2.new(1, 0, 0, 31)
-    bwv.BackgroundTransparency = 1
-    bwv.AutoButtonColor = false
-    bwv.Text = ""
-    bwv.Parent = bwr
-    local bww = Instance.new("Frame")
-    bww.Position = UDim2.fromOffset(12, 0)
-    bww.Size = UDim2.fromOffset(34, 3)
-    bww.BackgroundColor3 = Color3.fromRGB(255, 178, 64)
-    bww.BorderSizePixel = 0
-    bww.Parent = bwv
-    local bwx = Instance.new("TextLabel")
-    bwx.BackgroundTransparency = 1
-    bwx.Position = UDim2.fromOffset(12, 7)
-    bwx.Size = UDim2.fromOffset(132, 18)
-    bwx.Font = Enum.Font.GothamBold
-    bwx.TextSize = 13
-    bwx.TextColor3 = Color3.fromRGB(255, 178, 64)
-    bwx.TextXAlignment = Enum.TextXAlignment.Left
-    bwx.Text = "ACTIVE HACKS"
-    bwx.Parent = bwv
-    local bwy = Instance.new("TextLabel")
-    bwy.BackgroundTransparency = 1
-    bwy.AnchorPoint = Vector2.new(1, 0)
-    bwy.Position = UDim2.new(1, -36, 0, 7)
-    bwy.Size = UDim2.fromOffset(40, 18)
-    bwy.Font = Enum.Font.GothamBold
-    bwy.TextSize = 13
-    bwy.TextColor3 = Color3.fromRGB(122, 230, 160)
-    bwy.TextXAlignment = Enum.TextXAlignment.Right
-    bwy.Text = "0"
-    bwy.Parent = bwv
-    local bwz = Instance.new("TextButton")
-    bwz.AnchorPoint = Vector2.new(1, 0)
-    bwz.Position = UDim2.new(1, -6, 0, 4)
-    bwz.Size = UDim2.fromOffset(22, 22)
-    bwz.BackgroundColor3 = Color3.fromRGB(28, 32, 42)
-    bwz.AutoButtonColor = false
-    bwz.Font = Enum.Font.GothamBold
-    bwz.TextSize = 15
-    bwz.TextColor3 = Color3.fromRGB(190, 196, 212)
-    bwz.Text = "–"
-    bwz.Parent = bwv
-    local bxa = Instance.new("UICorner")
-    bxa.CornerRadius = UDim.new(0, 4)
-    bxa.Parent = bwz
-    local bxb = Instance.new("Frame")
-    bxb.LayoutOrder = 2
-    bxb.Size = UDim2.new(1, 0, 0, 0)
-    bxb.AutomaticSize = Enum.AutomaticSize.Y
-    bxb.BackgroundTransparency = 1
-    bxb.Parent = bwr
-    local bxc = Instance.new("UIListLayout")
-    bxc.FillDirection = Enum.FillDirection.Vertical
-    bxc.SortOrder = Enum.SortOrder.LayoutOrder
-    bxc.Padding = UDim.new(0, 3)
+  local bxv, bxw = pcall(function()
+    local bxa = ((((type(gethui) == "function") and gethui())) or game:GetService("CoreGui"))
+    local bxb = Instance.new("ScreenGui")
+    bxb.Name = "TheWoodsActiveHacks"
+    bxb.ResetOnSpawn = false
+    bxb.DisplayOrder = 994
+    bxb.Parent = bxa
+    local bxc = Instance.new("Frame")
+    bxc.Name = "ActiveHacksFrame"
+    bxc.AnchorPoint = Vector2.new(1, 0)
+    bxc.Position = UDim2.new(1, -14, 0, 92)
+    bxc.Size = UDim2.fromOffset(264, 0)
+    bxc.AutomaticSize = Enum.AutomaticSize.Y
+    bxc.BackgroundColor3 = Color3.fromRGB(15, 17, 23)
+    bxc.BackgroundTransparency = 0.05
+    bxc.BorderSizePixel = 0
     bxc.Parent = bxb
-    local bxd = Instance.new("UIPadding")
-    bxd.PaddingLeft = UDim.new(0, 9)
-    bxd.PaddingRight = UDim.new(0, 9)
-    bxd.PaddingBottom = UDim.new(0, 4)
-    bxd.Parent = bxb
-    local bxe = Instance.new("TextLabel")
-    bxe.LayoutOrder = 3
-    bxe.Size = UDim2.new(1, 0, 0, 23)
-    bxe.BackgroundTransparency = 1
-    bxe.Font = Enum.Font.Gotham
-    bxe.TextSize = 11
-    bxe.TextColor3 = Color3.fromRGB(118, 125, 142)
-    bxe.Text = "hide / show hub:  RightControl"
-    bxe.Parent = bwr
-    bwo.gui = bwq
-    bwo.frame = bwr
-    bwo.body = bxb
-    bwo.count = bwy
-    bwo.hint = bxe
-    bwo.header = bwv
-    bwo.collapse_btn = bwz
-    bwo.rows = {}
-    bwo.sig = "__init__"
-    bwz.MouseButton1Click:Connect(function()
-      bwo.collapsed = not bwo.collapsed
-      bxb.Visible = not bwo.collapsed
-      bwz.Text = ((bwo.collapsed and "+") or "–")
+    local bxd = Instance.new("UICorner")
+    bxd.CornerRadius = UDim.new(0, 7)
+    bxd.Parent = bxc
+    local bxe = Instance.new("UIStroke")
+    bxe.Color = Color3.fromRGB(46, 49, 59)
+    bxe.Thickness = 1
+    bxe.Parent = bxc
+    local bxf = Instance.new("UIListLayout")
+    bxf.FillDirection = Enum.FillDirection.Vertical
+    bxf.SortOrder = Enum.SortOrder.LayoutOrder
+    bxf.Padding = UDim.new(0, 0)
+    bxf.Parent = bxc
+    local bxg = Instance.new("TextButton")
+    bxg.LayoutOrder = 1
+    bxg.Size = UDim2.new(1, 0, 0, 31)
+    bxg.BackgroundTransparency = 1
+    bxg.AutoButtonColor = false
+    bxg.Text = ""
+    bxg.Parent = bxc
+    local bxh = Instance.new("Frame")
+    bxh.Position = UDim2.fromOffset(12, 0)
+    bxh.Size = UDim2.fromOffset(34, 3)
+    bxh.BackgroundColor3 = Color3.fromRGB(255, 178, 64)
+    bxh.BorderSizePixel = 0
+    bxh.Parent = bxg
+    local bxi = Instance.new("TextLabel")
+    bxi.BackgroundTransparency = 1
+    bxi.Position = UDim2.fromOffset(12, 7)
+    bxi.Size = UDim2.fromOffset(132, 18)
+    bxi.Font = Enum.Font.GothamBold
+    bxi.TextSize = 13
+    bxi.TextColor3 = Color3.fromRGB(255, 178, 64)
+    bxi.TextXAlignment = Enum.TextXAlignment.Left
+    bxi.Text = "ACTIVE HACKS"
+    bxi.Parent = bxg
+    local bxj = Instance.new("TextLabel")
+    bxj.BackgroundTransparency = 1
+    bxj.AnchorPoint = Vector2.new(1, 0)
+    bxj.Position = UDim2.new(1, -36, 0, 7)
+    bxj.Size = UDim2.fromOffset(40, 18)
+    bxj.Font = Enum.Font.GothamBold
+    bxj.TextSize = 13
+    bxj.TextColor3 = Color3.fromRGB(122, 230, 160)
+    bxj.TextXAlignment = Enum.TextXAlignment.Right
+    bxj.Text = "0"
+    bxj.Parent = bxg
+    local bxk = Instance.new("TextButton")
+    bxk.AnchorPoint = Vector2.new(1, 0)
+    bxk.Position = UDim2.new(1, -6, 0, 4)
+    bxk.Size = UDim2.fromOffset(22, 22)
+    bxk.BackgroundColor3 = Color3.fromRGB(28, 32, 42)
+    bxk.AutoButtonColor = false
+    bxk.Font = Enum.Font.GothamBold
+    bxk.TextSize = 15
+    bxk.TextColor3 = Color3.fromRGB(190, 196, 212)
+    bxk.Text = "–"
+    bxk.Parent = bxg
+    local bxl = Instance.new("UICorner")
+    bxl.CornerRadius = UDim.new(0, 4)
+    bxl.Parent = bxk
+    local bxm = Instance.new("Frame")
+    bxm.LayoutOrder = 2
+    bxm.Size = UDim2.new(1, 0, 0, 0)
+    bxm.AutomaticSize = Enum.AutomaticSize.Y
+    bxm.BackgroundTransparency = 1
+    bxm.Parent = bxc
+    local bxn = Instance.new("UIListLayout")
+    bxn.FillDirection = Enum.FillDirection.Vertical
+    bxn.SortOrder = Enum.SortOrder.LayoutOrder
+    bxn.Padding = UDim.new(0, 3)
+    bxn.Parent = bxm
+    local bxo = Instance.new("UIPadding")
+    bxo.PaddingLeft = UDim.new(0, 9)
+    bxo.PaddingRight = UDim.new(0, 9)
+    bxo.PaddingBottom = UDim.new(0, 4)
+    bxo.Parent = bxm
+    local bxp = Instance.new("TextLabel")
+    bxp.LayoutOrder = 3
+    bxp.Size = UDim2.new(1, 0, 0, 23)
+    bxp.BackgroundTransparency = 1
+    bxp.Font = Enum.Font.Gotham
+    bxp.TextSize = 11
+    bxp.TextColor3 = Color3.fromRGB(118, 125, 142)
+    bxp.Text = "hide / show hub:  RightControl"
+    bxp.Parent = bxc
+    bwz.gui = bxb
+    bwz.frame = bxc
+    bwz.body = bxm
+    bwz.count = bxj
+    bwz.hint = bxp
+    bwz.header = bxg
+    bwz.collapse_btn = bxk
+    bwz.rows = {}
+    bwz.sig = "__init__"
+    bxk.MouseButton1Click:Connect(function()
+      bwz.collapsed = not bwz.collapsed
+      bxm.Visible = not bwz.collapsed
+      bxk.Text = ((bwz.collapsed and "+") or "–")
     end)
-    local bxf = {on = false, start = nil, pos = nil}
-    table.insert(bwo.conns, bwv.InputBegan:Connect(function(bxg)
-      if (((100 % 7) == 2) and ((bxg.UserInputType == Enum.UserInputType.MouseButton1) or (bxg.UserInputType == Enum.UserInputType.Touch))) then
-        bxf.on = true
-        bxf.start = bxg.Position
-        bxf.pos = bwr.Position
+    local bxq = {on = false, start = nil, pos = nil}
+    table.insert(bwz.conns, bxg.InputBegan:Connect(function(bxr)
+      if (((15 * 15) == 225) and ((bxr.UserInputType == Enum.UserInputType.MouseButton1) or (bxr.UserInputType == Enum.UserInputType.Touch))) then
+        bxq.on = true
+        bxq.start = bxr.Position
+        bxq.pos = bxc.Position
       end
     end))
-    table.insert(bwo.conns, c.InputChanged:Connect(function(bxh)
-      if (((12 * 12) == 144) and not bxf.on) then
+    table.insert(bwz.conns, c.InputChanged:Connect(function(bxs)
+      if (((100 % 7) == 2) and not bxq.on) then
         return
       end
-      if (((3 ^ 2) == 9) and ((bxh.UserInputType == Enum.UserInputType.MouseMovement) or (bxh.UserInputType == Enum.UserInputType.Touch))) then
-        local bxi = (bxh.Position - bxf.start)
-        bwr.Position = UDim2.new(bxf.pos.X.Scale, (bxf.pos.X.Offset + bxi.X), bxf.pos.Y.Scale, (bxf.pos.Y.Offset + bxi.Y))
+      if (((12 * 12) == 144) and ((bxs.UserInputType == Enum.UserInputType.MouseMovement) or (bxs.UserInputType == Enum.UserInputType.Touch))) then
+        local bxt = (bxs.Position - bxq.start)
+        bxc.Position = UDim2.new(bxq.pos.X.Scale, (bxq.pos.X.Offset + bxt.X), bxq.pos.Y.Scale, (bxq.pos.Y.Offset + bxt.Y))
       end
     end))
-    table.insert(bwo.conns, c.InputEnded:Connect(function(bxj)
-      if (((7 * 7) == 49) and ((bxj.UserInputType == Enum.UserInputType.MouseButton1) or (bxj.UserInputType == Enum.UserInputType.Touch))) then
-        bxf.on = false
+    table.insert(bwz.conns, c.InputEnded:Connect(function(bxu)
+      if (((3 ^ 2) == 9) and ((bxu.UserInputType == Enum.UserInputType.MouseButton1) or (bxu.UserInputType == Enum.UserInputType.Touch))) then
+        bxq.on = false
       end
     end))
     ai.hud.refresh(true)
   end)
-  if (((1 + 1) == 2) and not bxk) then
-    warn(("[TheWoodsHub] Active Hacks overlay failed: " .. tostring(bxl)))
+  if (((7 * 7) == 49) and not bxv) then
+    warn(("[TheWoodsHub] Active Hacks overlay failed: " .. tostring(bxw)))
   end
 end
 ai.hud.destroy = function()
-  local bxm = ai.hud
-  for bxn, bxo in ipairs((bxm.conns or {})) do
+  local bxx = ai.hud
+  for bxy, bxz in ipairs((bxx.conns or {})) do
     pcall(function()
-      bxo:Disconnect()
+      bxz:Disconnect()
     end)
   end
-  bxm.conns = {}
-  if (((15 * 15) == 225) and bxm.gui) then
+  bxx.conns = {}
+  if (((1 + 1) == 2) and bxx.gui) then
     pcall(function()
-      bxm.gui:Destroy()
+      bxx.gui:Destroy()
     end)
   end
-  bxm.gui = nil
-  bxm.frame = nil
-  bxm.body = nil
-  bxm.count = nil
-  bxm.hint = nil
-  bxm.header = nil
-  bxm.collapse_btn = nil
-  bxm.rows = {}
-  bxm.sig = ""
+  bxx.gui = nil
+  bxx.frame = nil
+  bxx.body = nil
+  bxx.count = nil
+  bxx.hint = nil
+  bxx.header = nil
+  bxx.collapse_btn = nil
+  bxx.rows = {}
+  bxx.sig = ""
 end
-local function bxp()
-  local bxq = {Move = s:AddTab("Movement", "footprints"), Teleport = s:AddTab("Teleport", "map-pin"), Combat = s:AddTab("Combat", "crosshair"), Farm = s:AddTab("Auto Farm", "sprout"), Key = s:AddTab("Auto Key", "key"), Powers = s:AddTab("Powers", "zap"), Visuals = s:AddTab("Visuals", "eye"), Exploits = s:AddTab("Exploits", "terminal"), Defense = s:AddTab("Defense", "shield"), Misc = s:AddTab("Misc", "wrench")}
-  local bxr = bxq.Move:AddGroupbox({Side = "Left", Name = "Locomotion", IconName = "move"})
-  bxr:AddToggle("tw_spd_en", {Text = "Speed", Default = false, Tooltip = "fastest safe tween speed (up to 0.90 x raw cap) · auto-enables Noclip", Callback = bu(function(bxs)
-    if (((100 % 7) == 2) and bxs) then
+local function bya()
+  local byb = {Move = s:AddTab("Movement", "footprints"), Teleport = s:AddTab("Teleport", "map-pin"), Combat = s:AddTab("Combat", "crosshair"), Farm = s:AddTab("Auto Farm", "sprout"), Key = s:AddTab("Auto Key", "key"), Powers = s:AddTab("Powers", "zap"), Visuals = s:AddTab("Visuals", "eye"), Exploits = s:AddTab("Exploits", "terminal"), Defense = s:AddTab("Defense", "shield"), Misc = s:AddTab("Misc", "wrench")}
+  local byc = byb.Move:AddGroupbox({Side = "Left", Name = "Locomotion", IconName = "move"})
+  byc:AddToggle("tw_spd_en", {Text = "Speed", Default = false, Tooltip = "fastest safe tween speed (up to 0.90 x raw cap) · auto-enables Noclip", Callback = bu(function(byd)
+    if (((15 * 15) == 225) and byd) then
       ai.enable_noclip()
     else
       fv()
-      local bxt = by()
-      if (((12 * 12) == 144) and bxt) then
-        bxt.WalkSpeed = cs()
+      local bye = by()
+      if (((100 % 7) == 2) and bye) then
+        bye.WalkSpeed = cs()
       end
     end
   end)})
-  local bxu = math.max(1, math.floor((cs() + 0.5)))
-  local bxv = math.max((bxu + 1), math.floor((ct().safe + 0.5)))
-  bxr:AddSlider("tw_spd", {Text = "Speed value", Default = bxv, Min = 1, Max = bxv, Rounding = 1, Suffix = " st/s"})
-  bxr:AddToggle("tw_jmp_en", {Text = "Jump", Default = false, Tooltip = "auto-enables Noclip", Callback = bu(function(bxw)
-    if (((3 ^ 2) == 9) and bxw) then
+  local byf = math.max(1, math.floor((cs() + 0.5)))
+  local byg = math.max((byf + 1), math.floor((ct().safe + 0.5)))
+  byc:AddSlider("tw_spd", {Text = "Speed value", Default = byg, Min = 1, Max = byg, Rounding = 1, Suffix = " st/s"})
+  byc:AddToggle("tw_jmp_en", {Text = "Jump", Default = false, Tooltip = "auto-enables Noclip", Callback = bu(function(byh)
+    if (((12 * 12) == 144) and byh) then
       ai.enable_noclip()
     else
-      local bxx = by()
-      if (((7 * 7) == 49) and bxx) then
-        bxx.UseJumpPower = true
-        bxx.JumpPower = 50
+      local byi = by()
+      if (((3 ^ 2) == 9) and byi) then
+        byi.UseJumpPower = true
+        byi.JumpPower = 50
       end
     end
   end)})
-  local bxy = math.max(60, math.floor(math.min(400, ((((workspace.Gravity * ah.MaxAirTime) * 0.8) / 2) * 0.96))))
-  bxr:AddSlider("tw_jmp", {Text = "Jump power", Default = math.min(50, bxy), Min = 0, Max = bxy, Rounding = 0})
-  bxr:AddToggle("tw_infjump", {Text = "Infinite jump", Default = false, Tooltip = "hold space · lands before the air-time limit · auto-enables Noclip", Callback = bu(function(bxz)
-    if (((1 + 1) == 2) and bxz) then
+  local byj = math.max(60, math.floor(math.min(400, ((((workspace.Gravity * ah.MaxAirTime) * 0.8) / 2) * 0.96))))
+  byc:AddSlider("tw_jmp", {Text = "Jump power", Default = math.min(50, byj), Min = 0, Max = byj, Rounding = 0})
+  byc:AddToggle("tw_infjump", {Text = "Infinite jump", Default = false, Tooltip = "hold space · lands before the air-time limit · auto-enables Noclip", Callback = bu(function(byk)
+    if (((7 * 7) == 49) and byk) then
       ai.enable_noclip()
     end
   end)})
-  bxr:AddDivider()
-  bxr:AddToggle("tw_fly", {Text = "Fly (above map)", Default = false, Tooltip = "lifts you over the roof · hidden from players · auto-enables Noclip", Callback = bu(function(bya)
-    if (((15 * 15) == 225) and bya) then
+  byc:AddDivider()
+  byc:AddToggle("tw_fly", {Text = "Fly (above map)", Default = false, Tooltip = "lifts you over the roof · hidden from players · auto-enables Noclip", Callback = bu(function(byl)
+    if (((1 + 1) == 2) and byl) then
       ai.enable_noclip()
-      local byb, byc = aby()
-      if (((100 % 7) == 2) and not byb) then
-        bj("fly", tostring((byc or "no roof here")), 3)
+      local bym, byn = aby()
+      if (((15 * 15) == 225) and not bym) then
+        bj("fly", tostring((byn or "no roof here")), 3)
         task.defer(function()
           pcall(function()
-            local byd = r.tw_fly
-            if (((12 * 12) == 144) and (byd and byd.Value)) then
-              byd:SetValue(false)
+            local byo = r.tw_fly
+            if (((100 % 7) == 2) and (byo and byo.Value)) then
+              byo:SetValue(false)
             end
           end)
         end)
@@ -6975,9 +7002,9 @@ local function bxp()
       aci()
     end
   end)})
-  bxr:AddSlider("tw_fly_spd", {Text = "Fly speed", Default = 36, Min = 16, Max = 260, Rounding = 0, Suffix = " st/s", Tooltip = "only used when Speed clamp is off · clamp on = automatic roof cruise (~38 st/s)"})
-  bxr:AddToggle("tw_noclip", {Text = "Noclip (collision off)", Default = false, Tooltip = "collisions off for slipping through gaps/furniture · the server validates walls: walking or hopping through solid walls is snapped back and stacked wall clips kick (unusual movement detected), so this holds at walls instead of forcing through · use doors/vents or Instant Scientist access", Callback = bu(function(bye)
-    if (((3 ^ 2) == 9) and bye) then
+  byc:AddSlider("tw_fly_spd", {Text = "Fly speed", Default = 36, Min = 16, Max = 260, Rounding = 0, Suffix = " st/s", Tooltip = "only used when Speed clamp is off · clamp on = automatic roof cruise (~38 st/s)"})
+  byc:AddToggle("tw_noclip", {Text = "Noclip (collision off)", Default = false, Tooltip = "collisions off for slipping through gaps/furniture · the server validates walls: walking or hopping through solid walls is snapped back and stacked wall clips kick (unusual movement detected), so this holds at walls instead of forcing through · use doors/vents or Instant Scientist access", Callback = bu(function(byp)
+    if (((12 * 12) == 144) and byp) then
       bj("Noclip", "collisions off · server blocks solid-wall clipping (doors/vents/access work)", 4)
     else
       ai.noclip_waiting = false
@@ -6986,106 +7013,106 @@ local function bxp()
       ai.noclip_restore_ws()
     end
   end)})
-  local byf = bxq.Move:AddGroupbox({Side = "Right", Name = "Travel notes", IconName = "map-pin"})
-  byf:AddLabel("teleport = real blinks along open nav routes (doors opened)\nground tween + orbit run at 37.8 st/s\nfly/ghost stays outside above the roof", true)
-  byf:AddButton({Text = "Land / stop travel (cancel)", Func = bu(function()
-    if (((7 * 7) == 49) and (ai.tp and ai.tp.active)) then
+  local byq = byb.Move:AddGroupbox({Side = "Right", Name = "Travel notes", IconName = "map-pin"})
+  byq:AddLabel("teleport = real blinks along open nav routes (doors opened)\nground tween + orbit run at 37.8 st/s\nfly/ghost stays outside above the roof", true)
+  byq:AddButton({Text = "Land / stop travel (cancel)", Func = bu(function()
+    if (((3 ^ 2) == 9) and (ai.tp and ai.tp.active)) then
       ai.tp.cancel(true)
     end
-    if (((1 + 1) == 2) and ai.ghost) then
+    if (((7 * 7) == 49) and ai.ghost) then
       acc()
     end
-    if (((15 * 15) == 225) and ai.smooth) then
+    if (((1 + 1) == 2) and ai.smooth) then
       jh()
     end
     ai.noclip_waiting = false
     ai.noclip_restore_ws()
     bj("Travel", "Travel cancelled.", 2)
   end)})
-  byf:AddButton({Text = "Save current position", Func = bu(function()
+  byq:AddButton({Text = "Save current position", Func = bu(function()
     ai.saved_pos = cc()
     bj("Teleport", ((ai.saved_pos and "Position saved.") or "No character."))
   end)})
-  byf:AddButton({Text = "Return to saved position", Func = bu(function()
-    if (((100 % 7) == 2) and ai.saved_pos) then
+  byq:AddButton({Text = "Return to saved position", Func = bu(function()
+    if (((15 * 15) == 225) and ai.saved_pos) then
       amh(ai.saved_pos)
     else
       bj("Teleport", "Nothing saved yet.")
     end
   end)})
-  local byg = cj()
-  local byh = bxq.Teleport:AddGroupbox({Side = "Left", Name = "Map locations", IconName = "map-pin"})
-  byh:AddDropdown("tw_poi", {Text = "Location (full map)", Values = ang.names, Default = "Gym", Searchable = true, Tooltip = "every zone + spawns, V fridges, gym stations, Black Market, NPCs"})
-  byh:AddButton({Text = "Teleport to location", Func = bu(function()
-    local byi = ba("tw_poi", "Gym")
-    if (((12 * 12) == 144) and (type(byi) ~= "string")) then
-      byi = "Gym"
+  local byr = cj()
+  local bys = byb.Teleport:AddGroupbox({Side = "Left", Name = "Map locations", IconName = "map-pin"})
+  bys:AddDropdown("tw_poi", {Text = "Location (full map)", Values = ang.names, Default = "Gym", Searchable = true, Tooltip = "every zone + spawns, V fridges, gym stations, Black Market, NPCs"})
+  bys:AddButton({Text = "Teleport to location", Func = bu(function()
+    local byt = ba("tw_poi", "Gym")
+    if (((100 % 7) == 2) and (type(byt) ~= "string")) then
+      byt = "Gym"
     end
-    ang.tp(byi)
+    ang.tp(byt)
   end)})
-  byh:AddButton({Text = "Copy location coordinates", Func = bu(function()
-    local byj = ba("tw_poi", "Gym")
-    local byk = (((type(byj) == "string") and ang.pos(byj)) or nil)
-    if (((3 ^ 2) == 9) and (byk and (type(setclipboard) == "function"))) then
-      setclipboard(string.format("%.1f, %.1f, %.1f", byk.X, byk.Y, byk.Z))
-      bj("Teleport", ("Copied " .. tostring(byj)), 2)
+  bys:AddButton({Text = "Copy location coordinates", Func = bu(function()
+    local byu = ba("tw_poi", "Gym")
+    local byv = (((type(byu) == "string") and ang.pos(byu)) or nil)
+    if (((12 * 12) == 144) and (byv and (type(setclipboard) == "function"))) then
+      setclipboard(string.format("%.1f, %.1f, %.1f", byv.X, byv.Y, byv.Z))
+      bj("Teleport", ("Copied " .. tostring(byu)), 2)
     end
   end)})
-  byh:AddDivider()
-  byh:AddDropdown("tw_tp_mode", {Text = "Travel mode", Values = {"Teleport chain (actual · fastest safe)", "Ground tween (max speed)", "Ghost (roof, stealth)"}, Default = "Teleport chain (actual · fastest safe)", Tooltip = "Teleport chain = real 38.9-stud blinks every 1.1s (no roof flight, ~35 st/s, Sprint registered, 1s guard) · Ground tween = 37.8 st/s floor skimming · Ghost = rooftop route"})
-  byh:AddLabel("Teleport chain = actual instant blinks through walls/floors\nGround tween runs at 37.8 st/s · Ghost stays outside above the roof\nNoclip auto-enables for every travel mode", true)
-  local byl = bxq.Teleport:AddGroupbox({Side = "Right", Name = "Players / coordinates", IconName = "user"})
-  byl:AddDropdown("tw_tp_target", {Text = "Target player", Values = byg, Default = 1, Searchable = true})
-  byl:AddButton({Text = "Teleport to player", Func = bu(function()
+  bys:AddDivider()
+  bys:AddDropdown("tw_tp_mode", {Text = "Travel mode", Values = {"Teleport chain (actual · fastest safe)", "Ground tween (max speed)", "Ghost (roof, stealth)"}, Default = "Teleport chain (actual · fastest safe)", Tooltip = "Teleport chain = real 38.9-stud blinks every 1.1s (no roof flight, ~35 st/s, Sprint registered, 1s guard) · Ground tween = 37.8 st/s floor skimming · Ghost = rooftop route"})
+  bys:AddLabel("Teleport chain = actual instant blinks through walls/floors\nGround tween runs at 37.8 st/s · Ghost stays outside above the roof\nNoclip auto-enables for every travel mode", true)
+  local byw = byb.Teleport:AddGroupbox({Side = "Right", Name = "Players / coordinates", IconName = "user"})
+  byw:AddDropdown("tw_tp_target", {Text = "Target player", Values = byr, Default = 1, Searchable = true})
+  byw:AddButton({Text = "Teleport to player", Func = bu(function()
     amz("tw_tp_target")
   end)})
-  byl:AddButton({Text = "Refresh player lists", Func = bu(function()
-    buw()
+  byw:AddButton({Text = "Refresh player lists", Func = bu(function()
+    bvh()
   end)})
-  byl:AddDivider()
-  byl:AddToggle("tw_click_tp", {Text = "Click TP", Default = false})
-  byl:AddLabel("Click-TP key"):AddKeyPicker("tw_tp_key", {Text = "Click TP", Default = "T", Mode = "Press", SyncToggleState = false, Callback = bu(function()
+  byw:AddDivider()
+  byw:AddToggle("tw_click_tp", {Text = "Click TP", Default = false})
+  byw:AddLabel("Click-TP key"):AddKeyPicker("tw_tp_key", {Text = "Click TP", Default = "T", Mode = "Press", SyncToggleState = false, Callback = bu(function()
     amu()
   end)})
-  byl:AddDivider()
-  byl:AddInput("tw_tp_x", {Text = "X", Default = "0", Placeholder = "X", Numeric = true, Finished = true})
-  byl:AddInput("tw_tp_y", {Text = "Y", Default = "0", Placeholder = "Y", Numeric = true, Finished = true})
-  byl:AddInput("tw_tp_z", {Text = "Z", Default = "0", Placeholder = "Z", Numeric = true, Finished = true})
-  byl:AddButton({Text = "Teleport to coordinates", Func = bu(function()
-    local bym = j(ba("tw_tp_x", ""))
-    local byn = j(ba("tw_tp_y", ""))
-    local byo = j(ba("tw_tp_z", ""))
-    if (((7 * 7) == 49) and not (((bym and byn) and byo))) then
+  byw:AddDivider()
+  byw:AddInput("tw_tp_x", {Text = "X", Default = "0", Placeholder = "X", Numeric = true, Finished = true})
+  byw:AddInput("tw_tp_y", {Text = "Y", Default = "0", Placeholder = "Y", Numeric = true, Finished = true})
+  byw:AddInput("tw_tp_z", {Text = "Z", Default = "0", Placeholder = "Z", Numeric = true, Finished = true})
+  byw:AddButton({Text = "Teleport to coordinates", Func = bu(function()
+    local byx = j(ba("tw_tp_x", ""))
+    local byy = j(ba("tw_tp_y", ""))
+    local byz = j(ba("tw_tp_z", ""))
+    if (((3 ^ 2) == 9) and not (((byx and byy) and byz))) then
       bj("Teleport", "X, Y and Z must be numbers.")
       return
     end
-    amh(Vector3.new(bym, byn, byo))
+    amh(Vector3.new(byx, byy, byz))
   end)})
-  local byp = bxq.Teleport:AddGroupbox({Side = "Right", Name = "Secret / vent network", IconName = "map-pin"})
-  byp:AddDropdown("tw_vent_spot", {Text = "Vent / secret spot", Values = ai.secret.names, Default = 1, Searchable = true, Tooltip = "vent doors, all four vent drops, inside the duct network, Black Market dealer and Surface gate"})
-  byp:AddButton({Text = "Teleport to secret / vent spot", Func = bu(function()
+  local bza = byb.Teleport:AddGroupbox({Side = "Right", Name = "Secret / vent network", IconName = "map-pin"})
+  bza:AddDropdown("tw_vent_spot", {Text = "Vent / secret spot", Values = ai.secret.names, Default = 1, Searchable = true, Tooltip = "vent doors, all four vent drops, inside the duct network, Black Market dealer and Surface gate"})
+  bza:AddButton({Text = "Teleport to secret / vent spot", Func = bu(function()
     ai.secret.tp(ba("tw_vent_spot", ai.secret.names[1]))
   end)})
-  byp:AddButton({Text = "Open nearest vent door (hidden tap)", Func = bu(function()
+  bza:AddButton({Text = "Open nearest vent door (hidden tap)", Func = bu(function()
     ai.secret.open_nearest_door()
   end)})
-  byp:AddButton({Text = "Buy Escape Kit (crowbar) at dealer", Func = bu(function()
-    bed("Escape Kit")
+  bza:AddButton({Text = "Buy Escape Kit (crowbar) at dealer", Func = bu(function()
+    beo("Escape Kit")
   end)})
-  byp:AddLabel("vent spots land on verified floors · doors still need crowbar / right side\nbuy Escape Kit first to pry open vent doors from outside", true)
-  local byq = bxq.Combat:AddGroupbox({Side = "Left", Name = "Aimbot", IconName = "crosshair"})
-  byq:AddToggle("tw_aim", {Text = "Aimbot", Default = false, Tooltip = "hold the aim key"})
-  byq:AddLabel("Aim key"):AddKeyPicker("tw_aim_key", {Text = "Aimbot", Default = "E", Mode = "Hold", SyncToggleState = false})
-  byq:AddSlider("tw_aim_fov", {Text = "FOV radius", Default = 160, Min = 40, Max = 700, Rounding = 0, Suffix = " px"})
-  byq:AddSlider("tw_aim_smooth", {Text = "Smoothness", Default = 8, Min = 1, Max = 30, Rounding = 1})
-  byq:AddDropdown("tw_aim_part", {Text = "Target bone", Values = {"Head", "UpperTorso", "HumanoidRootPart", "Nearest"}, Default = "Head"})
-  byq:AddDropdown("tw_aim_prio", {Text = "Priority", Values = {"Crosshair", "Distance"}, Default = "Crosshair"})
-  byq:AddToggle("tw_aim_team", {Text = "Team check", Default = true})
-  byq:AddToggle("tw_aim_wall", {Text = "Wall check", Default = true})
-  byq:AddToggle("tw_aim_fovdraw", {Text = "Draw FOV circle", Default = true})
-  byq:AddDivider()
-  byq:AddToggle("tw_orb_fight", {Text = "Orbit gunfights (Security / Scientists)", Default = false, Tooltip = "auto-orbits the nearest Security Officer / Scientist / Admin inside 120 st at 37.8 st/s · auto-enables Noclip · fires your carried gun with real line of sight · uses the Auto Key orbit radius", Callback = bu(function(byr)
-    if (((1 + 1) == 2) and byr) then
+  bza:AddLabel("vent spots land on verified floors · doors still need crowbar / right side\nbuy Escape Kit first to pry open vent doors from outside", true)
+  local bzb = byb.Combat:AddGroupbox({Side = "Left", Name = "Aimbot", IconName = "crosshair"})
+  bzb:AddToggle("tw_aim", {Text = "Aimbot", Default = false, Tooltip = "hold the aim key"})
+  bzb:AddLabel("Aim key"):AddKeyPicker("tw_aim_key", {Text = "Aimbot", Default = "E", Mode = "Hold", SyncToggleState = false})
+  bzb:AddSlider("tw_aim_fov", {Text = "FOV radius", Default = 160, Min = 40, Max = 700, Rounding = 0, Suffix = " px"})
+  bzb:AddSlider("tw_aim_smooth", {Text = "Smoothness", Default = 8, Min = 1, Max = 30, Rounding = 1})
+  bzb:AddDropdown("tw_aim_part", {Text = "Target bone", Values = {"Head", "UpperTorso", "HumanoidRootPart", "Nearest"}, Default = "Head"})
+  bzb:AddDropdown("tw_aim_prio", {Text = "Priority", Values = {"Crosshair", "Distance"}, Default = "Crosshair"})
+  bzb:AddToggle("tw_aim_team", {Text = "Team check", Default = true})
+  bzb:AddToggle("tw_aim_wall", {Text = "Wall check", Default = true})
+  bzb:AddToggle("tw_aim_fovdraw", {Text = "Draw FOV circle", Default = true})
+  bzb:AddDivider()
+  bzb:AddToggle("tw_orb_fight", {Text = "Orbit gunfights (Security / Scientists)", Default = false, Tooltip = "auto-orbits the nearest Security Officer / Scientist / Admin inside 120 st at 37.8 st/s · auto-enables Noclip · fires your carried gun with real line of sight · uses the Auto Key orbit radius", Callback = bu(function(bzc)
+    if (((7 * 7) == 49) and bzc) then
       ai.enable_noclip()
     else
       ai.orb.stop("fight")
@@ -7093,18 +7120,18 @@ local function bxp()
       ai.combat.note = "idle"
     end
   end)})
-  byq:AddLabel("orbit fire uses Auto Key's 'Orbit radius' slider\nneeds a carried gun (Auto-get buys M16A4)", true)
-  local bys = bxq.Combat:AddGroupbox({Side = "Right", Name = "Power aimbot", IconName = "zap"})
-  bys:AddToggle("tw_paim", {Text = "Auto-cast power", Default = false, Tooltip = "fires your current power at the nearest target in the circle"})
-  bys:AddSlider("tw_paim_int", {Text = "Fire interval", Default = 0.12, Min = 0.05, Max = 1, Rounding = 2, Suffix = " s"})
-  bys:AddSlider("tw_paim_range", {Text = "Max range", Default = 220, Min = 30, Max = 600, Rounding = 0, Suffix = " studs"})
-  bys:AddToggle("tw_paim_team", {Text = "Team check", Default = true})
-  bys:AddToggle("tw_paim_wall", {Text = "Wall check", Default = false})
-  bys:AddDivider()
-  bys:AddLabel("needs the power · server checks if you own it", true)
-  local byt = bxq.Combat:AddGroupbox({Side = "Right", Name = "PvP orbit gunfights", IconName = "skull"})
-  byt:AddToggle("tw_pvp_under", {Text = "PvP orbit gunfight (surface)", Default = false, Tooltip = "orbits the nearest enemy at 37.8 st/s with real line-of-sight gunfire · auto-enables Noclip · never descends under the map (old under-map cycle caused up/down teleport loops)", Callback = bu(function(byu)
-    if (((15 * 15) == 225) and byu) then
+  bzb:AddLabel("orbit fire uses Auto Key's 'Orbit radius' slider\nneeds a carried gun (Auto-get buys M16A4)", true)
+  local bzd = byb.Combat:AddGroupbox({Side = "Right", Name = "Power aimbot", IconName = "zap"})
+  bzd:AddToggle("tw_paim", {Text = "Auto-cast power", Default = false, Tooltip = "fires your current power at the nearest target in the circle"})
+  bzd:AddSlider("tw_paim_int", {Text = "Fire interval", Default = 0.12, Min = 0.05, Max = 1, Rounding = 2, Suffix = " s"})
+  bzd:AddSlider("tw_paim_range", {Text = "Max range", Default = 220, Min = 30, Max = 600, Rounding = 0, Suffix = " studs"})
+  bzd:AddToggle("tw_paim_team", {Text = "Team check", Default = true})
+  bzd:AddToggle("tw_paim_wall", {Text = "Wall check", Default = false})
+  bzd:AddDivider()
+  bzd:AddLabel("needs the power · server checks if you own it", true)
+  local bze = byb.Combat:AddGroupbox({Side = "Right", Name = "PvP orbit gunfights", IconName = "skull"})
+  bze:AddToggle("tw_pvp_under", {Text = "PvP orbit gunfight (surface)", Default = false, Tooltip = "orbits the nearest enemy at 37.8 st/s with real line-of-sight gunfire · auto-enables Noclip · never descends under the map (old under-map cycle caused up/down teleport loops)", Callback = bu(function(bzf)
+    if (((1 + 1) == 2) and bzf) then
       ai.enable_noclip()
     else
       ai.orb.stop("pvp")
@@ -7112,817 +7139,817 @@ local function bxp()
       ai.pvp.note = "idle"
     end
   end)})
-  byt:AddSlider("tw_pvp_range", {Text = "Engage range", Default = 180, Min = 40, Max = 450, Rounding = 0, Suffix = " studs"})
-  byt:AddLabel("uses your carried gun · else current power\nnever buys anything · no under-map teleports", true)
-  local byv = bxq.Visuals:AddGroupbox({Side = "Left", Name = "Player ESP", IconName = "eye"})
-  byv:AddToggle("tw_esp", {Text = "ESP master switch", Default = false})
-  byv:AddToggle("tw_esp_box", {Text = "Boxes", Default = true})
-  byv:AddToggle("tw_esp_name", {Text = "Names", Default = true})
-  byv:AddToggle("tw_esp_team", {Text = "Teams", Default = true})
-  byv:AddToggle("tw_esp_dist", {Text = "Distance", Default = true})
-  byv:AddToggle("tw_esp_hp", {Text = "Health bars", Default = true})
-  byv:AddToggle("tw_esp_tracer", {Text = "Tracers", Default = false})
-  byv:AddToggle("tw_esp_chams", {Text = "Chams (Highlight)", Default = false})
-  byv:AddToggle("tw_esp_team_only", {Text = "Hide teammates", Default = false})
-  byv:AddSlider("tw_esp_max", {Text = "Max distance", Default = 1000, Min = 50, Max = 3000, Rounding = 0, Suffix = " studs"})
-  byv:AddSlider("tw_esp_size", {Text = "Text size", Default = 14, Min = 10, Max = 28, Rounding = 0})
-  local byw = bxq.Powers:AddGroupbox({Side = "Left", Name = "Target", IconName = "user"})
-  byw:AddDropdown("tw_target", {Text = "Target player", Values = byg, Default = 1, Searchable = true})
-  byw:AddLabel("Ability: none\nSecondary: none", true, "tw_power_label")
-  byw:AddButton({Text = "Refresh target list", Func = bu(function()
-    buw()
+  bze:AddSlider("tw_pvp_range", {Text = "Engage range", Default = 180, Min = 40, Max = 450, Rounding = 0, Suffix = " studs"})
+  bze:AddLabel("uses your carried gun · else current power\nnever buys anything · no under-map teleports", true)
+  local bzg = byb.Visuals:AddGroupbox({Side = "Left", Name = "Player ESP", IconName = "eye"})
+  bzg:AddToggle("tw_esp", {Text = "ESP master switch", Default = false})
+  bzg:AddToggle("tw_esp_box", {Text = "Boxes", Default = true})
+  bzg:AddToggle("tw_esp_name", {Text = "Names", Default = true})
+  bzg:AddToggle("tw_esp_team", {Text = "Teams", Default = true})
+  bzg:AddToggle("tw_esp_dist", {Text = "Distance", Default = true})
+  bzg:AddToggle("tw_esp_hp", {Text = "Health bars", Default = true})
+  bzg:AddToggle("tw_esp_tracer", {Text = "Tracers", Default = false})
+  bzg:AddToggle("tw_esp_chams", {Text = "Chams (Highlight)", Default = false})
+  bzg:AddToggle("tw_esp_team_only", {Text = "Hide teammates", Default = false})
+  bzg:AddSlider("tw_esp_max", {Text = "Max distance", Default = 1000, Min = 50, Max = 3000, Rounding = 0, Suffix = " studs"})
+  bzg:AddSlider("tw_esp_size", {Text = "Text size", Default = 14, Min = 10, Max = 28, Rounding = 0})
+  local bzh = byb.Powers:AddGroupbox({Side = "Left", Name = "Target", IconName = "user"})
+  bzh:AddDropdown("tw_target", {Text = "Target player", Values = byr, Default = 1, Searchable = true})
+  bzh:AddLabel("Ability: none\nSecondary: none", true, "tw_power_label")
+  bzh:AddButton({Text = "Refresh target list", Func = bu(function()
+    bvh()
   end)})
-  local byx = bxq.Powers:AddGroupbox({Side = "Left", Name = "SupePower remote", IconName = "zap"})
-  byx:AddButton({Text = "Frost — start", Func = bu(function()
+  local bzi = byb.Powers:AddGroupbox({Side = "Left", Name = "SupePower remote", IconName = "zap"})
+  bzi:AddButton({Text = "Frost — start", Func = bu(function()
     al("SupePower", "FrostStart", du((((ag.Frost or {})).Range or 32)))
   end)})
-  byx:AddButton({Text = "Frost — aim at target", Func = bu(function()
+  bzi:AddButton({Text = "Frost — aim at target", Func = bu(function()
     al("SupePower", "FrostAim", du((((ag.Frost or {})).Range or 32)))
   end)})
-  byx:AddButton({Text = "Frost — stop", Func = bu(function()
+  bzi:AddButton({Text = "Frost — stop", Func = bu(function()
     al("SupePower", "FrostStop")
   end)})
-  byx:AddButton({Text = "Sonic Scream — start", Func = bu(function()
+  bzi:AddButton({Text = "Sonic Scream — start", Func = bu(function()
     al("SupePower", "ScreamStart")
   end)})
-  byx:AddButton({Text = "Sonic Scream — release", Func = bu(function()
+  bzi:AddButton({Text = "Sonic Scream — release", Func = bu(function()
     al("SupePower", "ScreamRelease")
   end)})
-  byx:AddButton({Text = "Gravity — shift", Func = bu(function()
+  bzi:AddButton({Text = "Gravity — shift", Func = bu(function()
     al("SupePower", "Shift")
   end)})
-  byx:AddButton({Text = "Gravity — invert toggle", Func = bu(function()
+  bzi:AddButton({Text = "Gravity — invert toggle", Func = bu(function()
     ai.invert = not ai.invert
     al("SupePower", "Invert", ai.invert)
   end)})
-  byx:AddButton({Text = "Gravity — self-shift toggle", Func = bu(function()
+  bzi:AddButton({Text = "Gravity — self-shift toggle", Func = bu(function()
     ai.selfshift = not ai.selfshift
-    local byy = h.CFrame.RightVector
-    al("SupePower", "SelfShift", ai.selfshift, Vector3.new(byy.X, 0, byy.Z))
+    local bzj = h.CFrame.RightVector
+    al("SupePower", "SelfShift", ai.selfshift, Vector3.new(bzj.X, 0, bzj.Z))
   end)})
-  byx:AddButton({Text = "Size — grow", Func = bu(function()
+  bzi:AddButton({Text = "Size — grow", Func = bu(function()
     al("SupePower", "Size", "Grow", true)
   end)})
-  byx:AddButton({Text = "Size — shrink", Func = bu(function()
+  bzi:AddButton({Text = "Size — shrink", Func = bu(function()
     al("SupePower", "Size", "Shrink", true)
   end)})
-  byx:AddButton({Text = "Size — reset", Func = bu(function()
+  bzi:AddButton({Text = "Size — reset", Func = bu(function()
     al("SupePower", "Size", "Reset", true)
   end)})
-  byx:AddButton({Text = "Size — stomp", Func = bu(function()
+  bzi:AddButton({Text = "Size — stomp", Func = bu(function()
     al("SupePower", "SizeStomp")
   end)})
-  local byz = bxq.Powers:AddGroupbox({Side = "Left", Name = "Telekinesis / Shapeshift", IconName = "hand"})
-  byz:AddButton({Text = "Telekinesis — grab target", Func = any(function(bza)
-    al("Telekinesis", "Grab", bza)
+  local bzk = byb.Powers:AddGroupbox({Side = "Left", Name = "Telekinesis / Shapeshift", IconName = "hand"})
+  bzk:AddButton({Text = "Telekinesis — grab target", Func = any(function(bzl)
+    al("Telekinesis", "Grab", bzl)
   end)})
-  byz:AddButton({Text = "Telekinesis — push at target", Func = any(function(bzb, bzc)
-    al("Telekinesis", "Push", eb(bzc))
+  bzk:AddButton({Text = "Telekinesis — push at target", Func = any(function(bzm, bzn)
+    al("Telekinesis", "Push", eb(bzn))
   end)})
-  byz:AddButton({Text = "Telekinesis — throw at target", Func = any(function(bzd, bze)
-    al("Telekinesis", "Throw", eb(bze))
+  bzk:AddButton({Text = "Telekinesis — throw at target", Func = any(function(bzo, bzp)
+    al("Telekinesis", "Throw", eb(bzp))
   end)})
-  byz:AddButton({Text = "Telekinesis — aim at target", Func = any(function(bzf, bzg)
-    al("Telekinesis", "Aim", eb(bzg))
+  bzk:AddButton({Text = "Telekinesis — aim at target", Func = any(function(bzq, bzr)
+    al("Telekinesis", "Aim", eb(bzr))
   end)})
-  byz:AddDivider()
-  byz:AddButton({Text = "Shapeshift — copy target", Func = any(function(bzh)
-    al("Shapeshift", "CopyStart", bzh)
+  bzk:AddDivider()
+  bzk:AddButton({Text = "Shapeshift — copy target", Func = any(function(bzs)
+    al("Shapeshift", "CopyStart", bzs)
   end)})
-  byz:AddButton({Text = "Shapeshift — shift", Func = bu(function()
+  bzk:AddButton({Text = "Shapeshift — shift", Func = bu(function()
     al("Shapeshift", "Shift")
   end)})
-  byz:AddButton({Text = "Shapeshift — shed", Func = bu(function()
+  bzk:AddButton({Text = "Shapeshift — shed", Func = bu(function()
     al("Shapeshift", "Shed", h.CFrame.LookVector)
   end)})
-  byz:AddButton({Text = "Shapeshift — cancel copy", Func = bu(function()
+  bzk:AddButton({Text = "Shapeshift — cancel copy", Func = bu(function()
     al("Shapeshift", "CopyCancel")
   end)})
-  byz:AddDivider()
-  byz:AddToggle("tw_spdboost", {Text = "Speed boost", Default = false, Tooltip = "only does anything above base speed stat · auto-enables Noclip", Callback = function(bzi)
-    if (((100 % 7) == 2) and bzi) then
+  bzk:AddDivider()
+  bzk:AddToggle("tw_spdboost", {Text = "Speed boost", Default = false, Tooltip = "only does anything above base speed stat · auto-enables Noclip", Callback = function(bzt)
+    if (((15 * 15) == 225) and bzt) then
       ai.enable_noclip()
     end
-    al("SpeedBoost", (bzi == true))
+    al("SpeedBoost", (bzt == true))
   end})
-  local bzj = bxq.Powers:AddGroupbox({Side = "Right", Name = "Beams / Tendrils / Wings", IconName = "zap"})
-  local function bzk()
+  local bzu = byb.Powers:AddGroupbox({Side = "Right", Name = "Beams / Tendrils / Wings", IconName = "zap"})
+  local function bzv()
     return (((ag.Stormfront or {})).Range or 120)
   end
-  bzj:AddButton({Text = "Beam — start (Stormfront / Light)", Func = bu(function()
-    al("BeamPower", "Start", du(bzk()))
+  bzu:AddButton({Text = "Beam — start (Stormfront / Light)", Func = bu(function()
+    al("BeamPower", "Start", du(bzv()))
   end)})
-  bzj:AddButton({Text = "Beam — aim at target", Func = bu(function()
-    al("BeamPower", "Aim", du(bzk()))
+  bzu:AddButton({Text = "Beam — aim at target", Func = bu(function()
+    al("BeamPower", "Aim", du(bzv()))
   end)})
-  bzj:AddButton({Text = "Beam — flash (Light)", Func = bu(function()
+  bzu:AddButton({Text = "Beam — flash (Light)", Func = bu(function()
     al("BeamPower", "Flash")
   end)})
-  bzj:AddButton({Text = "Beam — bolt start (Stormfront)", Func = bu(function()
+  bzu:AddButton({Text = "Beam — bolt start (Stormfront)", Func = bu(function()
     al("BeamPower", "BoltStart")
   end)})
-  bzj:AddButton({Text = "Beam — bolt release at target", Func = bu(function()
+  bzu:AddButton({Text = "Beam — bolt release at target", Func = bu(function()
     al("BeamPower", "BoltRelease", du(220))
   end)})
-  bzj:AddButton({Text = "Beam — stop", Func = bu(function()
+  bzu:AddButton({Text = "Beam — stop", Func = bu(function()
     al("BeamPower", "Stop")
   end)})
-  bzj:AddDivider()
-  bzj:AddButton({Text = "Tendril — swipe target", Func = bu(function()
+  bzu:AddDivider()
+  bzu:AddButton({Text = "Tendril — swipe target", Func = bu(function()
     al("TendrilAction", "Swipe", du(60))
   end)})
-  bzj:AddButton({Text = "Tendril — grab start", Func = bu(function()
+  bzu:AddButton({Text = "Tendril — grab start", Func = bu(function()
     al("TendrilAction", "GrabStart", du(60))
   end)})
-  bzj:AddButton({Text = "Tendril — impale", Func = bu(function()
+  bzu:AddButton({Text = "Tendril — impale", Func = bu(function()
     al("TendrilAction", "Impale")
   end)})
-  bzj:AddButton({Text = "Tendril — grab release at target", Func = bu(function()
+  bzu:AddButton({Text = "Tendril — grab release at target", Func = bu(function()
     al("TendrilAction", "GrabRelease", du(60))
   end)})
-  bzj:AddButton({Text = "Tendril — struggle", Func = bu(function()
+  bzu:AddButton({Text = "Tendril — struggle", Func = bu(function()
     al("TendrilAction", "Struggle")
   end)})
-  bzj:AddButton({Text = "Tendril — drop", Func = bu(function()
+  bzu:AddButton({Text = "Tendril — drop", Func = bu(function()
     al("TendrilAction", "Drop")
   end)})
-  bzj:AddDivider()
-  bzj:AddButton({Text = "Wings — fly toggle", Func = bu(function()
-    local bzl = g.Character
-    local bzm = (bzl and (bzl:GetAttribute("Flying") == true))
-    al("Wings", "Fly", not bzm)
+  bzu:AddDivider()
+  bzu:AddButton({Text = "Wings — fly toggle", Func = bu(function()
+    local bzw = g.Character
+    local bzx = (bzw and (bzw:GetAttribute("Flying") == true))
+    al("Wings", "Fly", not bzx)
   end)})
-  bzj:AddButton({Text = "Wings — block toggle", Func = bu(function()
+  bzu:AddButton({Text = "Wings — block toggle", Func = bu(function()
     ai.wing_block = not ai.wing_block
     al("Wings", "Block", ai.wing_block)
   end)})
-  bzj:AddButton({Text = "Wings — swipe", Func = bu(function()
+  bzu:AddButton({Text = "Wings — swipe", Func = bu(function()
     al("Wings", "Swipe", "L", h.CFrame.LookVector)
   end)})
-  local bzn = bxq.Powers:AddGroupbox({Side = "Right", Name = "Heavy / Rock Hard / Secondary", IconName = "flame"})
-  bzn:AddButton({Text = "Nuke — beam", Func = bu(function()
+  local bzy = byb.Powers:AddGroupbox({Side = "Right", Name = "Heavy / Rock Hard / Secondary", IconName = "flame"})
+  bzy:AddButton({Text = "Nuke — beam", Func = bu(function()
     al("Nuke", "Start", "Beam", dm(200))
   end)})
-  bzn:AddButton({Text = "Nuke — detonation", Func = bu(function()
+  bzy:AddButton({Text = "Nuke — detonation", Func = bu(function()
     al("Nuke", "Start", "Detonation", dm(200))
   end)})
-  bzn:AddButton({Text = "Nuke — cancel", Func = bu(function()
+  bzy:AddButton({Text = "Nuke — cancel", Func = bu(function()
     al("Nuke", "Cancel")
   end)})
-  bzn:AddDivider()
-  bzn:AddButton({Text = "Rampager — transform", Func = bu(function()
+  bzy:AddDivider()
+  bzy:AddButton({Text = "Rampager — transform", Func = bu(function()
     al("Rampager", "Transform")
   end)})
-  bzn:AddButton({Text = "Rampager — bash start", Func = bu(function()
+  bzy:AddButton({Text = "Rampager — bash start", Func = bu(function()
     al("Rampager", "BashStart")
   end)})
-  bzn:AddButton({Text = "Rampager — bash end", Func = bu(function()
+  bzy:AddButton({Text = "Rampager — bash end", Func = bu(function()
     al("Rampager", "BashEnd")
   end)})
-  bzn:AddButton({Text = "Rampager — stomp", Func = bu(function()
+  bzy:AddButton({Text = "Rampager — stomp", Func = bu(function()
     al("Rampager", "Stomp")
   end)})
-  bzn:AddDivider()
-  bzn:AddButton({Text = "Rock Hard — charge toggle", Func = bu(function()
+  bzy:AddDivider()
+  bzy:AddButton({Text = "Rock Hard — charge toggle", Func = bu(function()
     ai.rh_charge = not ai.rh_charge
     al("RockHard", "Charge", ai.rh_charge)
   end)})
-  bzn:AddButton({Text = "Rock Hard — block toggle", Func = bu(function()
+  bzy:AddButton({Text = "Rock Hard — block toggle", Func = bu(function()
     ai.rh_block = not ai.rh_block
     al("RockHard", "Block", ai.rh_block)
   end)})
-  bzn:AddButton({Text = "Rock Hard — aim at crosshair", Func = bu(function()
+  bzy:AddButton({Text = "Rock Hard — aim at crosshair", Func = bu(function()
     al("RockHard", "Aim", dm(120))
   end)})
-  bzn:AddDivider()
-  bzn:AddButton({Text = "Secondary — toggle (Invisibility / Flight)", Func = bu(function()
-    local bzo = g.Character
-    local bzp = g:GetAttribute("MySecondary")
-    local bzq = (((bzp == "Invisibility") and "Invisible") or "Flying")
-    local bzr = (bzo and (bzo:GetAttribute(bzq) == true))
-    al("Ability", "Secondary", not bzr)
+  bzy:AddDivider()
+  bzy:AddButton({Text = "Secondary — toggle (Invisibility / Flight)", Func = bu(function()
+    local bzz = g.Character
+    local caa = g:GetAttribute("MySecondary")
+    local cab = (((caa == "Invisibility") and "Invisible") or "Flying")
+    local cac = (bzz and (bzz:GetAttribute(cab) == true))
+    al("Ability", "Secondary", not cac)
   end)})
-  bzn:AddButton({Text = "Ability mode — ON", Func = bu(function()
+  bzy:AddButton({Text = "Ability mode — ON", Func = bu(function()
     al("Ability", "Toggle", true)
   end)})
-  bzn:AddButton({Text = "Ability mode — OFF", Func = bu(function()
+  bzy:AddButton({Text = "Ability mode — OFF", Func = bu(function()
     al("Ability", "Toggle", false)
   end)})
-  bzn:AddButton({Text = "Stop every active channel", Func = bu(function()
+  bzy:AddButton({Text = "Stop every active channel", Func = bu(function()
     al("Ability", "FireStop")
     al("BeamPower", "Stop")
     al("SupePower", "FrostStop")
     al("SupePower", "ScreamRelease")
     al("TendrilAction", "Drop")
   end)})
-  local bzs = bxq.Exploits:AddGroupbox({Side = "Left", Name = "Codes & rewards", IconName = "gift"})
-  bzs:AddButton({Text = "Redeem every code in Config.Codes", Func = bu(function()
+  local cad = byb.Exploits:AddGroupbox({Side = "Left", Name = "Codes & rewards", IconName = "gift"})
+  cad:AddButton({Text = "Redeem every code in Config.Codes", Func = bu(function()
     aoc()
   end)})
-  bzs:AddInput("tw_code", {Text = "Custom code", Default = "", Placeholder = "CODE", Finished = true})
-  bzs:AddButton({Text = "Redeem custom code", Func = bu(function()
-    local bzt = tostring(ba("tw_code", ""))
-    if (((12 * 12) == 144) and (bzt == "")) then
+  cad:AddInput("tw_code", {Text = "Custom code", Default = "", Placeholder = "CODE", Finished = true})
+  cad:AddButton({Text = "Redeem custom code", Func = bu(function()
+    local cae = tostring(ba("tw_code", ""))
+    if (((100 % 7) == 2) and (cae == "")) then
       bj("Codes", "Type a code first.")
       return
     end
-    local bzu, bzv = aq("Codes", bzt)
-    local bzw = "Invoke failed"
-    if (((3 ^ 2) == 9) and (bzu and (type(bzv) == "table"))) then
-      bzw = tostring((bzv.message or (((bzv.ok and "Redeemed") or "Rejected"))))
-    elseif (((7 * 7) == 49) and not bzu) then
-      bzw = tostring(bzv)
+    local caf, cag = aq("Codes", cae)
+    local cah = "Invoke failed"
+    if (((12 * 12) == 144) and (caf and (type(cag) == "table"))) then
+      cah = tostring((cag.message or (((cag.ok and "Redeemed") or "Rejected"))))
+    elseif (((3 ^ 2) == 9) and not caf) then
+      cah = tostring(cag)
     end
-    bj("Codes", bzw)
+    bj("Codes", cah)
   end)})
-  bzs:AddDivider()
-  bzs:AddButton({Text = "Daily rewards — claim", Func = bu(function()
+  cad:AddDivider()
+  cad:AddButton({Text = "Daily rewards — claim", Func = bu(function()
     al("DailyRewards", "Claim")
     bj("Daily", "Claim request sent.")
   end)})
-  bzs:AddButton({Text = "Daily rewards — refresh", Func = bu(function()
+  cad:AddButton({Text = "Daily rewards — refresh", Func = bu(function()
     al("DailyRewards", "Get")
     bj("Daily", "Refresh sent.")
   end)})
-  bzs:AddButton({Text = "Quests — refresh", Func = bu(function()
+  cad:AddButton({Text = "Quests — refresh", Func = bu(function()
     al("Quests", "Get")
     bj("Quests", "Quest list request sent.")
   end)})
-  local bzx = bxq.Exploits:AddGroupbox({Side = "Right", Name = "Teams & tablet", IconName = "users"})
-  local bzy = (((((type(u.TeamOrder) == "table") and (#u.TeamOrder > 0))) and u.TeamOrder) or {"Prisoner", "Scientist", "Security Officer", "Administrative Department", "Raider"})
-  bzx:AddDropdown("tw_team", {Text = "Team", Values = bzy, Default = 1})
-  bzx:AddButton({Text = "Switch team (ChooseTeam)", Func = bu(function()
-    local bzz = ba("tw_team", nil)
-    if (((1 + 1) == 2) and (type(bzz) ~= "string")) then
+  local cai = byb.Exploits:AddGroupbox({Side = "Right", Name = "Teams & tablet", IconName = "users"})
+  local caj = (((((type(u.TeamOrder) == "table") and (#u.TeamOrder > 0))) and u.TeamOrder) or {"Prisoner", "Scientist", "Security Officer", "Administrative Department", "Raider"})
+  cai:AddDropdown("tw_team", {Text = "Team", Values = caj, Default = 1})
+  cai:AddButton({Text = "Switch team (ChooseTeam)", Func = bu(function()
+    local cak = ba("tw_team", nil)
+    if (((7 * 7) == 49) and (type(cak) ~= "string")) then
       bj("Team", "Pick a team first.")
       return
     end
-    local caa, cab = aq("ChooseTeam", "Choose", bzz, nil)
-    local cac
-    if (((15 * 15) == 225) and caa) then
-      cac = (((type(cab) == "string") and cab) or tostring(cab))
+    local cal, cam = aq("ChooseTeam", "Choose", cak, nil)
+    local can
+    if (((1 + 1) == 2) and cal) then
+      can = (((type(cam) == "string") and cam) or tostring(cam))
     else
-      cac = tostring(cab)
+      can = tostring(cam)
     end
-    bj("Team", cac, 5)
+    bj("Team", can, 5)
   end)})
-  bzx:AddDivider()
-  bzx:AddButton({Text = "Tablet — shock target", Func = any(function(cad, cae)
-    al("Tablet", "Shock", cae.UserId)
+  cai:AddDivider()
+  cai:AddButton({Text = "Tablet — shock target", Func = any(function(cao, cap)
+    al("Tablet", "Shock", cap.UserId)
   end)})
-  bzx:AddButton({Text = "Tablet — detonate target", Func = any(function(caf, cag)
-    al("Tablet", "Detonate", cag.UserId)
+  cai:AddButton({Text = "Tablet — detonate target", Func = any(function(caq, car)
+    al("Tablet", "Detonate", car.UserId)
   end)})
-  bzx:AddButton({Text = "Tablet — fire recruit target", Func = any(function(cah, cai)
-    al("Tablet", "Fire", cai.UserId)
+  cai:AddButton({Text = "Tablet — fire recruit target", Func = any(function(cas, cat)
+    al("Tablet", "Fire", cat.UserId)
   end)})
-  bzx:AddButton({Text = "Tablet — untrack target", Func = any(function(caj, cak)
-    al("Tablet", "Untrack", cak.UserId)
+  cai:AddButton({Text = "Tablet — untrack target", Func = any(function(cau, cav)
+    al("Tablet", "Untrack", cav.UserId)
   end)})
-  bzx:AddButton({Text = "Tablet — open", Func = bu(function()
+  cai:AddButton({Text = "Tablet — open", Func = bu(function()
     al("Tablet", "Open")
   end)})
-  bzx:AddButton({Text = "Tablet — close", Func = bu(function()
+  cai:AddButton({Text = "Tablet — close", Func = bu(function()
     al("Tablet", "Close")
   end)})
-  local cal = bxq.Exploits:AddGroupbox({Side = "Left", Name = "Black Market (full catalog)", IconName = "gift"})
-  cal:AddLabel("reading...", true, "tw_bm_label")
-  cal:AddDropdown("tw_bm_item", {Text = "Market item", Values = ai.bm.names, Default = 1, Searchable = true, Tooltip = "every item from Config.BlackMarket.Items (11 items, live prices)"})
-  cal:AddButton({Text = "Buy selected item", Func = bu(function()
-    local cam = ba("tw_bm_item", ai.bm.names[1])
-    if (((100 % 7) == 2) and (type(cam) ~= "string")) then
+  local caw = byb.Exploits:AddGroupbox({Side = "Left", Name = "Black Market (full catalog)", IconName = "gift"})
+  caw:AddLabel("reading...", true, "tw_bm_label")
+  caw:AddDropdown("tw_bm_item", {Text = "Market item", Values = ai.bm.names, Default = 1, Searchable = true, Tooltip = "every item from Config.BlackMarket.Items (11 items, live prices)"})
+  caw:AddButton({Text = "Buy selected item", Func = bu(function()
+    local cax = ba("tw_bm_item", ai.bm.names[1])
+    if (((15 * 15) == 225) and (type(cax) ~= "string")) then
       bj("Black Market", "Pick an item first.", 2)
       return
     end
-    bed(cam)
+    beo(cax)
   end)})
-  cal:AddButton({Text = "Buy every affordable item (one each)", Func = bu(function()
+  caw:AddButton({Text = "Buy every affordable item (one each)", Func = bu(function()
     ai.bm.buy_all()
   end)})
-  cal:AddButton({Text = "Travel to dealer (roof route)", Func = bu(function()
+  caw:AddButton({Text = "Travel to dealer (roof route)", Func = bu(function()
     ai.bm.visit()
   end)})
-  cal:AddButton({Text = "Refresh catalog + credits", Func = bu(function()
+  caw:AddButton({Text = "Refresh catalog + credits", Func = bu(function()
     ai.bm.catalog()
-    local can = q.tw_bm_item
-    if (((12 * 12) == 144) and (can and can.SetValues)) then
+    local cay = q.tw_bm_item
+    if (((100 % 7) == 2) and (cay and cay.SetValues)) then
       pcall(function()
-        can:SetValues(ai.bm.names)
+        cay:SetValues(ai.bm.names)
       end)
     end
     ai.bm.refresh_label()
     bj("Black Market", string.format("%d items · %d credits", #ai.bm.names, ab(g:GetAttribute("Credits"), 0)), 2)
   end)})
-  cal:AddLabel("Prisoner-only dealer · Escape Kit 100 cr opens vents\nbuy-all checks your credits and buys at most one of each item", true)
-  local cao = bxq.Defense:AddGroupbox({Side = "Left", Name = "No damage / restraint", IconName = "heart"})
-  cao:AddToggle("tw_nodmg", {Text = "No damage (health pin)", Default = false, Tooltip = "pins health every frame + on HealthChanged · pair with under-map PvP for real protection"})
-  cao:AddToggle("tw_nodmgfx", {Text = "No damage FX / no red flash", Default = false, Tooltip = "sets NoBlood, suppresses red-screen hurt overlays and blood FX"})
-  cao:AddToggle("tw_cuff_auto", {Text = "Auto escape handcuffs", Default = false, Tooltip = "spams the server's GearAction Struggle while cuffed, same action as mashing SPACE"})
-  cao:AddButton({Text = "Break free once (Struggle)", Func = bu(function()
-    if (((3 ^ 2) == 9) and (g.Character and g.Character:GetAttribute("Cuffed"))) then
+  caw:AddLabel("Prisoner-only dealer · Escape Kit 100 cr opens vents\nbuy-all checks your credits and buys at most one of each item", true)
+  local caz = byb.Defense:AddGroupbox({Side = "Left", Name = "No damage / restraint", IconName = "heart"})
+  caz:AddToggle("tw_nodmg", {Text = "No damage (health pin)", Default = false, Tooltip = "pins health every frame + on HealthChanged · pair with under-map PvP for real protection"})
+  caz:AddToggle("tw_nodmgfx", {Text = "No damage FX / no red flash", Default = false, Tooltip = "sets NoBlood, suppresses red-screen hurt overlays and blood FX"})
+  caz:AddToggle("tw_cuff_auto", {Text = "Auto escape handcuffs", Default = false, Tooltip = "spams the server's GearAction Struggle while cuffed, same action as mashing SPACE"})
+  caz:AddButton({Text = "Break free once (Struggle)", Func = bu(function()
+    if (((12 * 12) == 144) and (g.Character and g.Character:GetAttribute("Cuffed"))) then
       al("GearAction", "Struggle")
     end
   end)})
-  cao:AddLabel("cuffs off", false, "tw_cuff_label")
-  cao:AddLabel("under-map combat blocks return fire physically\nclient health pin is last-resort only — cuffs still need Struggle", true)
-  local cap = bxq.Defense:AddGroupbox({Side = "Right", Name = "Server limits / AC shield", IconName = "shield"})
-  cap:AddLabel("reading...", true, "tw_ac_label")
-  cap:AddToggle("tw_ac_speed", {Text = "Speed clamp (unusual-movement shield)", Default = true, Tooltip = "keeps roof/ground/under-map speed inside the measured server envelope"})
-  cap:AddToggle("tw_ac_sprint", {Text = "Sprint registered (keeps cap open)", Default = true, Tooltip = "keeps Sprint(true) active every 0.6s so no take-off gap trips soft flags"})
-  cap:AddToggle("tw_ac_air", {Text = "Air-time guard", Default = true})
-  cap:AddSlider("tw_margin", {Text = "Margin", Default = 0.90, Min = 0.5, Max = 1, Rounding = 2, Tooltip = "roof/under cruise = min(margin, 0.90) x raw cap", Callback = bu(function(caq)
-    ai.margin = ab(caq, 0.90)
-    bum()
+  caz:AddLabel("cuffs off", false, "tw_cuff_label")
+  caz:AddLabel("under-map combat blocks return fire physically\nclient health pin is last-resort only — cuffs still need Struggle", true)
+  local cba = byb.Defense:AddGroupbox({Side = "Right", Name = "Server limits / AC shield", IconName = "shield"})
+  cba:AddLabel("reading...", true, "tw_ac_label")
+  cba:AddToggle("tw_ac_speed", {Text = "Speed clamp (unusual-movement shield)", Default = true, Tooltip = "keeps roof/ground/under-map speed inside the measured server envelope"})
+  cba:AddToggle("tw_ac_sprint", {Text = "Sprint registered (keeps cap open)", Default = true, Tooltip = "keeps Sprint(true) active every 0.6s so no take-off gap trips soft flags"})
+  cba:AddToggle("tw_ac_air", {Text = "Air-time guard", Default = true})
+  cba:AddSlider("tw_margin", {Text = "Margin", Default = 0.90, Min = 0.5, Max = 1, Rounding = 2, Tooltip = "roof/under cruise = min(margin, 0.90) x raw cap", Callback = bu(function(cbb)
+    ai.margin = ab(cbb, 0.90)
+    bux()
   end)})
-  cap:AddButton({Text = "Refresh config + stats", Func = bu(function()
+  cba:AddButton({Text = "Refresh config + stats", Func = bu(function()
     da()
-    bum()
+    bux()
     bj("Defense", "limits refreshed", 2)
   end)})
-  cap:AddButton({Text = "Copy limits", Func = bu(function()
-    if (((7 * 7) == 49) and (type(setclipboard) == "function")) then
+  cba:AddButton({Text = "Copy limits", Func = bu(function()
+    if (((3 ^ 2) == 9) and (type(setclipboard) == "function")) then
       setclipboard((ai.ac_text or ""))
       bj("Defense", "copied", 2)
     else
       bj("Defense", "no clipboard", 2)
     end
   end)})
-  cap:AddDivider()
-  cap:AddLabel("roof = outside the map, hidden from players\nunder-map = PvP/combat layer · straight one-way routes\nspeed stay inside 0.90 x raw cap = no unusual-movement kicks", true)
-  local car = bxq.Farm:AddGroupbox({Side = "Left", Name = "Stats", IconName = "activity"})
-  car:AddToggle("tw_farm_speed", {Text = "Speed", Default = false, Tooltip = "turbo roof flight outside the map, drops at a treadmill and runs it at full sprint speed · auto-enables Noclip", Callback = bu(function(cas)
-    if (((1 + 1) == 2) and cas) then
+  cba:AddDivider()
+  cba:AddLabel("roof = outside the map, hidden from players\nunder-map = PvP/combat layer · straight one-way routes\nspeed stay inside 0.90 x raw cap = no unusual-movement kicks", true)
+  local cbc = byb.Farm:AddGroupbox({Side = "Left", Name = "Stats", IconName = "activity"})
+  cbc:AddToggle("tw_farm_speed", {Text = "Speed", Default = false, Tooltip = "turbo roof flight outside the map, drops at a treadmill and runs it at full sprint speed · auto-enables Noclip", Callback = bu(function(cbd)
+    if (((7 * 7) == 49) and cbd) then
       ai.enable_noclip()
     end
     ai.farm.session_until = 0
     ai.farm.bad_tread = nil
-    if (((15 * 15) == 225) and (not cas and (ai.farm.active == "speed"))) then
-      big()
+    if (((1 + 1) == 2) and (not cbd and (ai.farm.active == "speed"))) then
+      bir()
       al("Treadmill", "Speed", 0)
       al("Treadmill", "Leave")
     end
   end)})
-  car:AddToggle("tw_farm_strength", {Text = "Strength", Default = false, Tooltip = "turbo roof flight outside the map, drops at a bench and lifts on the server rep timer · auto-enables Noclip", Callback = bu(function(cat)
-    if (((100 % 7) == 2) and cat) then
+  cbc:AddToggle("tw_farm_strength", {Text = "Strength", Default = false, Tooltip = "turbo roof flight outside the map, drops at a bench and lifts on the server rep timer · auto-enables Noclip", Callback = bu(function(cbe)
+    if (((15 * 15) == 225) and cbe) then
       ai.enable_noclip()
     end
     ai.farm.session_until = 0
     ai.farm.bad_bench = nil
-    if (((12 * 12) == 144) and ((not cat and (ai.farm.active == "strength")) and ai.farm.gym)) then
+    if (((100 % 7) == 2) and ((not cbe and (ai.farm.active == "strength")) and ai.farm.gym)) then
       al("Gym", "Leave", ai.farm.gym.bench)
     end
   end)})
-  car:AddSlider("tw_farm_weight", {Text = "Weight floor", Default = 135, Min = 45, Max = 1000, Rounding = 5, Suffix = " lb", Tooltip = "auto-max = safe capacity for your Strength rating (225 lb at Str 3, rises every rating) · slider is the minimum"})
-  car:AddSlider("tw_farm_rotate", {Text = "Rotate every", Default = 180, Min = 60, Max = 600, Rounding = 10, Suffix = " s", Tooltip = "only matters when multiple farm toggles are on · long sessions avoid wasting time on travel"})
-  car:AddDivider()
-  car:AddToggle("tw_farm_credits", {Text = "Credits", Default = false, Tooltip = "redeem codes, claim daily + rank rewards, auto-quests (escape holding / under-map staff bounty) · never buys anything", Callback = bu(function(cau)
+  cbc:AddSlider("tw_farm_weight", {Text = "Weight floor", Default = 135, Min = 45, Max = 1000, Rounding = 5, Suffix = " lb", Tooltip = "auto-max = safe capacity for your Strength rating (225 lb at Str 3, rises every rating) · slider is the minimum"})
+  cbc:AddSlider("tw_farm_rotate", {Text = "Rotate every", Default = 180, Min = 60, Max = 600, Rounding = 10, Suffix = " s", Tooltip = "only matters when multiple farm toggles are on · long sessions avoid wasting time on travel"})
+  cbc:AddDivider()
+  cbc:AddToggle("tw_farm_credits", {Text = "Credits", Default = false, Tooltip = "redeem codes, claim daily + rank rewards, auto-quests (escape holding / under-map staff bounty) · never buys anything", Callback = bu(function(cbf)
     ai.farm.session_until = 0
-    if (((3 ^ 2) == 9) and cau) then
+    if (((12 * 12) == 144) and cbf) then
       ai.farm.cr.codes_done = false
       ai.farm.cr.last_get = 0
       ai.farm.cr.rank_claimed = {}
       ai.farm.cr.last_redeal = 0
     else
-      if (((7 * 7) == 49) and (ai.under and (ai.under.tag == "bounty"))) then
+      if (((3 ^ 2) == 9) and (ai.under and (ai.under.tag == "bounty"))) then
         afh.rise(nil)
       end
       ai.farm.cr.hunt_target = nil
     end
   end)})
-  car:AddLabel("idle", true, "tw_farm_label")
-  local cav = bxq.Farm:AddGroupbox({Side = "Right", Name = "Run", IconName = "play"})
-  cav:AddButton({Text = "Refresh stats", Func = bu(function()
-    local caw = da()
-    bum()
-    bj("stats", string.format("spd %s · str %s · res %s", tostring(caw.Speed), tostring(caw.Strength), tostring(caw.Resistance)), 3)
+  cbc:AddLabel("idle", true, "tw_farm_label")
+  local cbg = byb.Farm:AddGroupbox({Side = "Right", Name = "Run", IconName = "play"})
+  cbg:AddButton({Text = "Refresh stats", Func = bu(function()
+    local cbh = da()
+    bux()
+    bj("stats", string.format("spd %s · str %s · res %s", tostring(cbh.Speed), tostring(cbh.Strength), tostring(cbh.Resistance)), 3)
   end)})
-  cav:AddButton({Text = "Stop + leave machine", Func = bu(function()
-    local cax = ai.farm
-    if (((1 + 1) == 2) and cax.tread_open) then
+  cbg:AddButton({Text = "Stop + leave machine", Func = bu(function()
+    local cbi = ai.farm
+    if (((7 * 7) == 49) and cbi.tread_open) then
       al("Treadmill", "Speed", 0)
       al("Treadmill", "Leave")
     end
-    if (((15 * 15) == 225) and cax.gym) then
-      al("Gym", "Leave", (cax.gym.bench or ((cax.bench and cax.bench.model))))
+    if (((1 + 1) == 2) and cbi.gym) then
+      al("Gym", "Leave", (cbi.gym.bench or ((cbi.bench and cbi.bench.model))))
     end
-    bii(os.clock())
-    cax.active = nil
-    cax.session_until = 0
+    bit(os.clock())
+    cbi.active = nil
+    cbi.session_until = 0
     ai.farm.tread_open = false
     ai.farm.gym = nil
   end)})
-  cav:AddLabel("open Prison Gym is always picked first (never research labs)\nauto-max weight follows Strength capacity · never spends credits", true)
-  local cay = bxq.Key:AddGroupbox({Side = "Left", Name = "Vial run", IconName = "map-pin"})
-  cay:AddToggle("tw_key_auto", {Text = "Auto keycard / access", Default = false, Tooltip = "one toggle for the whole run · default Instant: switches to Scientist for zero-fight L1/V Fridge clearance, then walks straight to the cabinet · floor Keycard drops are always snatched instantly from any distance before anything else · no Noclip auto-enable", Callback = bu(function(caz)
-    boa(true)
-    if (((100 % 7) == 2) and not caz) then
+  cbg:AddLabel("open Prison Gym is always picked first (never research labs)\nauto-max weight follows Strength capacity · never spends credits", true)
+  local cbj = byb.Key:AddGroupbox({Side = "Left", Name = "Vial run", IconName = "map-pin"})
+  cbj:AddToggle("tw_key_auto", {Text = "Auto keycard / access", Default = false, Tooltip = "one toggle for the whole run · default Instant: switches to Scientist for zero-fight L1/V Fridge clearance, then walks straight to the cabinet · floor Keycard drops are always snatched instantly from any distance before anything else · no Noclip auto-enable", Callback = bu(function(cbk)
+    bol(true)
+    if (((15 * 15) == 225) and not cbk) then
       ai.key.choice = nil
     end
   end)})
-  cay:AddDropdown("tw_key_method", {Text = "Keycard method", Values = {"Instant: Scientist access (no fight)", "Prisoner: grab drops only (no fight)", "Prisoner: hunt staff for a drop"}, Default = "Instant: Scientist access (no fight)", Searchable = false, Tooltip = "Instant = one ChooseTeam('Scientist') call gives staff L1 clearance (Scientist opens the V Fridge) and Auto Key walks straight there with zero combat (20 s team-switch cooldown) · grab drops only = stay Prisoner, never fight, only take Keycards other players leave on the floor · hunt = old orbit-gunfight fallback"})
-  cay:AddDropdown("tw_key_after", {Text = "After keycard", Values = {"V Fridge (pick vial)", "Stop with keycard"}, Default = "V Fridge (pick vial)", Searchable = false, Tooltip = "V Fridge = continue to the cabinet and vial picker · Stop = finish as soon as keycard / Scientist clearance is ready"})
-  cay:AddDropdown("tw_key_combat", {Text = "Target priority", Values = {"Smart (calm + still first)", "Nearest calm staff", "Any staff (nearest)"}, Default = "Smart (calm + still first)", Searchable = false, Tooltip = "Smart = unarmed Scientists/Admin who are standing still or already hurt (best drop rate per minute) · Nearest calm = closest Scientist/Admin even if running · Any = closest staff including Security (they shoot back)"})
-  cay:AddDropdown("tw_key_vial", {Text = "Default vial", Values = {"V1", "Compound V", "Temp V"}, Default = "V1", Searchable = false, Tooltip = "picker still pops up at the fridge unless you stop with the keycard"})
-  cay:AddDropdown("tw_key_gear", {Text = "If unarmed / weapon", Values = {"Auto-get assault rifle (M16A4)", "Carried gun, else melee", "Melee only"}, Default = "Auto-get assault rifle (M16A4)", Searchable = false, Tooltip = "Auto-get = buys M16A4 (250 cr, Glock 150 cr fallback) at the Black Market when you have no gun and no keycard, max 3 buys per run · Carried gun = never spends · Melee only = never spends and never shoots"})
-  cay:AddSlider("tw_key_range", {Text = "Orbit radius", Default = 8, Min = 5, Max = 16, Rounding = 0, Suffix = " studs", Tooltip = "circle-strafe radius used by Auto Key and Orbit gunfights at the fastest safe speed (37.8 st/s) · smaller = faster laps, more wall sweeps"})
-  cay:AddDivider()
-  cay:AddButton({Text = "Open vial picker", Func = bu(function()
-    bbd(true)
+  cbj:AddDropdown("tw_key_method", {Text = "Keycard method", Values = {"Instant: Scientist access (no fight)", "Prisoner: grab drops only (no fight)", "Prisoner: hunt staff for a drop"}, Default = "Instant: Scientist access (no fight)", Searchable = false, Tooltip = "Instant = one ChooseTeam('Scientist') call gives staff L1 clearance (Scientist opens the V Fridge) and Auto Key walks straight there with zero combat (20 s team-switch cooldown) · grab drops only = stay Prisoner, never fight, only take Keycards other players leave on the floor · hunt = old orbit-gunfight fallback"})
+  cbj:AddDropdown("tw_key_after", {Text = "After keycard", Values = {"V Fridge (pick vial)", "Stop with keycard"}, Default = "V Fridge (pick vial)", Searchable = false, Tooltip = "V Fridge = continue to the cabinet and vial picker · Stop = finish as soon as keycard / Scientist clearance is ready"})
+  cbj:AddDropdown("tw_key_combat", {Text = "Target priority", Values = {"Smart (calm + still first)", "Nearest calm staff", "Any staff (nearest)"}, Default = "Smart (calm + still first)", Searchable = false, Tooltip = "Smart = unarmed Scientists/Admin who are standing still or already hurt (best drop rate per minute) · Nearest calm = closest Scientist/Admin even if running · Any = closest staff including Security (they shoot back)"})
+  cbj:AddDropdown("tw_key_vial", {Text = "Default vial", Values = {"V1", "Compound V", "Temp V"}, Default = "V1", Searchable = false, Tooltip = "picker still pops up at the fridge unless you stop with the keycard"})
+  cbj:AddDropdown("tw_key_gear", {Text = "If unarmed / weapon", Values = {"Auto-get assault rifle (M16A4)", "Carried gun, else melee", "Melee only"}, Default = "Auto-get assault rifle (M16A4)", Searchable = false, Tooltip = "Auto-get = buys M16A4 (250 cr, Glock 150 cr fallback) at the Black Market when you have no gun and no keycard, max 3 buys per run · Carried gun = never spends · Melee only = never spends and never shoots"})
+  cbj:AddSlider("tw_key_range", {Text = "Orbit radius", Default = 8, Min = 5, Max = 16, Rounding = 0, Suffix = " studs", Tooltip = "circle-strafe radius used by Auto Key and Orbit gunfights at the fastest safe speed (37.8 st/s) · smaller = faster laps, more wall sweeps"})
+  cbj:AddDivider()
+  cbj:AddButton({Text = "Open vial picker", Func = bu(function()
+    bbo(true)
   end)})
-  cay:AddButton({Text = "Reset run", Func = bu(function()
-    boa(true)
+  cbj:AddButton({Text = "Reset run", Func = bu(function()
+    bol(true)
   end)})
-  cay:AddLabel("idle", true, "tw_key_label")
-  local cba = bxq.Key:AddGroupbox({Side = "Right", Name = "Guns / kits", IconName = "crosshair"})
-  cba:AddButton({Text = "Security kit", Func = bu(function()
-    bdz("Security Officer")
+  cbj:AddLabel("idle", true, "tw_key_label")
+  local cbl = byb.Key:AddGroupbox({Side = "Right", Name = "Guns / kits", IconName = "crosshair"})
+  cbl:AddButton({Text = "Security kit", Func = bu(function()
+    bek("Security Officer")
   end)})
-  cba:AddButton({Text = "Prisoner", Func = bu(function()
-    bdz("Prisoner")
+  cbl:AddButton({Text = "Prisoner", Func = bu(function()
+    bek("Prisoner")
   end)})
-  cba:AddDivider()
-  local cbb = (((((type(u.Prices) == "table") and (type(u.Prices.BlackMarket) == "table"))) and u.Prices.BlackMarket) or {})
-  local cbc = ab(cbb["Glock 19"], 150)
-  local cbd = ab(cbb.M16A4, 250)
-  cba:AddButton({Text = string.format("Buy Glock 19 · %d cr", cbc), Func = bu(function()
-    bed("Glock 19")
+  cbl:AddDivider()
+  local cbm = (((((type(u.Prices) == "table") and (type(u.Prices.BlackMarket) == "table"))) and u.Prices.BlackMarket) or {})
+  local cbn = ab(cbm["Glock 19"], 150)
+  local cbo = ab(cbm.M16A4, 250)
+  cbl:AddButton({Text = string.format("Buy Glock 19 · %d cr", cbn), Func = bu(function()
+    beo("Glock 19")
   end)})
-  cba:AddButton({Text = string.format("Buy M16A4 · %d cr", cbd), Func = bu(function()
-    bed("M16A4")
+  cbl:AddButton({Text = string.format("Buy M16A4 · %d cr", cbo), Func = bu(function()
+    beo("M16A4")
   end)})
-  cba:AddButton({Text = "Equip Glock 19", Func = bu(function()
+  cbl:AddButton({Text = "Equip Glock 19", Func = bu(function()
     atn({"Glock 19"})
   end)})
-  cba:AddButton({Text = "Equip M16A4", Func = bu(function()
+  cbl:AddButton({Text = "Equip M16A4", Func = bu(function()
     atn({"M16A4"})
   end)})
-  cba:AddDivider()
-  cba:AddButton({Text = "Close main menu", Func = bu(function()
-    if (((12 * 12) == 144) and bdn()) then
+  cbl:AddDivider()
+  cbl:AddButton({Text = "Close main menu", Func = bu(function()
+    if (((100 % 7) == 2) and bdy()) then
       bj("menu", "closed", 2)
     else
       bj("menu", "no menu open", 2)
     end
   end)})
-  cba:AddLabel("security kit gives Glock 19 + M16A4\nblack market needs you next to the dealer", true)
-  local cbe = bxq.Misc:AddGroupbox({Side = "Left", Name = "Camera & world", IconName = "camera"})
-  cbe:AddToggle("tw_freecam", {Text = "Freecam", Default = false, Callback = bu(function()
+  cbl:AddLabel("security kit gives Glock 19 + M16A4\nblack market needs you next to the dealer", true)
+  local cbp = byb.Misc:AddGroupbox({Side = "Left", Name = "Camera & world", IconName = "camera"})
+  cbp:AddToggle("tw_freecam", {Text = "Freecam", Default = false, Callback = bu(function()
     arr()
   end)})
-  cbe:AddLabel("Freecam key"):AddKeyPicker("tw_freecam_key", {Text = "Freecam", Default = "F", Mode = "Toggle", SyncToggleState = false, Callback = bu(function()
+  cbp:AddLabel("Freecam key"):AddKeyPicker("tw_freecam_key", {Text = "Freecam", Default = "F", Mode = "Toggle", SyncToggleState = false, Callback = bu(function()
     arr()
   end)})
-  cbe:AddSlider("tw_freecam_spd", {Text = "Freecam speed", Default = 70, Min = 16, Max = 260, Rounding = 0, Suffix = " st/s"})
-  cbe:AddToggle("tw_fov_en", {Text = "Custom FOV", Default = false, Callback = bu(function(cbf)
-    if (((3 ^ 2) == 9) and (not cbf and h)) then
+  cbp:AddSlider("tw_freecam_spd", {Text = "Freecam speed", Default = 70, Min = 16, Max = 260, Rounding = 0, Suffix = " st/s"})
+  cbp:AddToggle("tw_fov_en", {Text = "Custom FOV", Default = false, Callback = bu(function(cbq)
+    if (((12 * 12) == 144) and (not cbq and h)) then
       h.FieldOfView = ai.base_fov
     end
   end)})
-  cbe:AddSlider("tw_fov_val", {Text = "FOV", Default = 100, Min = 70, Max = 120, Rounding = 0})
-  cbe:AddDivider()
-  cbe:AddToggle("tw_fb", {Text = "Fullbright", Default = false, Callback = bu(function(cbg)
-    aqw((cbg == true))
+  cbp:AddSlider("tw_fov_val", {Text = "FOV", Default = 100, Min = 70, Max = 120, Rounding = 0})
+  cbp:AddDivider()
+  cbp:AddToggle("tw_fb", {Text = "Fullbright", Default = false, Callback = bu(function(cbr)
+    aqw((cbr == true))
   end)})
-  cbe:AddToggle("tw_nofx", {Text = "Disable VFX folders", Default = false, Callback = bu(function(cbh)
-    arf((cbh == true))
+  cbp:AddToggle("tw_nofx", {Text = "Disable VFX folders", Default = false, Callback = bu(function(cbs)
+    arf((cbs == true))
   end)})
-  local cbi = bxq.Misc:AddGroupbox({Side = "Right", Name = "Utility", IconName = "wrench"})
-  cbi:AddToggle("tw_antiafk", {Text = "Anti-AFK (synthetic input)", Default = false})
-  cbi:AddButton({Text = "Copy server JobId (does not leave)", Func = bu(function()
-    local cbj = tostring((game.JobId or ""))
-    if (((7 * 7) == 49) and ((cbj ~= "") and (type(setclipboard) == "function"))) then
-      setclipboard(cbj)
+  local cbt = byb.Misc:AddGroupbox({Side = "Right", Name = "Utility", IconName = "wrench"})
+  cbt:AddToggle("tw_antiafk", {Text = "Anti-AFK (synthetic input)", Default = false})
+  cbt:AddButton({Text = "Copy server JobId (does not leave)", Func = bu(function()
+    local cbu = tostring((game.JobId or ""))
+    if (((3 ^ 2) == 9) and ((cbu ~= "") and (type(setclipboard) == "function"))) then
+      setclipboard(cbu)
       bj("Server", "JobId copied — no reconnect performed.", 3)
     else
       bj("Server", "JobId unavailable.", 3)
     end
   end)})
-  cbi:AddLabel("no auto-rejoin: the hub never leaves or reconnects your server", true)
-  cbi:AddButton({Text = "Copy position", Func = bu(function()
-    local cbk = cc()
-    if (((1 + 1) == 2) and (cbk and (type(setclipboard) == "function"))) then
-      setclipboard(string.format("%.1f, %.1f, %.1f", cbk.X, cbk.Y, cbk.Z))
+  cbt:AddLabel("no auto-rejoin: the hub never leaves or reconnects your server", true)
+  cbt:AddButton({Text = "Copy position", Func = bu(function()
+    local cbv = cc()
+    if (((7 * 7) == 49) and (cbv and (type(setclipboard) == "function"))) then
+      setclipboard(string.format("%.1f, %.1f, %.1f", cbv.X, cbv.Y, cbv.Z))
       bj("Position", "Copied.")
     end
   end)})
-  cbi:AddLabel("pos  -", false, "tw_pos_label")
-  cbi:AddLabel("fps - · - ms", false, "tw_fps_label")
-  cbi:AddDivider()
-  cbi:AddLabel("Hide / show hub key"):AddKeyPicker("tw_hub_key", {Text = "Hide / show hub", Default = "RightControl", Mode = "Press", SyncToggleState = false, ChangedCallback = bu(function(cbl, cbm)
-    ai.set_hubkey(cbl, cbm)
+  cbt:AddLabel("pos  -", false, "tw_pos_label")
+  cbt:AddLabel("fps - · - ms", false, "tw_fps_label")
+  cbt:AddDivider()
+  cbt:AddLabel("Hide / show hub key"):AddKeyPicker("tw_hub_key", {Text = "Hide / show hub", Default = "RightControl", Mode = "Press", SyncToggleState = false, ChangedCallback = bu(function(cbw, cbx)
+    ai.set_hubkey(cbw, cbx)
   end)})
-  cbi:AddButton({Text = "Hide hub now (toggle)", Func = bu(function()
+  cbt:AddButton({Text = "Hide hub now (toggle)", Func = bu(function()
     p:Toggle()
   end)})
-  cbi:AddLabel("click the keybind to rebind · the Active Hacks panel stays on screen\nwhile the hub is hidden and its × rows disable hacks in one click", true)
-  cbi:AddButton({Text = "Unload hub", Func = function()
+  cbt:AddLabel("click the keybind to rebind · the Active Hacks panel stays on screen\nwhile the hub is hidden and its × rows disable hacks in one click", true)
+  cbt:AddButton({Text = "Unload hub", Func = function()
     p:Unload()
   end})
-  bum()
-  bur()
+  bux()
+  bvc()
 end
-local cbn, cbo = pcall(bxp)
-if (((15 * 15) == 225) and not cbn) then
-  warn(("[TheWoodsHub] UI build error: " .. tostring(cbo)))
+local cby, cbz = pcall(bya)
+if (((1 + 1) == 2) and not cby) then
+  warn(("[TheWoodsHub] UI build error: " .. tostring(cbz)))
   p:Unload()
   return
 end
 ai.hud.build()
 ai.hud.update_hint()
 ai.bm.refresh_label()
-local function cbp(cbq, cbr)
-  local cbs = cbq:Connect(cbr)
-  table.insert(ai.connections, cbs)
-  return cbs
+local function cca(ccb, ccc)
+  local ccd = ccb:Connect(ccc)
+  table.insert(ai.connections, ccd)
+  return ccd
 end
-local function cbt(cbu, cbv)
-  local cbw = aj(cbu)
-  if (((100 % 7) == 2) and (cbw and cbw.OnClientEvent)) then
-    local cbx = cbw.OnClientEvent:Connect(function(...)
-      if (((12 * 12) == 144) and p.Unloaded) then
+local function cce(ccf, ccg)
+  local cch = aj(ccf)
+  if (((15 * 15) == 225) and (cch and cch.OnClientEvent)) then
+    local cci = cch.OnClientEvent:Connect(function(...)
+      if (((100 % 7) == 2) and p.Unloaded) then
         return
       end
-      pcall(cbv, ...)
+      pcall(ccg, ...)
     end)
-    table.insert(ai.connections, cbx)
+    table.insert(ai.connections, cci)
   end
 end
-cbt("Treadmill", function(cby, cbz)
-  if (((3 ^ 2) == 9) and (cby == "Open")) then
+cce("Treadmill", function(ccj, cck)
+  if (((12 * 12) == 144) and (ccj == "Open")) then
     ai.farm.tread_open = true
-  elseif (((7 * 7) == 49) and (cby == "Close")) then
+  elseif (((3 ^ 2) == 9) and (ccj == "Close")) then
     ai.farm.tread_open = false
   end
 end)
-cbt("Gym", function(cca, ccb)
-  if (((1 + 1) == 2) and ((cca == "Open") and (type(ccb) == "table"))) then
-    ai.farm.gym = ccb
-  elseif (((15 * 15) == 225) and (cca == "Close")) then
+cce("Gym", function(ccl, ccm)
+  if (((7 * 7) == 49) and ((ccl == "Open") and (type(ccm) == "table"))) then
+    ai.farm.gym = ccm
+  elseif (((1 + 1) == 2) and (ccl == "Close")) then
     ai.farm.gym = nil
-  elseif (((100 % 7) == 2) and ((cca == "Result") and (type(ccb) == "table"))) then
-    ai.farm.gym_result = ccb
+  elseif (((15 * 15) == 225) and ((ccl == "Result") and (type(ccm) == "table"))) then
+    ai.farm.gym_result = ccm
   end
 end)
-cbt("Jobs", function(ccc, ccd)
-  if (((12 * 12) == 144) and (ccc == "State")) then
-    ai.farm.job = (((type(ccd) == "table") and ccd) or nil)
+cce("Jobs", function(ccn, cco)
+  if (((100 % 7) == 2) and (ccn == "State")) then
+    ai.farm.job = (((type(cco) == "table") and cco) or nil)
   end
 end)
-cbt("DailyRewards", function(cce, ccf)
-  if (((3 ^ 2) == 9) and ((cce == "State") and (type(ccf) == "table"))) then
-    ai.farm.daily = ccf
-    local ccg = ai.farm.cr
-    if (((7 * 7) == 49) and ((ccf.canClaim and aw("tw_farm_credits", false)) and ((os.clock() - ((ccg.last_claim or 0))) > 4))) then
-      ccg.last_claim = os.clock()
+cce("DailyRewards", function(ccp, ccq)
+  if (((12 * 12) == 144) and ((ccp == "State") and (type(ccq) == "table"))) then
+    ai.farm.daily = ccq
+    local ccr = ai.farm.cr
+    if (((3 ^ 2) == 9) and ((ccq.canClaim and aw("tw_farm_credits", false)) and ((os.clock() - ((ccr.last_claim or 0))) > 4))) then
+      ccr.last_claim = os.clock()
       al("DailyRewards", "Claim")
     end
   end
 end)
-cbt("SerumFridge", function(cch, cci)
-  if (((1 + 1) == 2) and ((cch == "Open") or (cch == "Update"))) then
-    ai.key.fridge_data = cci
+cce("SerumFridge", function(ccs, cct)
+  if (((7 * 7) == 49) and ((ccs == "Open") or (ccs == "Update"))) then
+    ai.key.fridge_data = cct
   end
 end)
-cbt("RankRewards", function(ccj)
-  if (((15 * 15) == 225) and (type(ccj) == "table")) then
-    ai.farm.ranks = ccj
+cce("RankRewards", function(ccu)
+  if (((1 + 1) == 2) and (type(ccu) == "table")) then
+    ai.farm.ranks = ccu
   end
 end)
-cbt("Quests", function(cck, ccl)
-  if (((100 % 7) == 2) and ((cck == "State") and (type(ccl) == "table"))) then
-    ai.farm.cr.quests = ccl
+cce("Quests", function(ccv, ccw)
+  if (((15 * 15) == 225) and ((ccv == "State") and (type(ccw) == "table"))) then
+    ai.farm.cr.quests = ccw
     ai.farm.cr.last_quest_at = os.clock()
   end
 end)
-cbt("BlackMarket", function(ccm, ccn)
-  if (((12 * 12) == 144) and ((ccm == "Result") and (type(ccn) == "table"))) then
-    ai.farm.cr.last_buy = tostring((ccn.message or ""))
+cce("BlackMarket", function(ccx, ccy)
+  if (((100 % 7) == 2) and ((ccx == "Result") and (type(ccy) == "table"))) then
+    ai.farm.cr.last_buy = tostring((ccy.message or ""))
   end
 end)
-local cco = game:GetService("ProximityPromptService")
-cbp(cco.PromptShown, function(ccp)
-  ai.shown_prompts[ccp] = true
+local ccz = game:GetService("ProximityPromptService")
+cca(ccz.PromptShown, function(cda)
+  ai.shown_prompts[cda] = true
 end)
-cbp(cco.PromptHidden, function(ccq)
-  ai.shown_prompts[ccq] = nil
+cca(ccz.PromptHidden, function(cdb)
+  ai.shown_prompts[cdb] = nil
 end)
-local function ccr(ccs)
-  if (((3 ^ 2) == 9) and not ((ccs and ccs.Parent))) then
+local function cdc(cdd)
+  if (((12 * 12) == 144) and not ((cdd and cdd.Parent))) then
     return
   end
-  if (((7 * 7) == 49) and ((not aw("tw_key_auto", false) or atu()) or auc(ccs))) then
+  if (((3 ^ 2) == 9) and ((not aw("tw_key_auto", false) or atu()) or auc(cdd))) then
     return
   end
-  ai.key_touch(ccs)
+  ai.key_touch(cdd)
 end
-cbp(workspace.DescendantAdded, function(cct)
-  if (((1 + 1) == 2) and (cct:IsA("Tool") and (((cct:GetAttribute("ClearanceLevel") ~= nil) or cct.Name:find("Keycard", 1, true))))) then
+cca(workspace.DescendantAdded, function(cde)
+  if (((7 * 7) == 49) and (cde:IsA("Tool") and (((cde:GetAttribute("ClearanceLevel") ~= nil) or cde.Name:find("Keycard", 1, true))))) then
     ai.key.drop_dirty = true
-    if (((15 * 15) == 225) and ((aw("tw_key_auto", false) and not atu()) and not auc(cct))) then
-      ccr(cct)
+    if (((1 + 1) == 2) and ((aw("tw_key_auto", false) and not atu()) and not auc(cde))) then
+      cdc(cde)
       task.delay(0.05, function()
-        ccr(cct)
+        cdc(cde)
       end)
       task.delay(0.18, function()
-        ccr(cct)
+        cdc(cde)
       end)
       task.delay(0.45, function()
-        ccr(cct)
+        cdc(cde)
       end)
     end
   end
 end)
-cbp(workspace.DescendantRemoving, function(ccu)
-  if (((100 % 7) == 2) and (ccu:IsA("Tool") and (((ccu:GetAttribute("ClearanceLevel") ~= nil) or ccu.Name:find("Keycard", 1, true))))) then
+cca(workspace.DescendantRemoving, function(cdf)
+  if (((15 * 15) == 225) and (cdf:IsA("Tool") and (((cdf:GetAttribute("ClearanceLevel") ~= nil) or cdf.Name:find("Keycard", 1, true))))) then
     ai.key.drop_dirty = true
   end
 end)
-cbp(c.InputBegan, function(ccv)
-  if (((12 * 12) == 144) and p.Unloaded) then
+cca(c.InputBegan, function(cdg)
+  if (((100 % 7) == 2) and p.Unloaded) then
     return
   end
-  if (((3 ^ 2) == 9) and (ccv.UserInputType ~= Enum.UserInputType.Keyboard)) then
+  if (((12 * 12) == 144) and (cdg.UserInputType ~= Enum.UserInputType.Keyboard)) then
     return
   end
-  if (((7 * 7) == 49) and c:GetFocusedTextBox()) then
+  if (((3 ^ 2) == 9) and c:GetFocusedTextBox()) then
     return
   end
-  if (((1 + 1) == 2) and ai.hubkey_matches(ccv.KeyCode)) then
+  if (((7 * 7) == 49) and ai.hubkey_matches(cdg.KeyCode)) then
     pcall(function()
       p:Toggle()
     end)
   end
 end)
-cbp(b.Heartbeat, function(ccw)
-  if (((15 * 15) == 225) and p.Unloaded) then
+cca(b.Heartbeat, function(cdh)
+  if (((1 + 1) == 2) and p.Unloaded) then
     return
   end
-  local ccx = os.clock()
-  if (((100 % 7) == 2) and (ai.tp and ai.tp.active)) then
-    local ccy = ca()
-    ai.mg.record(ccx, (ccy and ccy.Position))
-    ai.tp.update(ccx)
+  local cdi = os.clock()
+  if (((15 * 15) == 225) and (ai.tp and ai.tp.active)) then
+    local cdj = ca()
+    ai.mg.record(cdi, (cdj and cdj.Position))
+    ai.tp.update(cdi)
   end
-  if (((12 * 12) == 144) and ai.opening) then
+  if (((100 % 7) == 2) and ai.opening) then
     asn()
   end
-  if (((3 ^ 2) == 9) and ((((aw("tw_nodmg", false) or aw("tw_nodmgfx", false)) or aw("tw_cuff_auto", false)) or ai.nodmg_big) or (ai.nodmg_saved_blood ~= nil))) then
-    bsa.update(ccx)
+  if (((12 * 12) == 144) and ((((aw("tw_nodmg", false) or aw("tw_nodmgfx", false)) or aw("tw_cuff_auto", false)) or ai.nodmg_big) or (ai.nodmg_saved_blood ~= nil))) then
+    bsl.update(cdi)
   end
-  if (((7 * 7) == 49) and (not ((ai.tp and ai.tp.active)) and (((((ai.farm.active ~= nil) or aw("tw_farm_speed", false)) or aw("tw_farm_strength", false)) or aw("tw_farm_credits", false))))) then
-    bls()
+  if (((3 ^ 2) == 9) and (not ((ai.tp and ai.tp.active)) and (((((ai.farm.active ~= nil) or aw("tw_farm_speed", false)) or aw("tw_farm_strength", false)) or aw("tw_farm_credits", false))))) then
+    bmd()
   end
-  if (((1 + 1) == 2) and (aw("tw_key_auto", false) or (ai.key.stage ~= "idle"))) then
-    bod()
+  if (((7 * 7) == 49) and (aw("tw_key_auto", false) or (ai.key.stage ~= "idle"))) then
+    boo()
   end
-  if (((15 * 15) == 225) and aw("tw_orb_fight", false)) then
-    azu.fight(ccx)
+  if (((1 + 1) == 2) and aw("tw_orb_fight", false)) then
+    baf.fight(cdi)
   end
-  if (((100 % 7) == 2) and aw("tw_pvp_under", false)) then
-    bsa.pvp(ccx)
+  if (((15 * 15) == 225) and aw("tw_pvp_under", false)) then
+    bsl.pvp(cdi)
   end
-  local ccz = by()
-  if (((12 * 12) == 144) and ccz) then
-    local cda = (ccz.FloorMaterial ~= Enum.Material.Air)
-    if (((3 ^ 2) == 9) and cda) then
+  local cdk = by()
+  if (((100 % 7) == 2) and cdk) then
+    local cdl = (cdk.FloorMaterial ~= Enum.Material.Air)
+    if (((12 * 12) == 144) and cdl) then
       ai.air_since = nil
-    elseif (((7 * 7) == 49) and not ai.air_since) then
+    elseif (((3 ^ 2) == 9) and not ai.air_since) then
       ai.air_since = os.clock()
     end
   else
     ai.air_since = nil
   end
-  ai.air_time = ((ai.air_since and ((ccx - ai.air_since))) or 0)
-  if (((1 + 1) == 2) and (ai.tp and ai.tp.active)) then
-    local cdb = ca()
-    if (((15 * 15) == 225) and cdb) then
-      cdb.AssemblyLinearVelocity = Vector3.zero
+  ai.air_time = ((ai.air_since and ((cdi - ai.air_since))) or 0)
+  if (((7 * 7) == 49) and (ai.tp and ai.tp.active)) then
+    local cdm = ca()
+    if (((1 + 1) == 2) and cdm) then
+      cdm.AssemblyLinearVelocity = Vector3.zero
     end
-    if (((100 % 7) == 2) and ccz) then
+    if (((15 * 15) == 225) and cdk) then
       pcall(function()
-        ccz:Move(Vector3.zero, false)
+        cdk:Move(Vector3.zero, false)
       end)
     end
     fw()
-  elseif (((12 * 12) == 144) and aw("tw_spd_en", false)) then
-    fy(ccz)
-  elseif (((3 ^ 2) == 9) and (aw("tw_ac_speed", true) and aw("tw_ac_sprint", true))) then
-    if (((7 * 7) == 49) and ((not ai.forced_sprint) or ((ccx - ((ai.forced_sprint_at or 0))) > 0.6))) then
+  elseif (((100 % 7) == 2) and aw("tw_spd_en", false)) then
+    fy(cdk)
+  elseif (((12 * 12) == 144) and (aw("tw_ac_speed", true) and aw("tw_ac_sprint", true))) then
+    if (((3 ^ 2) == 9) and ((not ai.forced_sprint) or ((cdi - ((ai.forced_sprint_at or 0))) > 0.6))) then
       fw()
     end
   else
     fv()
   end
-  if (((1 + 1) == 2) and aw("tw_jmp_en", false)) then
-    gf(ccz)
+  if (((7 * 7) == 49) and aw("tw_jmp_en", false)) then
+    gf(cdk)
   end
-  if (((15 * 15) == 225) and (aw("tw_noclip", false) or (next(ai.noclip_prev) ~= nil))) then
+  if (((1 + 1) == 2) and (aw("tw_noclip", false) or (next(ai.noclip_prev) ~= nil))) then
     gk()
   end
-  if (((100 % 7) == 2) and (aw("tw_infjump", false) and c:IsKeyDown(Enum.KeyCode.Space))) then
-    local cdc = ca()
-    if (((12 * 12) == 144) and ((ccz and cdc) and (ccz:GetState() == Enum.HumanoidStateType.Freefall))) then
-      local cdd = aw("tw_ac_air", true)
-      local cde = true
-      if (((3 ^ 2) == 9) and cdd) then
-        local cdf = (cz() - ai.air_time)
-        local cdg = gs(cdc.Position, 600)
-        local cdh = ((cdg and math.max(0, ((cdc.Position.Y - cdg.Position.Y) - 3.0))) or 0)
-        local cdi = math.sqrt(((2 * cdh) / math.max(1, workspace.Gravity)))
-        cde = (cdf > ((cdi + 0.35)))
+  if (((15 * 15) == 225) and (aw("tw_infjump", false) and c:IsKeyDown(Enum.KeyCode.Space))) then
+    local cdn = ca()
+    if (((100 % 7) == 2) and ((cdk and cdn) and (cdk:GetState() == Enum.HumanoidStateType.Freefall))) then
+      local cdo = aw("tw_ac_air", true)
+      local cdp = true
+      if (((12 * 12) == 144) and cdo) then
+        local cdq = (cz() - ai.air_time)
+        local cdr = gs(cdn.Position, 600)
+        local cds = ((cdr and math.max(0, ((cdn.Position.Y - cdr.Position.Y) - 3.0))) or 0)
+        local cdt = math.sqrt(((2 * cds) / math.max(1, workspace.Gravity)))
+        cdp = (cdq > ((cdt + 0.35)))
       end
-      if (((7 * 7) == 49) and (cde and (cdc.AssemblyLinearVelocity.Y < 20))) then
-        local cdj = ((ccz.UseJumpPower and ccz.JumpPower) or 50)
-        if (((1 + 1) == 2) and (cdj <= 0)) then
-          cdj = 50
+      if (((3 ^ 2) == 9) and (cdp and (cdn.AssemblyLinearVelocity.Y < 20))) then
+        local cdu = ((cdk.UseJumpPower and cdk.JumpPower) or 50)
+        if (((7 * 7) == 49) and (cdu <= 0)) then
+          cdu = 50
         end
-        cdc.AssemblyLinearVelocity = Vector3.new(cdc.AssemblyLinearVelocity.X, cdj, cdc.AssemblyLinearVelocity.Z)
+        cdn.AssemblyLinearVelocity = Vector3.new(cdn.AssemblyLinearVelocity.X, cdu, cdn.AssemblyLinearVelocity.Z)
       end
     end
   end
-  if (((15 * 15) == 225) and ((aw("tw_ac_air", true) and ai.air_since) and (ai.air_time > ((cz() + 0.12))))) then
-    if (((100 % 7) == 2) and ((not ai.ghost) and (((aw("tw_fly", false) or aw("tw_infjump", false)) or aw("tw_jmp_en", false))))) then
+  if (((1 + 1) == 2) and ((aw("tw_ac_air", true) and ai.air_since) and (ai.air_time > ((cz() + 0.12))))) then
+    if (((15 * 15) == 225) and ((not ai.ghost) and (((aw("tw_fly", false) or aw("tw_infjump", false)) or aw("tw_jmp_en", false))))) then
       gx()
     end
   end
-  if (((12 * 12) == 144) and ((ccx - ai.last_periodic) >= 0.25)) then
-    ai.last_periodic = ccx
-    bur()
+  if (((100 % 7) == 2) and ((cdi - ai.last_periodic) >= 0.25)) then
+    ai.last_periodic = cdi
+    bvc()
     ai.hud.refresh()
     ai.bm.refresh_label()
-    local cdk = cc()
-    local cdl = p.Labels.tw_pos_label
-    if (((3 ^ 2) == 9) and (cdl and cdl.SetText)) then
+    local cdv = cc()
+    local cdw = p.Labels.tw_pos_label
+    if (((12 * 12) == 144) and (cdw and cdw.SetText)) then
       pcall(function()
-        cdl:SetText(((cdk and string.format("pos  %.0f, %.0f, %.0f", cdk.X, cdk.Y, cdk.Z)) or "pos  -"))
+        cdw:SetText(((cdv and string.format("pos  %.0f, %.0f, %.0f", cdv.X, cdv.Y, cdv.Z)) or "pos  -"))
       end)
     end
-    local cdm = 0
+    local cdx = 0
     pcall(function()
-      local cdn = game:GetService("Stats")
-      local cdo = cdn.Network.ServerStatsItem["Data Ping"]
-      cdm = math.floor(cdo:GetValue())
+      local cdy = game:GetService("Stats")
+      local cdz = cdy.Network.ServerStatsItem["Data Ping"]
+      cdx = math.floor(cdz:GetValue())
     end)
-    local cdp = p.Labels.tw_fps_label
-    if (((7 * 7) == 49) and (cdp and cdp.SetText)) then
+    local cea = p.Labels.tw_fps_label
+    if (((3 ^ 2) == 9) and (cea and cea.SetText)) then
       pcall(function()
-        cdp:SetText(string.format("fps %d · %d ms", math.floor(ai.fps), cdm))
+        cea:SetText(string.format("fps %d · %d ms", math.floor(ai.fps), cdx))
       end)
     end
-    if (((1 + 1) == 2) and ((((h and (h.CameraType == Enum.CameraType.Scriptable)) and not ai.freecam) and not g:GetAttribute("MainMenuActive")) and ((ccx - ((ai.menu_fix_at or 0))) > 1.5))) then
-      ai.menu_fix_at = ccx
-      bdb()
+    if (((7 * 7) == 49) and ((((h and (h.CameraType == Enum.CameraType.Scriptable)) and not ai.freecam) and not g:GetAttribute("MainMenuActive")) and ((cdi - ((ai.menu_fix_at or 0))) > 1.5))) then
+      ai.menu_fix_at = cdi
+      bdm()
     end
-    local cdq = ca()
-    if (((15 * 15) == 225) and (((((cdq and (cdq:GetAttribute("MenuFrozen") == true)) and not g:GetAttribute("MainMenuActive")) and not ai.ghost) and not ai.under) and ((ccx - ((ai.menu_unfreeze_at or 0))) > 0.5))) then
-      ai.menu_unfreeze_at = ccx
+    local ceb = ca()
+    if (((1 + 1) == 2) and (((((ceb and (ceb:GetAttribute("MenuFrozen") == true)) and not g:GetAttribute("MainMenuActive")) and not ai.ghost) and not ai.under) and ((cdi - ((ai.menu_unfreeze_at or 0))) > 0.5))) then
+      ai.menu_unfreeze_at = cdi
       pcall(function()
-        cdq.Anchored = false
-        cdq:SetAttribute("MenuFrozen", nil)
+        ceb.Anchored = false
+        ceb:SetAttribute("MenuFrozen", nil)
       end)
     end
-    local cdr = p.Labels.tw_farm_label
-    if (((100 % 7) == 2) and (cdr and cdr.SetText)) then
-      local cds = ai.farm
-      local cdt
-      if (((12 * 12) == 144) and not cds.active) then
-        cdt = "idle"
+    local cec = p.Labels.tw_farm_label
+    if (((15 * 15) == 225) and (cec and cec.SetText)) then
+      local ced = ai.farm
+      local cee
+      if (((100 % 7) == 2) and not ced.active) then
+        cee = "idle"
       else
-        local cdu = ((((((cds.active == "speed") and cds.sp_note)) or (((cds.active == "strength") and cds.st_note))) or (((cds.active == "credits") and cds.cr.note))) or "")
-        cdt = string.format("%s · %s\nspd %s  str %s  res %s", tostring(cds.active), tostring(cdu), tostring((ai.stats.Speed or "?")), tostring((ai.stats.Strength or "?")), tostring((ai.stats.Resistance or "?")))
+        local cef = ((((((ced.active == "speed") and ced.sp_note)) or (((ced.active == "strength") and ced.st_note))) or (((ced.active == "credits") and ced.cr.note))) or "")
+        cee = string.format("%s · %s\nspd %s  str %s  res %s", tostring(ced.active), tostring(cef), tostring((ai.stats.Speed or "?")), tostring((ai.stats.Strength or "?")), tostring((ai.stats.Resistance or "?")))
       end
       pcall(function()
-        cdr:SetText(cdt)
+        cec:SetText(cee)
       end)
     end
-    local cdv = p.Labels.tw_key_label
-    if (((3 ^ 2) == 9) and (cdv and cdv.SetText)) then
-      local cdw = ai.key
-      local cdx = ((g.Team and g.Team.Name) or "-")
+    local ceg = p.Labels.tw_key_label
+    if (((12 * 12) == 144) and (ceg and ceg.SetText)) then
+      local ceh = ai.key
+      local cei = ((g.Team and g.Team.Name) or "-")
       pcall(function()
-        cdv:SetText(string.format("%s\n%s · %s · %s", tostring((cdw.note or "idle")), cdx, ((atu() and "keycard") or "no keycard"), tostring((ai.pvp.note or ""))))
+        ceg:SetText(string.format("%s\n%s · %s · %s", tostring((ceh.note or "idle")), cei, ((atu() and "keycard") or "no keycard"), tostring((ai.pvp.note or ""))))
       end)
     end
-    local cdy = p.Labels.tw_cuff_label
-    if (((7 * 7) == 49) and (cdy and cdy.SetText)) then
-      local cdz = "cuffs off"
-      if (((1 + 1) == 2) and aw("tw_cuff_auto", false)) then
-        local cea = g.Character
-        local ceb = (cea and (((cea:GetAttribute("Cuffed") == true) or (cea:GetAttribute("CuffedUntil") ~= nil))))
-        cdz = ((ceb and tostring((ai.cuff_note or "escaping cuffs"))) or "auto escape ready")
+    local cej = p.Labels.tw_cuff_label
+    if (((3 ^ 2) == 9) and (cej and cej.SetText)) then
+      local cek = "cuffs off"
+      if (((7 * 7) == 49) and aw("tw_cuff_auto", false)) then
+        local cel = g.Character
+        local cem = (cel and (((cel:GetAttribute("Cuffed") == true) or (cel:GetAttribute("CuffedUntil") ~= nil))))
+        cek = ((cem and tostring((ai.cuff_note or "escaping cuffs"))) or "auto escape ready")
       end
       pcall(function()
-        cdy:SetText(cdz)
+        cej:SetText(cek)
       end)
     end
-    if (((15 * 15) == 225) and aw("tw_fb", false)) then
+    if (((1 + 1) == 2) and aw("tw_fb", false)) then
       aqw(true)
     end
-    if (((100 % 7) == 2) and (aw("tw_fov_en", false) and h)) then
+    if (((15 * 15) == 225) and (aw("tw_fov_en", false) and h)) then
       h.FieldOfView = ab(ba("tw_fov_val", 100), 100)
     end
-    if (((12 * 12) == 144) and (aw("tw_antiafk", false) and ((ccx - ai.antiafk_at) >= 1.5))) then
-      ai.antiafk_at = ccx
+    if (((100 % 7) == 2) and (aw("tw_antiafk", false) and ((cdi - ai.antiafk_at) >= 1.5))) then
+      ai.antiafk_at = cdi
       pcall(function()
         e:SendKeyEvent(true, Enum.KeyCode.PageDown, false, game)
       end)
@@ -7934,162 +7961,162 @@ cbp(b.Heartbeat, function(ccw)
     end
   end
 end)
-cbp(b.RenderStepped, function(cec)
-  if (((3 ^ 2) == 9) and p.Unloaded) then
+cca(b.RenderStepped, function(cen)
+  if (((12 * 12) == 144) and p.Unloaded) then
     return
   end
   ai.frames += 1
-  local ced = os.clock()
-  if (((7 * 7) == 49) and ((ced - ai.fps_t) >= 0.5)) then
-    ai.fps = (ai.frames / ((ced - ai.fps_t)))
+  local ceo = os.clock()
+  if (((3 ^ 2) == 9) and ((ceo - ai.fps_t) >= 0.5)) then
+    ai.fps = (ai.frames / ((ceo - ai.fps_t)))
     ai.frames = 0
-    ai.fps_t = ced
+    ai.fps_t = ceo
   end
-  if (((1 + 1) == 2) and ai.smooth) then
-    sm(cec)
+  if (((7 * 7) == 49) and ai.smooth) then
+    sm(cen)
   end
-  if (((15 * 15) == 225) and ai.orbit) then
-    ai.orb_acc = (((ai.orb_acc or 0)) + cec)
-    if (((100 % 7) == 2) and (ai.orb_acc >= (1 / 40))) then
-      local cee = math.min(ai.orb_acc, 0.1)
+  if (((1 + 1) == 2) and ai.orbit) then
+    ai.orb_acc = (((ai.orb_acc or 0)) + cen)
+    if (((15 * 15) == 225) and (ai.orb_acc >= (1 / 40))) then
+      local cep = math.min(ai.orb_acc, 0.1)
       ai.orb_acc = 0
-      ai.orb.update(cee)
+      ai.orb.update(cep)
     end
   else
     ai.orb_acc = 0
   end
-  if (((12 * 12) == 144) and ai.under) then
-    afh.update(cec)
+  if (((100 % 7) == 2) and ai.under) then
+    afh.update(cen)
   end
-  if (((3 ^ 2) == 9) and ai.ghost) then
-    acy(cec)
+  if (((12 * 12) == 144) and ai.ghost) then
+    acy(cen)
   end
-  local cef = aw("tw_noclip", false)
-  if (((7 * 7) == 49) and cef) then
-    if (((1 + 1) == 2) and ((ced - ((ai.noclip_tick_at or 0))) >= 0.05)) then
-      ai.noclip_tick_at = ced
+  local ceq = aw("tw_noclip", false)
+  if (((3 ^ 2) == 9) and ceq) then
+    if (((7 * 7) == 49) and ((ceo - ((ai.noclip_tick_at or 0))) >= 0.05)) then
+      ai.noclip_tick_at = ceo
       ai.noclip_tick()
     end
-  elseif (((15 * 15) == 225) and ai.noclip_was) then
+  elseif (((1 + 1) == 2) and ai.noclip_was) then
     ai.noclip_tick()
   end
-  ai.noclip_was = cef
-  if (((100 % 7) == 2) and aw("tw_nodmg", false)) then
-    bsa.pin_health(by())
+  ai.noclip_was = ceq
+  if (((15 * 15) == 225) and aw("tw_nodmg", false)) then
+    bsl.pin_health(by())
   end
-  local ceg = aw("tw_esp", false)
-  if (((12 * 12) == 144) and (h and ceg)) then
+  local cer = aw("tw_esp", false)
+  if (((100 % 7) == 2) and (h and cer)) then
     ai.esp_live = true
-    if (((3 ^ 2) == 9) and ((ced - ai.last_esp) >= (1 / 45))) then
-      ai.last_esp = ced
+    if (((12 * 12) == 144) and ((ceo - ai.last_esp) >= (1 / 45))) then
+      ai.last_esp = ceo
       apg()
     end
-  elseif (((7 * 7) == 49) and ai.esp_live) then
+  elseif (((3 ^ 2) == 9) and ai.esp_live) then
     ai.esp_live = false
     apg()
   end
-  if (((1 + 1) == 2) and ((ai.fov_circle or ceg) or aw("tw_aim", false))) then
+  if (((7 * 7) == 49) and ((ai.fov_circle or cer) or aw("tw_aim", false))) then
     aqs()
   end
 end)
-b:BindToRenderStep("TW_Aimbot", (Enum.RenderPriority.Camera.Value + 1), function(ceh)
+b:BindToRenderStep("TW_Aimbot", (Enum.RenderPriority.Camera.Value + 1), function(ces)
   ai.aim_target = nil
-  if (((15 * 15) == 225) and ((p.Unloaded or not aw("tw_aim", false)) or not h)) then
+  if (((1 + 1) == 2) and ((p.Unloaded or not aw("tw_aim", false)) or not h)) then
     return
   end
-  if (((100 % 7) == 2) and not be("tw_aim_key")) then
+  if (((15 * 15) == 225) and not be("tw_aim_key")) then
     return
   end
-  local cei = ab(ba("tw_aim_fov", 160), 160)
-  local cej = ev(cei, aw("tw_aim_team", true), aw("tw_aim_wall", true), ba("tw_aim_part", "Head"))
-  if (((12 * 12) == 144) and not cej) then
+  local cet = ab(ba("tw_aim_fov", 160), 160)
+  local ceu = ev(cet, aw("tw_aim_team", true), aw("tw_aim_wall", true), ba("tw_aim_part", "Head"))
+  if (((100 % 7) == 2) and not ceu) then
     return
   end
-  ai.aim_target = cej
-  local cek = i(ab(ba("tw_aim_smooth", 8), 8), 1, 30)
-  local cel = h.CFrame
-  local cem = CFrame.lookAt(cel.Position, cej.part.Position)
-  local cen = (1 - math.exp(((-cek * ceh) * 1.5)))
-  h.CFrame = cel:Lerp(cem, i(cen, 0, 1))
+  ai.aim_target = ceu
+  local cev = i(ab(ba("tw_aim_smooth", 8), 8), 1, 30)
+  local cew = h.CFrame
+  local cex = CFrame.lookAt(cew.Position, ceu.part.Position)
+  local cey = (1 - math.exp(((-cev * ces) * 1.5)))
+  h.CFrame = cew:Lerp(cex, i(cey, 0, 1))
 end)
-b:BindToRenderStep("TW_Freecam", (Enum.RenderPriority.Camera.Value + 2), function(ceo)
-  if (((3 ^ 2) == 9) and p.Unloaded) then
+b:BindToRenderStep("TW_Freecam", (Enum.RenderPriority.Camera.Value + 2), function(cez)
+  if (((12 * 12) == 144) and p.Unloaded) then
     return
   end
   arr()
-  local cep = ai.freecam
-  if (((7 * 7) == 49) and (not cep or not h)) then
+  local cfa = ai.freecam
+  if (((3 ^ 2) == 9) and (not cfa or not h)) then
     return
   end
-  if (((1 + 1) == 2) and c:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)) then
-    local ceq = c:GetMouseDelta()
-    local cer = math.rad((-ceq.X * 0.15))
-    local ces = math.rad((-ceq.Y * 0.15))
-    cep.cframe = ((cep.cframe * CFrame.Angles(0, cer, 0)) * CFrame.Angles(ces, 0, 0))
+  if (((7 * 7) == 49) and c:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)) then
+    local cfb = c:GetMouseDelta()
+    local cfc = math.rad((-cfb.X * 0.15))
+    local cfd = math.rad((-cfb.Y * 0.15))
+    cfa.cframe = ((cfa.cframe * CFrame.Angles(0, cfc, 0)) * CFrame.Angles(cfd, 0, 0))
   end
-  local cet = ab(ba("tw_freecam_spd", 70), 70)
-  local ceu = Vector3.zero
-  if (((15 * 15) == 225) and c:IsKeyDown(Enum.KeyCode.W)) then
-    ceu += cep.cframe.LookVector
+  local cfe = ab(ba("tw_freecam_spd", 70), 70)
+  local cff = Vector3.zero
+  if (((1 + 1) == 2) and c:IsKeyDown(Enum.KeyCode.W)) then
+    cff += cfa.cframe.LookVector
   end
-  if (((100 % 7) == 2) and c:IsKeyDown(Enum.KeyCode.S)) then
-    ceu -= cep.cframe.LookVector
+  if (((15 * 15) == 225) and c:IsKeyDown(Enum.KeyCode.S)) then
+    cff -= cfa.cframe.LookVector
   end
-  if (((12 * 12) == 144) and c:IsKeyDown(Enum.KeyCode.D)) then
-    ceu += cep.cframe.RightVector
+  if (((100 % 7) == 2) and c:IsKeyDown(Enum.KeyCode.D)) then
+    cff += cfa.cframe.RightVector
   end
-  if (((3 ^ 2) == 9) and c:IsKeyDown(Enum.KeyCode.A)) then
-    ceu -= cep.cframe.RightVector
+  if (((12 * 12) == 144) and c:IsKeyDown(Enum.KeyCode.A)) then
+    cff -= cfa.cframe.RightVector
   end
-  if (((7 * 7) == 49) and c:IsKeyDown(Enum.KeyCode.Space)) then
-    ceu += Vector3.yAxis
+  if (((3 ^ 2) == 9) and c:IsKeyDown(Enum.KeyCode.Space)) then
+    cff += Vector3.yAxis
   end
-  if (((1 + 1) == 2) and c:IsKeyDown(Enum.KeyCode.LeftControl)) then
-    ceu -= Vector3.yAxis
+  if (((7 * 7) == 49) and c:IsKeyDown(Enum.KeyCode.LeftControl)) then
+    cff -= Vector3.yAxis
   end
-  if (((15 * 15) == 225) and (ceu.Magnitude > 0.01)) then
-    cep.cframe = (cep.cframe + ((ceu.Unit * cet) * ceo))
+  if (((1 + 1) == 2) and (cff.Magnitude > 0.01)) then
+    cfa.cframe = (cfa.cframe + ((cff.Unit * cfe) * cez))
   end
-  h.CFrame = cep.cframe
+  h.CFrame = cfa.cframe
 end)
 task.spawn(function()
-  while (((100 % 7) == 2) and not p.Unloaded) do
-    local cev = math.max(0.05, ab(ba("tw_paim_int", 0.12), 0.12))
-    task.wait(cev)
-    if (((12 * 12) == 144) and (not p.Unloaded and aw("tw_paim", false))) then
-      local cew = g:GetAttribute("MyAbility")
-      if (((3 ^ 2) == 9) and (type(cew) == "string")) then
-        local cex = ab(ba("tw_aim_fov", 160), 160)
-        local cey = ev(cex, aw("tw_paim_team", true), aw("tw_paim_wall", false), "Head")
-        if (((7 * 7) == 49) and (cey and (cey.dist <= ab(ba("tw_paim_range", 220), 220)))) then
-          pcall(ant, cew, cey.plr, cey.part.Position, cey.char)
+  while (((15 * 15) == 225) and not p.Unloaded) do
+    local cfg = math.max(0.05, ab(ba("tw_paim_int", 0.12), 0.12))
+    task.wait(cfg)
+    if (((100 % 7) == 2) and (not p.Unloaded and aw("tw_paim", false))) then
+      local cfh = g:GetAttribute("MyAbility")
+      if (((12 * 12) == 144) and (type(cfh) == "string")) then
+        local cfi = ab(ba("tw_aim_fov", 160), 160)
+        local cfj = ev(cfi, aw("tw_paim_team", true), aw("tw_paim_wall", false), "Head")
+        if (((3 ^ 2) == 9) and (cfj and (cfj.dist <= ab(ba("tw_paim_range", 220), 220)))) then
+          pcall(ant, cfh, cfj.plr, cfj.part.Position, cfj.char)
         end
       end
     end
   end
 end)
-cbp(Players.PlayerAdded, function()
+cca(Players.PlayerAdded, function()
+  task.delay(0.5, function()
+    if (((7 * 7) == 49) and not p.Unloaded) then
+      bvh()
+    end
+  end)
+end)
+cca(Players.PlayerRemoving, function()
   task.delay(0.5, function()
     if (((1 + 1) == 2) and not p.Unloaded) then
-      buw()
+      bvh()
     end
   end)
 end)
-cbp(Players.PlayerRemoving, function()
-  task.delay(0.5, function()
-    if (((15 * 15) == 225) and not p.Unloaded) then
-      buw()
-    end
-  end)
-end)
-cbp(workspace:GetPropertyChangedSignal("CurrentCamera"), function()
-  if (((100 % 7) == 2) and workspace.CurrentCamera) then
+cca(workspace:GetPropertyChangedSignal("CurrentCamera"), function()
+  if (((15 * 15) == 225) and workspace.CurrentCamera) then
     h = workspace.CurrentCamera
     ai.base_fov = h.FieldOfView
   end
 end)
-cbp(g.CharacterAdded, function()
-  if (((12 * 12) == 144) and (ai.tp and ai.tp.cancel)) then
+cca(g.CharacterAdded, function()
+  if (((100 % 7) == 2) and (ai.tp and ai.tp.cancel)) then
     pcall(ai.tp.cancel, true)
   end
   ai.air_since = nil
@@ -8111,30 +8138,30 @@ cbp(g.CharacterAdded, function()
   jh()
   ai.orb.stop()
   pcall(acw)
-  baz()
-  if (((3 ^ 2) == 9) and ai.damage_conn) then
+  bbk()
+  if (((12 * 12) == 144) and ai.damage_conn) then
     pcall(function()
       ai.damage_conn:Disconnect()
     end)
     ai.damage_conn = nil
   end
   task.defer(function()
-    if (((7 * 7) == 49) and p.Unloaded) then
+    if (((3 ^ 2) == 9) and p.Unloaded) then
       return
     end
-    local cez = by()
-    if (((1 + 1) == 2) and cez) then
-      ai.damage_conn = cez.HealthChanged:Connect(function(cfa)
-        if (((15 * 15) == 225) and (p.Unloaded or not aw("tw_nodmg", false))) then
+    local cfk = by()
+    if (((7 * 7) == 49) and cfk) then
+      ai.damage_conn = cfk.HealthChanged:Connect(function(cfl)
+        if (((1 + 1) == 2) and (p.Unloaded or not aw("tw_nodmg", false))) then
           return
         end
-        if (((100 % 7) == 2) and (cez.Parent and (cfa > 0))) then
-          bsa.pin_health(cez)
+        if (((15 * 15) == 225) and (cfk.Parent and (cfl > 0))) then
+          bsl.pin_health(cfk)
         end
       end)
     end
   end)
-  pcall(big)
+  pcall(bir)
   ai.farm.tread_open = false
   ai.farm.gym = nil
   ai.farm.sp_stage = nil
@@ -8173,13 +8200,13 @@ cbp(g.CharacterAdded, function()
   ai.key.under_tried = false
   ai.key.under_started_at = 0
 end)
-local function cfb()
+local function cfm()
   pcall(jh)
   pcall(ai.orb.stop)
-  if (((12 * 12) == 144) and (ai.tp and ai.tp.cancel)) then
+  if (((100 % 7) == 2) and (ai.tp and ai.tp.cancel)) then
     pcall(ai.tp.cancel, true)
   end
-  if (((3 ^ 2) == 9) and (ai.hud and ai.hud.destroy)) then
+  if (((12 * 12) == 144) and (ai.hud and ai.hud.destroy)) then
     pcall(ai.hud.destroy)
   end
   pcall(function()
@@ -8190,60 +8217,60 @@ local function cfb()
   ai.noclip_last = nil
   ai.noclip_blocked_until = 0
   ai.mg.hist = {}
-  if (((7 * 7) == 49) and ai.under) then
+  if (((3 ^ 2) == 9) and ai.under) then
     ai.under.on_finish = nil
     ai.under.on_arrive = nil
     pcall(afh.finish)
   end
   pcall(acw)
-  if (((1 + 1) == 2) and ai.damage_conn) then
+  if (((7 * 7) == 49) and ai.damage_conn) then
     pcall(function()
       ai.damage_conn:Disconnect()
     end)
     ai.damage_conn = nil
   end
-  if (((15 * 15) == 225) and (ai.nodmg_saved_blood ~= nil)) then
+  if (((1 + 1) == 2) and (ai.nodmg_saved_blood ~= nil)) then
     pcall(function()
       g:SetAttribute("NoBlood", ((ai.nodmg_saved_blood == true) or nil))
     end)
     ai.nodmg_saved_blood = nil
   end
-  for cfc, cfd in pairs(ai.hurt_gui_hidden) do
-    if (((100 % 7) == 2) and (cfc and cfc.Parent)) then
+  for cfn, cfo in pairs(ai.hurt_gui_hidden) do
+    if (((15 * 15) == 225) and (cfn and cfn.Parent)) then
       pcall(function()
-        cfc.BackgroundTransparency = cfd.tr
+        cfn.BackgroundTransparency = cfo.tr
       end)
     end
   end
   ai.hurt_gui_hidden = {}
-  pcall(big)
+  pcall(bir)
   pcall(function()
-    if (((12 * 12) == 144) and ai.opening) then
+    if (((100 % 7) == 2) and ai.opening) then
       asa()
     end
   end)
-  pcall(baz)
+  pcall(bbk)
   pcall(function()
-    local cfe = ai.farm
-    if (((3 ^ 2) == 9) and cfe.tread_open) then
+    local cfp = ai.farm
+    if (((12 * 12) == 144) and cfp.tread_open) then
       al("Treadmill", "Speed", 0)
       al("Treadmill", "Leave")
     end
-    if (((7 * 7) == 49) and cfe.gym) then
-      al("Gym", "Leave", (cfe.gym.bench or ((cfe.bench and cfe.bench.model))))
+    if (((3 ^ 2) == 9) and cfp.gym) then
+      al("Gym", "Leave", (cfp.gym.bench or ((cfp.bench and cfp.bench.model))))
     end
-    cfe.tread_open = false
-    cfe.gym = nil
-    cfe.active = nil
+    cfp.tread_open = false
+    cfp.gym = nil
+    cfp.active = nil
   end)
   pcall(apd)
-  if (((1 + 1) == 2) and ai.fov_circle) then
+  if (((7 * 7) == 49) and ai.fov_circle) then
     pcall(function()
       ai.fov_circle:Remove()
     end)
     ai.fov_circle = nil
   end
-  if (((15 * 15) == 225) and ai.esp_gui) then
+  if (((1 + 1) == 2) and ai.esp_gui) then
     pcall(function()
       ai.esp_gui:Destroy()
     end)
@@ -8254,26 +8281,26 @@ local function cfb()
   pcall(aqw, false)
   pcall(arf, false)
   pcall(function()
-    local cff = by()
-    if (((100 % 7) == 2) and cff) then
-      cff.UseJumpPower = true
-      cff.JumpPower = 50
+    local cfq = by()
+    if (((15 * 15) == 225) and cfq) then
+      cfq.UseJumpPower = true
+      cfq.JumpPower = 50
     end
   end)
-  for cfg, cfh in pairs(ai.noclip_prev) do
-    if (((12 * 12) == 144) and (cfg and cfg.Parent)) then
+  for cfr, cfs in pairs(ai.noclip_prev) do
+    if (((100 % 7) == 2) and (cfr and cfr.Parent)) then
       pcall(function()
-        cfg.CanCollide = cfh
+        cfr.CanCollide = cfs
       end)
     end
   end
   ai.noclip_prev = setmetatable({}, {__mode = "k"})
 end
-local cfi
+local cft
 p:OnUnload(function()
-  for cfj, cfk in ipairs(ai.connections) do
+  for cfu, cfv in ipairs(ai.connections) do
     pcall(function()
-      cfk:Disconnect()
+      cfv:Disconnect()
     end)
   end
   ai.connections = {}
@@ -8286,30 +8313,30 @@ p:OnUnload(function()
   pcall(function()
     b:UnbindFromRenderStep("TW_SilentAim")
   end)
-  cfb()
-  if (((3 ^ 2) == 9) and (getgenv().TheWoodsHub == cfi)) then
+  cfm()
+  if (((12 * 12) == 144) and (getgenv().TheWoodsHub == cft)) then
     getgenv().TheWoodsHub = nil
   end
 end)
-cfi = {Unload = function()
+cft = {Unload = function()
   pcall(function()
     p:Unload()
   end)
-end, Library = p, Window = s, Config = u, state = ai, envelope = ct, base_walk = cs, refresh_stats = da, teleport_to = amh, teleport_chain = ai.tp.start, secret_tp = ai.secret.tp, bm_visit = ai.bm.visit, bm_buy_all = ai.bm.buy_all, hud = ai.hud, smooth_go = se, stop_smooth = jh, ghost_warp = function(cfl, cfm)
-  return abf("warp", cfl, cfm)
+end, Library = p, Window = s, Config = u, state = ai, envelope = ct, base_walk = cs, refresh_stats = da, teleport_to = amh, teleport_chain = ai.tp.start, secret_tp = ai.secret.tp, bm_visit = ai.bm.visit, bm_buy_all = ai.bm.buy_all, hud = ai.hud, smooth_go = se, stop_smooth = jh, ghost_warp = function(cfw, cfx)
+  return abf("warp", cfw, cfx)
 end, ghost_fly_start = aby, ghost_fly_stop = aci, ghost_land_here = acc, secret_travel = ack, stop_ghost = acw, ghost_deck_y = ui, ghost_col_safe = um, ghost_ground_root = ur, ghost_clear_spot = uz, ghost_landing_spot = vi, ghost_route = aao, ghost_dbg = function()
   return ai.ghost_dbg
 end, get_ghost = function()
   return ai.ghost
-end, start_open = jg, is_kicked = bn, nav_plan = ns, fire = al, invoke = aq, click_teleport = amu, shoot_at = azb, shoot_claim = bab, under_begin = afh.begin, under_rise = afh.rise, under_finish = afh.finish, get_under = function()
+end, start_open = jg, is_kicked = bn, nav_plan = ns, fire = al, invoke = aq, click_teleport = amu, shoot_at = azm, shoot_claim = bam, under_begin = afh.begin, under_rise = afh.rise, under_finish = afh.finish, get_under = function()
   return ai.under
-end, locations = ang.names, location_pos = ang.pos, teleport_to_location = ang.tp, bench_safe_capacity = bhv, claim_rank_rewards = bje, dropped_keycards = aui, staff_players = avr, nearest_staff = awy, find_fridge = axh, find_treadmill = aye, find_bench = axt, has_keycard = atu, find_tool = ata, equip_tool = ati, choose_team = bdz, close_main_menu = bdn, fix_mainmenu_camera = bdb, buy_from_samurai = bed, open_vial_dialog = bbd, close_vial_dialog = baz, update_farm = bls, update_keycard = bod}
-getgenv().TheWoodsHub = cfi
+end, locations = ang.names, location_pos = ang.pos, teleport_to_location = ang.tp, bench_safe_capacity = big, claim_rank_rewards = bjp, dropped_keycards = aui, staff_players = avr, nearest_staff = awy, find_fridge = axh, find_treadmill = ayp, find_bench = aye, has_keycard = atu, find_tool = ata, equip_tool = ati, choose_team = bek, close_main_menu = bdy, fix_mainmenu_camera = bdm, buy_from_samurai = beo, open_vial_dialog = bbo, close_vial_dialog = bbk, update_farm = bmd, update_keycard = boo}
+getgenv().TheWoodsHub = cft
 task.defer(function()
-  local cfn = ct()
-  local cfo = 0
-  if (((7 * 7) == 49) and y) then
-    cfo = #y:GetChildren()
+  local cfy = ct()
+  local cfz = 0
+  if (((3 ^ 2) == 9) and y) then
+    cfz = #y:GetChildren()
   end
-  bj("Vanadium Hub", string.format("loaded vanadium hub · %d remotes · roof %.0f st/s", cfo, (cfn.cap_raw * math.min(i(ab(ai.margin, 0.90), 0.3, 1), 0.90))), 5)
+  bj("Vanadium Hub", string.format("loaded vanadium hub · %d remotes · roof %.0f st/s", cfz, (cfy.cap_raw * math.min(i(ab(ai.margin, 0.90), 0.3, 1), 0.90))), 5)
 end)
